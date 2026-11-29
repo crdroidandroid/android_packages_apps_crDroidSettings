@@ -1483,7 +1483,7 @@ Egy kisebb adomány segít életben tartani és továbbfejleszteni a projektet. 
     <string name="dynamic_bar_lyrics_keep_screen_on">Képernyő ébrentartása</string>
     <string name="dynamic_bar_lyrics_keep_screen_on_summary">Mindaddig amíg egy kibontott kártya egy lejátszott dal szövegét mutatja</string>
     <string name="dynamic_bar_lyrics_sources">Egyéni dalszöveg-szerverek</string>
-    <string name="dynamic_bar_lyrics_sources_message">Korábban már kérdezték az lrclib.net-tel kapcsolatban – sorrendben.. Adjon meg https-címeket pontosvesszővel elválasztva: olyan alapcímet, amely válaszol a /v1/lyrics és /v2/lyrics végződésekre, vagy egy /lyrics végződésű címet. Minden szerver megkapja az egyes dalok címét, előadóját, hosszát és az alkalmazás nevét.</string>
+    <string name="dynamic_bar_lyrics_sources_message">Korábban már kérdezték az lrclib.net-tel kapcsolatban hogyan kell helyesen használni? Adjon meg https-címeket pontosvesszővel elválasztva: olyan alapcímet, amely válaszol a /v1/lyrics és /v2/lyrics végződésekre, vagy egy /lyrics végződésű címet. Minden szerver megkapja az egyes dalok címét, előadóját, hosszát és az alkalmazás nevét.</string>
     <string name="dynamic_bar_lyrics_sources_none">Nincs, csak az lrclib.net</string>
     <string name="dynamic_bar_event_notification">Értesítések</string>
     <string name="dynamic_bar_event_notification_summary">Bejövő értesítések</string>
@@ -1644,31 +1644,31 @@ Egy kisebb adomány segít életben tartani és továbbfejleszteni a projektet. 
     <string name="ts_keybox_expiry_summary">A legkorábbi tanúsítvány lejárati ideje %1$s</string>
     <string name="ts_days_left">Még %1$dnap van hátra</string>
     <!-- TrickyStore: keybox details -->
-    <string name="ts_kb_details_title">Keybox details</string>
-    <string name="ts_kb_manufacturer">Issued for</string>
-    <string name="ts_kb_manufacturer_unknown">Not named in the certificates</string>
-    <string name="ts_kb_source_rkp">From the RKP provisioning info signed by Google</string>
-    <string name="ts_kb_source_subject">From the certificate subject</string>
-    <string name="ts_kb_source_subject_org">From the certificate subject (O=%1$s)</string>
-    <string name="ts_kb_source_org_only">Certificates name the organization %1$s</string>
-    <string name="ts_kb_source_none">Google-issued keyboxes usually don\'t name the device maker</string>
-    <string name="ts_kb_tee_vendor">TEE vendor</string>
-    <string name="ts_kb_security_level">Security level</string>
+    <string name="ts_kb_details_title">A Keybox adatai</string>
+    <string name="ts_kb_manufacturer">Kiadva</string>
+    <string name="ts_kb_manufacturer_unknown">Nincs megnevezve a tanúsítványokban</string>
+    <string name="ts_kb_source_rkp">A Google által aláírt RKP-kiépítési információkból</string>
+    <string name="ts_kb_source_subject">A tanúsítvány tárgyából</string>
+    <string name="ts_kb_source_subject_org">A tanúsítvány tárgyából (O=%1$s)</string>
+    <string name="ts_kb_source_org_only">A tanúsítványok megnevezik a(z) %1$s szervezetet</string>
+    <string name="ts_kb_source_none">A Google által kibocsátott keybox-ok általában nem nevezik meg az eszköz gyártóját</string>
+    <string name="ts_kb_tee_vendor">TEE-szállító</string>
+    <string name="ts_kb_security_level">Biztonsági szint</string>
     <string name="ts_kb_level_strongbox">StrongBox</string>
     <string name="ts_kb_level_tee">TEE</string>
-    <string name="ts_kb_level_software">Software (AOSP)</string>
-    <string name="ts_kb_level_unknown">Not stated</string>
-    <string name="ts_kb_level_note">From the intermediate certificate subject</string>
-    <string name="ts_kb_level_software_note">A software attestation keybox can\'t pass strong integrity</string>
-    <string name="ts_kb_root">Attestation root</string>
-    <string name="ts_kb_root_unknown">Not a known Google attestation root</string>
-    <string name="ts_kb_rkp_title">%1$s · RKP provisioning info</string>
-    <string name="ts_kb_rkp_certs">About %1$d certificates issued in the last 30 days</string>
-    <string name="ts_kb_rkp_issue">Partly unreadable: %1$s</string>
-    <string name="ts_kb_cert_attest_key">%1$s · Attestation key (%2$s)</string>
-    <string name="ts_kb_cert_intermediate">%1$s · Intermediate (%2$s)</string>
-    <string name="ts_kb_cert_root">%1$s · Root (%2$s)</string>
-    <string name="ts_kb_cert_note">Serial %1$s · valid %2$s to %3$s</string>
+    <string name="ts_kb_level_software">Szoftver (AOSP)</string>
+    <string name="ts_kb_level_unknown">Nincs megadva</string>
+    <string name="ts_kb_level_note">A köztes tanúsítvány tárgyából</string>
+    <string name="ts_kb_level_software_note">Egy szoftverhitelesítési keybox nem tud erős integritást elérni</string>
+    <string name="ts_kb_root">Igazolási gyökér</string>
+    <string name="ts_kb_root_unknown">Nem ismert Google-igazolási gyökértanúsítvány</string>
+    <string name="ts_kb_rkp_title">%1$s · RKP-kiépítési információk</string>
+    <string name="ts_kb_rkp_certs">Az elmúlt 30 napban körülbelül %1$d tanúsítványt állítottak ki</string>
+    <string name="ts_kb_rkp_issue">Részben olvashatatlan: %1$s</string>
+    <string name="ts_kb_cert_attest_key">%1$s · Igazolókulcs (%2$s)</string>
+    <string name="ts_kb_cert_intermediate">%1$s · Középhaladó (%2$s)</string>
+    <string name="ts_kb_cert_root">%1$s · Gyökér (%2$s)</string>
+    <string name="ts_kb_cert_note">Sorozatszám: %1$s · érvényes: %2$s – %3$s</string>
     <!-- TrickyStore: background keybox alerts (revocation + expiry) -->
     <string name="ts_alerts_title">Keybox riasztások</string>
     <string name="ts_alerts_summary_off">Kikapcsolva. Nem kap értesítést, ha a keybox-ot visszavonják, vagy ha annak lejárati ideje közeledik</string>
