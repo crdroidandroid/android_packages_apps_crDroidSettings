@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/dynamic_bar_lyrics_title">
+
+    <com.crdroid.settings.preferences.SecureSettingListPreference
+        android:key="ax_dynamic_bar_lyrics_language"
+        android:title="@string/dynamic_bar_lyrics_language"
+        android:entries="@array/dynamic_bar_lyrics_language_entries"
+        android:entryValues="@array/dynamic_bar_lyrics_language_values"
+        android:summary="%s"
+        android:defaultValue="0" />
+
+    <Preference
+        android:key="dynamic_bar_lyrics_device_languages"
+        android:title="@string/dynamic_bar_lyrics_device_languages"
+        android:summary="@string/dynamic_bar_lyrics_device_languages_summary" />
+
+    <com.crdroid.settings.preferences.SecureSettingSwitchPreference
+        android:key="ax_dynamic_bar_lyrics_online_translation"
+        android:title="@string/dynamic_bar_lyrics_online_translation"
+        android:summary="@string/dynamic_bar_lyrics_online_translation_summary"
+        android:defaultValue="false" />
+
+    <com.crdroid.settings.preferences.SecureSettingSwitchPreference
+        android:key="ax_dynamic_bar_lyrics_keep_screen_on"
+        android:title="@string/dynamic_bar_lyrics_keep_screen_on"
+        android:summary="@string/dynamic_bar_lyrics_keep_screen_on_summary"
+        android:defaultValue="false" />
+
+    <EditTextPreference
+        android:key="ax_dynamic_bar_lyrics_sources"
+        android:title="@string/dynamic_bar_lyrics_sources"
+        android:dialogMessage="@string/dynamic_bar_lyrics_sources_message"
+        android:persistent="false" />
+
+</PreferenceScreen>

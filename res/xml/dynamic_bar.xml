@@ -83,6 +83,13 @@
         android:defaultValue="0"
         android:dependency="ax_dynamic_bar_enabled" />
 
+    <Preference
+        android:key="dynamic_bar_lyrics_settings"
+        android:title="@string/dynamic_bar_lyrics_title"
+        android:summary="@string/dynamic_bar_lyrics_settings_summary"
+        android:fragment="com.crdroid.settings.fragments.statusbar.DynamicBarLyrics"
+        android:dependency="ax_dynamic_bar_lyrics" />
+
     <PreferenceCategory
         android:key="dynamic_bar_events_category"
         android:title="@string/dynamic_bar_events"
@@ -101,6 +108,14 @@
             android:summary="@string/dynamic_bar_event_media_summary"
             android:icon="@drawable/ic_music_note"
             android:defaultValue="true" />
+
+        <com.crdroid.settings.preferences.SecureSettingSwitchPreference
+            android:key="ax_dynamic_bar_lyrics"
+            android:title="@string/dynamic_bar_event_lyrics"
+            android:summary="@string/dynamic_bar_event_lyrics_summary"
+            android:icon="@drawable/ic_lyrics"
+            android:defaultValue="true"
+            android:dependency="event_media" />
 
         <SwitchPreferenceCompat
             android:key="event_call"
