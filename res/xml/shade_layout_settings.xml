@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/shade_layout_title">
+
+    <com.crdroid.settings.preferences.ShadeLayoutPreference
+        android:key="qs_dual_shade"
+        android:title="@string/shade_layout_title" />
+
+    <com.crdroid.settings.preferences.SystemSettingSeekBarPreference
+        android:key="qs_dual_shade_swipe_area"
+        android:icon="@drawable/ic_qs_tile"
+        android:title="@string/shade_layout_split_area_title"
+        android:summary="@string/shade_layout_split_area_summary"
+        android:max="50"
+        settings:min="10"
+        settings:interval="5"
+        settings:units="%"
+        android:defaultValue="25"
+        android:dependency="qs_dual_shade" />
+
+</PreferenceScreen>

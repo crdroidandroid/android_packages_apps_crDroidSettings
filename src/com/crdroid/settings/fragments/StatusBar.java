@@ -114,6 +114,11 @@ public class StatusBar extends SettingsPreferenceFragment implements
                 (LineageSystemSettingListPreference) findPreference(QUICK_PULLDOWN);
         mQuickPulldown.setOnPreferenceChangeListener(this);
         updateQuickPulldownSummary(mQuickPulldown.getIntValue(0));
+        if (Settings.System.getIntForUser(mContext.getContentResolver(),
+                Settings.System.QS_DUAL_SHADE, 0, UserHandle.USER_CURRENT) != 0) {
+            mQuickPulldown.setEnabled(false);
+            mQuickPulldown.setSummary(R.string.shade_layout_quick_pulldown_unavailable);
+        }
 
         // Adjust status bar preferences for RTL
         if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {

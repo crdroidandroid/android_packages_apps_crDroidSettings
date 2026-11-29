@@ -22,6 +22,13 @@
     <PreferenceCategory
          android:title="@string/qs_misc_category">
 
+        <!-- Shade layout -->
+        <Preference
+            android:key="shade_layout"
+            android:icon="@drawable/ic_swipe_right"
+            android:title="@string/shade_layout_title"
+            android:fragment="com.crdroid.settings.fragments.quicksettings.ShadeLayoutSettings" />
+
         <!-- QS Header -->
         <Preference
             android:key="qs_header_image"

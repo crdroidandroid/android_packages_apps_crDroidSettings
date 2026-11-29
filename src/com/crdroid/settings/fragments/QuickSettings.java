@@ -37,6 +37,7 @@ import com.android.settingslib.search.SearchIndexable;
 
 import com.crdroid.settings.fragments.quicksettings.LayoutSettings;
 import com.crdroid.settings.fragments.quicksettings.QsHeaderImageSettings;
+import com.crdroid.settings.fragments.quicksettings.ShadeLayoutSettings;
 import com.crdroid.settings.preferences.CustomSeekBarPreference;
 import com.crdroid.settings.utils.DeviceUtils;
 
@@ -64,6 +65,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private static final String KEY_QS_TILE_SHAPE = "qs_tile_shape";
     private static final String KEY_QS_TILE_ICON_SHAPE = "qs_tile_icon_shape";
     private static final String KEY_QS_TILE_LABEL_HIDE = "qs_tile_label_hide";
+    private static final String KEY_SHADE_LAYOUT = "shade_layout";
 
     private ListPreference mShowBrightnessSlider;
     private ListPreference mVolumeSliderMode;
@@ -76,6 +78,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private Preference mQsTileShape;
     private Preference mQsTileIconShape;
     private SwitchPreferenceCompat mQsTileLabelHide;
+    private Preference mShadeLayout;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -133,6 +136,17 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         int panelStyle = Settings.System.getIntForUser(resolver,
                 Settings.System.QS_PANEL_STYLE, 0, UserHandle.USER_CURRENT);
         updatePanelStylePrefs(panelStyle);
+
+        mShadeLayout = findPreference(KEY_SHADE_LAYOUT);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        boolean split = Settings.System.getIntForUser(getContext().getContentResolver(),
+                Settings.System.QS_DUAL_SHADE, 0, UserHandle.USER_CURRENT) != 0;
+        mShadeLayout.setSummary(split ? R.string.shade_layout_split
+                : R.string.shade_layout_combined);
     }
 
     private void updatePanelStylePrefs(int panelStyle) {
@@ -211,6 +225,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
                 LineageSettings.Secure.QS_SHOW_AUTO_BRIGHTNESS, 1, UserHandle.USER_CURRENT);
         LayoutSettings.reset(mContext);
         QsHeaderImageSettings.reset(mContext);
+        ShadeLayoutSettings.reset(mContext);
     }
 
     @Override
