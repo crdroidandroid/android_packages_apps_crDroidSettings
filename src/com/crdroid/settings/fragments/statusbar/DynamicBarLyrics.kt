@@ -14,7 +14,9 @@ import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
 import android.view.translation.TranslationManager
+import java.util.Locale
 import androidx.preference.EditTextPreference
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
@@ -29,6 +31,7 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
         super.onCreate(savedInstanceState)
         addPreferencesFromResource(R.xml.dynamic_bar_lyrics)
         setupLanguage()
+        setupTranslateTo()
         setupDeviceLanguages()
         setupSources()
     }
@@ -77,11 +80,38 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
         updateTranslationPrefs()
     }
 
+    // Blank means the system language; the rest are named in the user's own language.
+    private fun setupTranslateTo() {
+        val pref = findPreference<ListPreference>(KEY_TRANSLATE_TO) ?: return
+        val shown = Locale.getDefault()
+        val tags = resources.getStringArray(R.array.dynamic_bar_lyrics_translate_to_values)
+            .sortedBy { Locale.forLanguageTag(it).getDisplayName(shown).lowercase(shown) }
+        val system = getString(
+            R.string.dynamic_bar_lyrics_translate_to_system, shown.getDisplayLanguage(shown)
+        )
+        pref.entries = (listOf(system) + tags.map { name(it, shown) }).toTypedArray()
+        pref.entryValues = (listOf("") + tags).toTypedArray()
+        val resolver = requireContext().contentResolver
+        pref.value = Settings.Secure.getStringForUser(
+            resolver, KEY_TRANSLATE_TO, UserHandle.USER_CURRENT
+        ).orEmpty().takeIf { it in tags }.orEmpty()
+        pref.setOnPreferenceChangeListener { _, newValue ->
+            Settings.Secure.putStringForUser(
+                resolver, KEY_TRANSLATE_TO, newValue as String, UserHandle.USER_CURRENT
+            )
+            true
+        }
+    }
+
+    private fun name(tag: String, shown: Locale): String =
+        Locale.forLanguageTag(tag).getDisplayName(shown).replaceFirstChar { it.titlecase(shown) }
+
     private fun updateTranslationPrefs() {
-        val english = language == LANGUAGE_ENGLISH
-        findPreference<Preference>(KEY_ONLINE)?.isVisible = english
+        val translated = language == LANGUAGE_TRANSLATED
+        findPreference<Preference>(KEY_TRANSLATE_TO)?.isVisible = translated
+        findPreference<Preference>(KEY_ONLINE)?.isVisible = translated
         findPreference<Preference>(KEY_DEVICE_LANGUAGES)?.isVisible =
-            english && languagesIntent != null
+            translated && languagesIntent != null
     }
 
     private fun setupSources() {
@@ -119,7 +149,8 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
         private const val KEY_LANGUAGE = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_LANGUAGE
         private const val KEY_ONLINE = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_ONLINE_TRANSLATION
         private const val KEY_SOURCES = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_SOURCES
+        private const val KEY_TRANSLATE_TO = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_TRANSLATE_TO
         private const val LANGUAGE_ORIGINAL = 0
-        private const val LANGUAGE_ENGLISH = 2
+        private const val LANGUAGE_TRANSLATED = 2
     }
 }
