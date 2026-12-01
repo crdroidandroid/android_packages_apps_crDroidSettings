@@ -20,9 +20,17 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/pulse_settings_title" >
 
-    <lineageos.preference.SecureSettingMainSwitchPreference
+    <com.crdroid.settings.preferences.SecureSettingSwitchPreference
         android:key="lockscreen_pulse_enabled"
-        android:title="@string/enable" />
+        android:title="@string/lockscreen_pulse_enabled_title"
+        android:summary="@string/lockscreen_pulse_enabled_summary"
+        android:defaultValue="false" />
+
+    <com.crdroid.settings.preferences.SecureSettingSwitchPreference
+        android:key="navigation_pulse_enabled"
+        android:title="@string/navigation_pulse_enabled_title"
+        android:summary="@string/navigation_pulse_enabled_summary"
+        android:defaultValue="false" />
 
     <com.crdroid.settings.preferences.SecureSettingSwitchPreference
         android:key="ambient_pulse_enabled"
@@ -38,8 +46,7 @@
         android:dialogTitle="@string/pulse_bass_haptics_title"
         android:entries="@array/pulse_bass_haptics_entries"
         android:entryValues="@array/pulse_bass_haptics_values"
-        android:defaultValue="0"
-        android:dependency="lockscreen_pulse_enabled" />
+        android:defaultValue="0" />
 
     <com.crdroid.settings.preferences.SecureSettingListPreference
         android:key="pulse_renderer"
@@ -48,15 +55,13 @@
         android:dialogTitle="@string/pulse_renderer"
         android:entries="@array/pulse_renderer_entries"
         android:entryValues="@array/pulse_renderer_values"
-        android:defaultValue="solid"
-        android:dependency="lockscreen_pulse_enabled" />
+        android:defaultValue="solid" />
 
     <com.crdroid.settings.preferences.SecureSettingSwitchPreference
         android:key="pulse_rounded_bars"
         android:title="@string/pulse_rounded_bars_title"
         android:summary="@string/pulse_rounded_bars_summary"
-        android:defaultValue="false"
-        android:dependency="lockscreen_pulse_enabled" />
+        android:defaultValue="false" />
 
     <com.crdroid.settings.preferences.SecureSettingListPreference
         android:key="pulse_color"
@@ -65,14 +70,12 @@
         android:dialogTitle="@string/pulse_color"
         android:entries="@array/pulse_color_entries"
         android:entryValues="@array/pulse_color_values"
-        android:defaultValue="lavalamp"
-        android:dependency="lockscreen_pulse_enabled" />
+        android:defaultValue="lavalamp" />
 
     <com.crdroid.settings.preferences.colorpicker.SecureSettingColorPickerPreference
         android:key="pulse_custom_color"
         android:title="@string/custom_color"
-        android:defaultValue="#FFFFFF"
-        android:dependency="lockscreen_pulse_enabled" />
+        android:defaultValue="#FFFFFF" />
 
     <com.crdroid.settings.preferences.SecureSettingSeekBarPreference
         android:key="pulse_bar_count"
@@ -82,8 +85,7 @@
         android:defaultValue="32"
         settings:min="8"
         settings:interval="4"
-        android:max="64"
-        android:dependency="lockscreen_pulse_enabled" />
+        android:max="64" />
 
     <com.crdroid.settings.preferences.SecureSettingSeekBarPreference
         android:key="pulse_height_multiplier"
@@ -93,6 +95,5 @@
         android:defaultValue="100"
         settings:min="25"
         settings:interval="5"
-        android:max="200"
-        android:dependency="lockscreen_pulse_enabled" />
+        android:max="200" />
 </PreferenceScreen>
