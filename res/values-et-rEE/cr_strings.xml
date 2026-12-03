@@ -603,6 +603,15 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <!-- Quick setting categories -->
     <string name="qs_misc_category">Mitmesugust</string>
     <string name="qs_footer_category">Jalus</string>
+    <!-- Shade layout -->
+    <string name="shade_layout_title">Shade layout</string>
+    <string name="shade_layout_combined">Combined</string>
+    <string name="shade_layout_split">Split</string>
+    <string name="shade_layout_combined_summary">Swipe down from anywhere at the top of the screen to open quick settings and notifications together.</string>
+    <string name="shade_layout_split_summary">Swipe down from the top right corner for quick settings, or from anywhere else at the top for notifications. Swipe sideways to switch between them.</string>
+    <string name="shade_layout_split_area_title">Quick settings swipe zone</string>
+    <string name="shade_layout_split_area_summary">How much of the status bar, from the right edge, opens quick settings</string>
+    <string name="shade_layout_quick_pulldown_unavailable">Not available with the split shade layout</string>
     <!-- QS clock -->
     <string name="qs_clock_title">Kell</string>
     <string name="qs_clock_summary">Kuva kiirseadete päises kella</string>
@@ -1303,7 +1312,11 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="ls_media_art_blur_level_summary">Blur intensity when blur filter is applied</string>
     <!-- Pulse music visualizer -->
     <string name="pulse_settings_title">Pulse Visualizer</string>
-    <string name="pulse_settings_summary">Heli graafiline ekvalaiser navigeerimisribal ja lukustuskuval</string>
+    <string name="pulse_settings_summary">Show a bar visualizer on the lock screen or navigation bar while music is playing</string>
+    <string name="lockscreen_pulse_enabled_title">Lock screen</string>
+    <string name="lockscreen_pulse_enabled_summary">Show visualizer on the lock screen</string>
+    <string name="navigation_pulse_enabled_title">Navigeerimisriba</string>
+    <string name="navigation_pulse_enabled_summary">Show visualizer in the navigation bar. The lock screen visualizer takes over while locked if enabled</string>
     <string name="ambient_pulse_enabled_title">Säästliku ekraani Pulse</string>
     <string name="ambient_pulse_enabled_summary">Show visualizer on Ambient Display</string>
     <string name="pulse_bass_haptics_title">Bass haptics</string>
@@ -1466,6 +1479,25 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="dynamic_bar_event_call_summary">Incoming and active calls</string>
     <string name="dynamic_bar_event_media">Media playback</string>
     <string name="dynamic_bar_event_media_summary">Now playing music and audio controls</string>
+    <string name="dynamic_bar_event_lyrics">Lyrics</string>
+    <string name="dynamic_bar_event_lyrics_summary">Synced lyrics in the expanded media card</string>
+    <string name="dynamic_bar_lyrics_title">Lyrics</string>
+    <string name="dynamic_bar_lyrics_settings_summary">Language, screen and lyric servers</string>
+    <string name="dynamic_bar_lyrics_language">Lyrics language</string>
+    <string name="dynamic_bar_lyrics_language_original">Original</string>
+    <string name="dynamic_bar_lyrics_language_romanized">Romanized</string>
+    <string name="dynamic_bar_lyrics_language_translated">Translate</string>
+    <string name="dynamic_bar_lyrics_translate_to">Translate to</string>
+    <string name="dynamic_bar_lyrics_translate_to_system">System language (%1$s)</string>
+    <string name="dynamic_bar_lyrics_device_languages">On-device languages</string>
+    <string name="dynamic_bar_lyrics_device_languages_summary">Download the languages your songs are in, to translate them without sending lyrics anywhere</string>
+    <string name="dynamic_bar_lyrics_online_translation">Translate online</string>
+    <string name="dynamic_bar_lyrics_online_translation_summary">When no on-device translator is installed, send lyrics to Google Translate</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on">Keep screen on</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on_summary">While the expanded card shows lyrics of a playing song</string>
+    <string name="dynamic_bar_lyrics_sources">Custom lyric servers</string>
+    <string name="dynamic_bar_lyrics_sources_message">Asked before lrclib.net, in order. Enter https addresses separated by semicolons: a base address answering /v1/lyrics and /v2/lyrics, or an address ending in /lyrics. Each server receives the title, artist, length and app of every song.</string>
+    <string name="dynamic_bar_lyrics_sources_none">None, lrclib.net only</string>
     <string name="dynamic_bar_event_notification">Teavitused</string>
     <string name="dynamic_bar_event_notification_summary">Incoming notification alerts</string>
     <string name="dynamic_bar_compact_notifications">Compact notifications</string>

@@ -603,6 +603,15 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <!-- Quick setting categories -->
     <string name="qs_misc_category">Çeşitli</string>
     <string name="qs_footer_category">Alt bilgi</string>
+    <!-- Shade layout -->
+    <string name="shade_layout_title">Shade layout</string>
+    <string name="shade_layout_combined">Combined</string>
+    <string name="shade_layout_split">Split</string>
+    <string name="shade_layout_combined_summary">Swipe down from anywhere at the top of the screen to open quick settings and notifications together.</string>
+    <string name="shade_layout_split_summary">Swipe down from the top right corner for quick settings, or from anywhere else at the top for notifications. Swipe sideways to switch between them.</string>
+    <string name="shade_layout_split_area_title">Quick settings swipe zone</string>
+    <string name="shade_layout_split_area_summary">How much of the status bar, from the right edge, opens quick settings</string>
+    <string name="shade_layout_quick_pulldown_unavailable">Not available with the split shade layout</string>
     <!-- QS clock -->
     <string name="qs_clock_title">Saat</string>
     <string name="qs_clock_summary">Hızlı ayarlar durum çubuğu başlığında saati görüntüle</string>
@@ -1303,7 +1312,11 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="ls_media_art_blur_level_summary">Bulanıklık filtresi uygulandığında bulanıklık yoğunluğu</string>
     <!-- Pulse music visualizer -->
     <string name="pulse_settings_title">Pulse Görselleştirici</string>
-    <string name="pulse_settings_summary">Kilit ekranı ve gezinme çubuğunda ses görselleştirmesini gösterir</string>
+    <string name="pulse_settings_summary">Show a bar visualizer on the lock screen or navigation bar while music is playing</string>
+    <string name="lockscreen_pulse_enabled_title">Lock screen</string>
+    <string name="lockscreen_pulse_enabled_summary">Show visualizer on the lock screen</string>
+    <string name="navigation_pulse_enabled_title">Gezinme çubuğu</string>
+    <string name="navigation_pulse_enabled_summary">Show visualizer in the navigation bar. The lock screen visualizer takes over while locked if enabled</string>
     <string name="ambient_pulse_enabled_title">Ortam ekranında pulse</string>
     <string name="ambient_pulse_enabled_summary">Ortam ekranında görselleştirici göster</string>
     <string name="pulse_bass_haptics_title">Baslarda titreşim</string>
@@ -1466,6 +1479,25 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="dynamic_bar_event_call_summary">Gelen ve aktif çağrılar</string>
     <string name="dynamic_bar_event_media">Medya oynatma</string>
     <string name="dynamic_bar_event_media_summary">O anda çalınan müzik ve ses denetimleri</string>
+    <string name="dynamic_bar_event_lyrics">Lyrics</string>
+    <string name="dynamic_bar_event_lyrics_summary">Synced lyrics in the expanded media card</string>
+    <string name="dynamic_bar_lyrics_title">Lyrics</string>
+    <string name="dynamic_bar_lyrics_settings_summary">Language, screen and lyric servers</string>
+    <string name="dynamic_bar_lyrics_language">Lyrics language</string>
+    <string name="dynamic_bar_lyrics_language_original">Original</string>
+    <string name="dynamic_bar_lyrics_language_romanized">Romanized</string>
+    <string name="dynamic_bar_lyrics_language_translated">Translate</string>
+    <string name="dynamic_bar_lyrics_translate_to">Translate to</string>
+    <string name="dynamic_bar_lyrics_translate_to_system">System language (%1$s)</string>
+    <string name="dynamic_bar_lyrics_device_languages">On-device languages</string>
+    <string name="dynamic_bar_lyrics_device_languages_summary">Download the languages your songs are in, to translate them without sending lyrics anywhere</string>
+    <string name="dynamic_bar_lyrics_online_translation">Translate online</string>
+    <string name="dynamic_bar_lyrics_online_translation_summary">When no on-device translator is installed, send lyrics to Google Translate</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on">Keep screen on</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on_summary">While the expanded card shows lyrics of a playing song</string>
+    <string name="dynamic_bar_lyrics_sources">Custom lyric servers</string>
+    <string name="dynamic_bar_lyrics_sources_message">Asked before lrclib.net, in order. Enter https addresses separated by semicolons: a base address answering /v1/lyrics and /v2/lyrics, or an address ending in /lyrics. Each server receives the title, artist, length and app of every song.</string>
+    <string name="dynamic_bar_lyrics_sources_none">None, lrclib.net only</string>
     <string name="dynamic_bar_event_notification">Bildirimler</string>
     <string name="dynamic_bar_event_notification_summary">Gelen bildirim uyarıları</string>
     <string name="dynamic_bar_compact_notifications">Kompakt bildirimler</string>

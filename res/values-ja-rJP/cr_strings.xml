@@ -599,6 +599,15 @@
     <!-- Quick setting categories -->
     <string name="qs_misc_category">その他</string>
     <string name="qs_footer_category">フッター</string>
+    <!-- Shade layout -->
+    <string name="shade_layout_title">シェードのレイアウト</string>
+    <string name="shade_layout_combined">結合</string>
+    <string name="shade_layout_split">分割</string>
+    <string name="shade_layout_combined_summary">画面上部のどこからでも下にスワイプすると、クイック設定と通知を同時に開きます。</string>
+    <string name="shade_layout_split_summary">画面右上から下にスワイプするとクイック設定を、上部のそれ以外の場所から下にスワイプすると通知を開きます。左右にスワイプすると切り替えられます。</string>
+    <string name="shade_layout_split_area_title">クイック設定のスワイプ領域</string>
+    <string name="shade_layout_split_area_summary">ステータスバーの右端からクイック設定を開く範囲を設定します</string>
+    <string name="shade_layout_quick_pulldown_unavailable">分割シェードのレイアウトでは使用できません</string>
     <!-- QS clock -->
     <string name="qs_clock_title">時計</string>
     <string name="qs_clock_summary">クイック設定のヘッダーに時計を表示します</string>
@@ -1297,7 +1306,11 @@
     <string name="ls_media_art_blur_level_summary">フィルターがぼかしの場合に適用されるぼかしの強度</string>
     <!-- Pulse music visualizer -->
     <string name="pulse_settings_title">Pulse ビジュアライザー</string>
-    <string name="pulse_settings_summary">ナビゲーションバーとロック画面にグラフィックイコライザーを表示します</string>
+    <string name="pulse_settings_summary">音楽再生中にロック画面やナビゲーションバーにバービジュアライザーを表示します</string>
+    <string name="lockscreen_pulse_enabled_title">ロック画面</string>
+    <string name="lockscreen_pulse_enabled_summary">ビジュアライザーをロック画面に表示する</string>
+    <string name="navigation_pulse_enabled_title">ナビゲーションバー</string>
+    <string name="navigation_pulse_enabled_summary">ナビゲーションバーにビジュアライザーを表示します。有効にするとロック画面のビジュアライザーが引き継ぎます</string>
     <string name="ambient_pulse_enabled_title">アンビエント Pulse</string>
     <string name="ambient_pulse_enabled_summary">アンビエント表示にビジュアライザーを表示する</string>
     <string name="pulse_bass_haptics_title">低音ハプティクス</string>
@@ -1460,6 +1473,25 @@
     <string name="dynamic_bar_event_call_summary">着信およびアクティブな通話</string>
     <string name="dynamic_bar_event_media">メディアの再生</string>
     <string name="dynamic_bar_event_media_summary">再生中の音楽とオーディオコントロール</string>
+    <string name="dynamic_bar_event_lyrics">歌詞</string>
+    <string name="dynamic_bar_event_lyrics_summary">拡大したメディアカード内の同期歌詞を表示します</string>
+    <string name="dynamic_bar_lyrics_title">歌詞</string>
+    <string name="dynamic_bar_lyrics_settings_summary">言語、画面、歌詞サーバー</string>
+    <string name="dynamic_bar_lyrics_language">歌詞の言語</string>
+    <string name="dynamic_bar_lyrics_language_original">オリジナル</string>
+    <string name="dynamic_bar_lyrics_language_romanized">ローマ字化済み</string>
+    <string name="dynamic_bar_lyrics_language_translated">翻訳</string>
+    <string name="dynamic_bar_lyrics_translate_to">翻訳先</string>
+    <string name="dynamic_bar_lyrics_translate_to_system">システム言語 (%1$s)</string>
+    <string name="dynamic_bar_lyrics_device_languages">オンデバイス言語</string>
+    <string name="dynamic_bar_lyrics_device_languages_summary">曲の言語をダウンロードすると、歌詞を外部に送信せずに翻訳できます</string>
+    <string name="dynamic_bar_lyrics_online_translation">オンライン翻訳</string>
+    <string name="dynamic_bar_lyrics_online_translation_summary">オンデバイス翻訳がインストールされていない場合、歌詞を Google 翻訳に送信します</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on">画面の点灯を維持</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on_summary">拡大表示中のカードで再生中の曲の歌詞を表示している間</string>
+    <string name="dynamic_bar_lyrics_sources">カスタム歌詞サーバー</string>
+    <string name="dynamic_bar_lyrics_sources_message">lrclib.net より前に、入力した順で問い合わせます。セミコロン（;）で区切って https アドレスを入力してください（/v1/lyrics と /v2/lyrics に応答するベースアドレス、または /lyrics で終わるアドレス）。各サーバーには、すべての曲のタイトル、アーティスト、再生時間、アプリ名が送信されます。</string>
+    <string name="dynamic_bar_lyrics_sources_none">なし（lrclib.net のみ）</string>
     <string name="dynamic_bar_event_notification">通知</string>
     <string name="dynamic_bar_event_notification_summary">受信した通知のアラート</string>
     <string name="dynamic_bar_compact_notifications">コンパクトな通知</string>

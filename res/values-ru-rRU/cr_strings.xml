@@ -100,8 +100,7 @@
     <string name="crdroid_donate_preference_summary">Пожертвования для дальнейшего развития</string>
     <string name="crdroid_donate_title">crDroid нужна Ваша помощь!</string>
     <string name="crdroid_donate_notification_text">Узнать больше или отменить это сообщение</string>
-    <string name="crdroid_donate_message">crDroid Android — это проект с открытым исходным кодом. Нам нужна ваша помощь, чтобы поддерживать работу сайта и серверов для сборки прошивок, а также продолжать выпускать качественные сборки для вашего устройства.\n\n
-Даже небольшое пожертвование помогает проекту существовать и развиваться. Вы можете скрыть это сообщение на месяц, нажав на кнопку ниже, но пожалуйста, подумайте о том, чтобы поддержать нас, если есть такая возможность. Ваша поддержка очень важна для нас!</string>
+    <string name="crdroid_donate_message">crDroid Android — это проект с открытым исходным кодом. Нам нужна ваша помощь, чтобы поддерживать работу сайта и серверов для сборки прошивок, а также продолжать выпускать качественные сборки для вашего устройства.\n\nДаже небольшое пожертвование помогает проекту существовать и развиваться. Вы можете скрыть это сообщение на месяц, нажав на кнопку ниже, но, пожалуйста, подумайте о том, чтобы поддержать нас, если есть такая возможность. Ваша поддержка очень важна для нас!</string>
     <string name="crdroid_donate_button">Пожертвовать</string>
     <string name="crdroid_later_button">Может, в следующем месяце</string>
     <string name="crdroid_channel_name">Уведомления crDroid</string>
@@ -609,6 +608,15 @@
     <!-- Quick setting categories -->
     <string name="qs_misc_category">Разное</string>
     <string name="qs_footer_category">Нижний колонтитул</string>
+    <!-- Shade layout -->
+    <string name="shade_layout_title">Макет шторки</string>
+    <string name="shade_layout_combined">Объединённый</string>
+    <string name="shade_layout_split">Раздельный</string>
+    <string name="shade_layout_combined_summary">Смахните пальцем вниз в любой части верхней области экрана, чтобы открыть быстрые настройки и уведомления.</string>
+    <string name="shade_layout_split_summary">Смахните пальцем вниз от правого верхнего угла, чтобы открыть быстрые настройки, или от любой другой части верхнего края экрана — чтобы просмотреть уведомления. Смахивайте вбок для переключения между ними.</string>
+    <string name="shade_layout_split_area_title">Зона вызова быстрых настроек</string>
+    <string name="shade_layout_split_area_summary">Размер правой области строки состояния для открытия быстрых настроек</string>
+    <string name="shade_layout_quick_pulldown_unavailable">Недоступно при использовании раздельного макета</string>
     <!-- QS clock -->
     <string name="qs_clock_title">Часы</string>
     <string name="qs_clock_summary">Показывать часы в заголовке быстрых настроек</string>
@@ -1313,7 +1321,11 @@
     <string name="ls_media_art_blur_level_summary">Интенсивность размытия при применении фильтра размытия</string>
     <!-- Pulse music visualizer -->
     <string name="pulse_settings_title">Пульсирующий визуализатор</string>
-    <string name="pulse_settings_summary">Графический аудио эквалайзер для панели навигации и экрана блокировки</string>
+    <string name="pulse_settings_summary">Показывать линейный визуализатор на экране блокировки или панели навигации во время воспроизведения музыки</string>
+    <string name="lockscreen_pulse_enabled_title">Экран блокировки</string>
+    <string name="lockscreen_pulse_enabled_summary">Показывать визуализатор на экране блокировки</string>
+    <string name="navigation_pulse_enabled_title">Панель навигации</string>
+    <string name="navigation_pulse_enabled_summary">Показывать визуализатор в панели навигации. Если эта функция включена, то при блокировке экрана визуализатор будет отображаться поверх всего остального</string>
     <string name="ambient_pulse_enabled_title">На «Активном экране»</string>
     <string name="ambient_pulse_enabled_summary">Показать визуализацию на активном экране</string>
     <string name="pulse_bass_haptics_title">Вибрация баса</string>
@@ -1459,7 +1471,7 @@
     <string name="dynamic_bar_chip_morph">Анимация индикатора</string>
     <string name="dynamic_bar_chip_morph_summary">Разворачивать индикатор в панель, а при закрытии — сворачивать обратно</string>
     <string name="dynamic_bar_center_island">Режим динамичного островка</string>
-    <string name="dynamic_bar_card_style">Карточки</string>
+    <string name="dynamic_bar_card_style">Стиль карточки</string>
     <string name="dynamic_bar_card_style_frosted">Матовое стекло</string>
     <string name="dynamic_bar_card_style_shade">Соответствовать оттенку уведомления</string>
     <string name="dynamic_bar_card_style_black">Сплошной чёрный</string>
@@ -1476,6 +1488,25 @@
     <string name="dynamic_bar_event_call_summary">Входящие и активные вызовы</string>
     <string name="dynamic_bar_event_media">Воспроизведение медиа</string>
     <string name="dynamic_bar_event_media_summary">Управление музыкой и звуком</string>
+    <string name="dynamic_bar_event_lyrics">Текст песни</string>
+    <string name="dynamic_bar_event_lyrics_summary">Синхронизированные тексты в развёрнутой медиа-карте</string>
+    <string name="dynamic_bar_lyrics_title">Текст песни</string>
+    <string name="dynamic_bar_lyrics_settings_summary">Язык, экран и серверы текстов песен</string>
+    <string name="dynamic_bar_lyrics_language">Язык текста песни</string>
+    <string name="dynamic_bar_lyrics_language_original">Оригинал</string>
+    <string name="dynamic_bar_lyrics_language_romanized">Романизированный</string>
+    <string name="dynamic_bar_lyrics_language_translated">Перевести</string>
+    <string name="dynamic_bar_lyrics_translate_to">Перевести на</string>
+    <string name="dynamic_bar_lyrics_translate_to_system">Язык системы (%1$s)</string>
+    <string name="dynamic_bar_lyrics_device_languages">Языки устройства</string>
+    <string name="dynamic_bar_lyrics_device_languages_summary">Загрузите языки, на которых написаны ваши песни, чтобы переводить их, не отправляя тексты куда-либо</string>
+    <string name="dynamic_bar_lyrics_online_translation">Онлайн перевод</string>
+    <string name="dynamic_bar_lyrics_online_translation_summary">Если на устройстве не установлен переводчик, отправлять текст песни в Google переводчик</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on">Не выключать экран</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on_summary">В развёрнутой карточке отображается текст исполняемой песни</string>
+    <string name="dynamic_bar_lyrics_sources">Свои серверы текстов песен</string>
+    <string name="dynamic_bar_lyrics_sources_message">Задавайте вопросы на сайте lrclib.net по порядку. Введите HTTPS-адреса, разделяя их точками с запятой: это может быть базовый адрес, поддерживающий пути /v1/lyrics и /v2/lyrics, либо адрес, оканчивающийся на /lyrics. На каждый сервер будут передаваться название композиции, имя исполнителя, длительность трека и название приложения.</string>
+    <string name="dynamic_bar_lyrics_sources_none">Нет, только lrclib.net</string>
     <string name="dynamic_bar_event_notification">Уведомления</string>
     <string name="dynamic_bar_event_notification_summary">Оповещения о входящих уведомлениях</string>
     <string name="dynamic_bar_compact_notifications">Компактные уведомления</string>

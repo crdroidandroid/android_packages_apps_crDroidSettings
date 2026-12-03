@@ -603,6 +603,15 @@ Een kleine donatie helpt dit project in leven te houden en te verbeteren. U kunt
     <!-- Quick setting categories -->
     <string name="qs_misc_category">Overige</string>
     <string name="qs_footer_category">Voettekst</string>
+    <!-- Shade layout -->
+    <string name="shade_layout_title">Schaduw layout</string>
+    <string name="shade_layout_combined">Gecombineerd</string>
+    <string name="shade_layout_split">Splitsen</string>
+    <string name="shade_layout_combined_summary">Veeg overal bovenaan het scherm naar beneden om snelle instellingen en meldingen samen te openen.</string>
+    <string name="shade_layout_split_summary">Veeg naar beneden vanaf de rechterbovenhoek voor snelle instellingen of vanaf overal bovenaan voor meldingen. Veeg zijwaarts om te schakelen.</string>
+    <string name="shade_layout_split_area_title">Snelle instellingen veeg zone</string>
+    <string name="shade_layout_split_area_summary">Hoeveel van de statusbalk, vanaf de rechterkant, opent snelle instellingen</string>
+    <string name="shade_layout_quick_pulldown_unavailable">Niet beschikbaar met de split shaduw layout</string>
     <!-- QS clock -->
     <string name="qs_clock_title">Klok</string>
     <string name="qs_clock_summary">Klok in snelle instellingen laten zien</string>
@@ -1303,7 +1312,11 @@ Een kleine donatie helpt dit project in leven te houden en te verbeteren. U kunt
     <string name="ls_media_art_blur_level_summary">Intensiteit vervagen wanneer vervaging filter wordt toegepast</string>
     <!-- Pulse music visualizer -->
     <string name="pulse_settings_title">Pulse Visualizer</string>
-    <string name="pulse_settings_summary">Audio grafische equalizer voor navigatiebalk en vergrendelscherm</string>
+    <string name="pulse_settings_summary">Toon een bar visualizer op het vergrendelingsscherm of de navigatiebalk tijdens het afspelen van muziek</string>
+    <string name="lockscreen_pulse_enabled_title">Vergrendel scherm</string>
+    <string name="lockscreen_pulse_enabled_summary">Laat visualizer zien op het vergrendelscherm</string>
+    <string name="navigation_pulse_enabled_title">Navigatiebalk</string>
+    <string name="navigation_pulse_enabled_summary">Toon visualizer in de navigatiebalk. Het vergrendelscherm visualizer neemt over wanneer vergrendeld en ingeschakeld</string>
     <string name="ambient_pulse_enabled_title">Ambient Pulse</string>
     <string name="ambient_pulse_enabled_summary">Toon visualizer op Ambient Display</string>
     <string name="pulse_bass_haptics_title">Bass haptics</string>
@@ -1466,6 +1479,25 @@ Een kleine donatie helpt dit project in leven te houden en te verbeteren. U kunt
     <string name="dynamic_bar_event_call_summary">Inkomende en actieve oproepen</string>
     <string name="dynamic_bar_event_media">Media afspelen</string>
     <string name="dynamic_bar_event_media_summary">Muziek en audio besturing worden nu afgespeeld</string>
+    <string name="dynamic_bar_event_lyrics">Songteksten</string>
+    <string name="dynamic_bar_event_lyrics_summary">Gesynchroniseerde songteksten op de uitgebreide mediakaart</string>
+    <string name="dynamic_bar_lyrics_title">Songteksten</string>
+    <string name="dynamic_bar_lyrics_settings_summary">Taal, scherm en songtekst servers</string>
+    <string name="dynamic_bar_lyrics_language">Taal van songteksten</string>
+    <string name="dynamic_bar_lyrics_language_original">Origineel</string>
+    <string name="dynamic_bar_lyrics_language_romanized">Geromaniseerd</string>
+    <string name="dynamic_bar_lyrics_language_translated">Vertalen</string>
+    <string name="dynamic_bar_lyrics_translate_to">Vertalen naar</string>
+    <string name="dynamic_bar_lyrics_translate_to_system">Systeemtaal (%1$s)</string>
+    <string name="dynamic_bar_lyrics_device_languages">On-device talen</string>
+    <string name="dynamic_bar_lyrics_device_languages_summary">Download de talen waarin je liedjes zijn om ze te vertalen zonder dat je songteksten ergens naartoe stuurt</string>
+    <string name="dynamic_bar_lyrics_online_translation">Online vertalen</string>
+    <string name="dynamic_bar_lyrics_online_translation_summary">Als er geen on-device vertaler is geïnstalleerd, stuur songteksten naar Google Translate</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on">Houdt scherm aan</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on_summary">Terwijl de uitgebreide kaart songteksten laat zien van een afgespeeld nummer</string>
+    <string name="dynamic_bar_lyrics_sources">Aangepaste songtekst servers</string>
+    <string name="dynamic_bar_lyrics_sources_message">Vragen voor lrclib.net, in volgorde. Voer https adressen in, gescheiden door puntkomma\'s: een basisadres voor het beantwoorden van /v1/lyrics en /v2/songteksten, of een adres eindigt in /songteksten. Elke server ontvangt de titel, artiest, lengte en app van elk nummer.</string>
+    <string name="dynamic_bar_lyrics_sources_none">Geen, enkel lrclib.net</string>
     <string name="dynamic_bar_event_notification">Meldingen</string>
     <string name="dynamic_bar_event_notification_summary">Inkomende meldingen</string>
     <string name="dynamic_bar_compact_notifications">Compacte meldingen</string>

@@ -600,6 +600,15 @@
     <!-- Quick setting categories -->
     <string name="qs_misc_category">杂项</string>
     <string name="qs_footer_category">页脚</string>
+    <!-- Shade layout -->
+    <string name="shade_layout_title">通知区域布局</string>
+    <string name="shade_layout_combined">二合一</string>
+    <string name="shade_layout_split">分离</string>
+    <string name="shade_layout_combined_summary">从屏幕顶部的任何位置下拉以一起打开控制中心和通知面板。</string>
+    <string name="shade_layout_split_summary">从右上角下滑进入控制中心，或从其他地方进入通知面板。侧划切换。</string>
+    <string name="shade_layout_split_area_title">控制中心滑动区域</string>
+    <string name="shade_layout_split_area_summary">确认右侧区域有多少能进入控制中心</string>
+    <string name="shade_layout_quick_pulldown_unavailable">分离式布局不可用</string>
     <!-- QS clock -->
     <string name="qs_clock_title">时钟</string>
     <string name="qs_clock_summary">在快速状态栏顶部显示时钟</string>
@@ -1300,7 +1309,11 @@
     <string name="ls_media_art_blur_level_summary">应用模糊时的强度</string>
     <!-- Pulse music visualizer -->
     <string name="pulse_settings_title">脉冲均衡器</string>
-    <string name="pulse_settings_summary">导航栏和锁屏的音频图形均衡器</string>
+    <string name="pulse_settings_summary">播放音乐时在导航栏和锁屏显示音频图形均衡器</string>
+    <string name="lockscreen_pulse_enabled_title">锁屏</string>
+    <string name="lockscreen_pulse_enabled_summary">在锁屏显示可视化程序</string>
+    <string name="navigation_pulse_enabled_title">导航栏</string>
+    <string name="navigation_pulse_enabled_summary">在导航栏中显示可视化器。如果启用，可视化器将会接管锁屏</string>
     <string name="ambient_pulse_enabled_title">环境脉冲</string>
     <string name="ambient_pulse_enabled_summary">息屏显示视觉效果</string>
     <string name="pulse_bass_haptics_title">低音触觉</string>
@@ -1463,6 +1476,25 @@
     <string name="dynamic_bar_event_call_summary">来电和正在通话</string>
     <string name="dynamic_bar_event_media">媒体播放</string>
     <string name="dynamic_bar_event_media_summary">正在播放的音乐和音频控制</string>
+    <string name="dynamic_bar_event_lyrics">歌词</string>
+    <string name="dynamic_bar_event_lyrics_summary">展开媒体卡片展示滚动歌词</string>
+    <string name="dynamic_bar_lyrics_title">歌词</string>
+    <string name="dynamic_bar_lyrics_settings_summary">语言、屏幕与歌词服务器</string>
+    <string name="dynamic_bar_lyrics_language">歌词语言</string>
+    <string name="dynamic_bar_lyrics_language_original">原始</string>
+    <string name="dynamic_bar_lyrics_language_romanized">罗马音译</string>
+    <string name="dynamic_bar_lyrics_language_translated">翻译</string>
+    <string name="dynamic_bar_lyrics_translate_to">翻译为</string>
+    <string name="dynamic_bar_lyrics_translate_to_system">系统语言(%1$s)</string>
+    <string name="dynamic_bar_lyrics_device_languages">设备语言</string>
+    <string name="dynamic_bar_lyrics_device_languages_summary">下载歌曲对应语种包，无需上传歌词即可本地翻译</string>
+    <string name="dynamic_bar_lyrics_online_translation">在线翻译</string>
+    <string name="dynamic_bar_lyrics_online_translation_summary">未安装本地翻译引擎时，将歌词发送至谷歌翻译</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on">保持屏幕常亮</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on_summary">卡片展开并显示播放歌曲歌词时</string>
+    <string name="dynamic_bar_lyrics_sources">自定义歌词服务器</string>
+    <string name="dynamic_bar_lyrics_sources_message">优先按顺序在 lrclib.net 之前请求。输入以分号分隔的 https 地址：需支持 /v1/lyrics 和 /v2/lyrics 接口，或是以 /lyrics 结尾的地址。每台服务器会接收歌曲标题、艺人、时长以及来源应用信息。</string>
+    <string name="dynamic_bar_lyrics_sources_none">无，仅使用 lrclib.net</string>
     <string name="dynamic_bar_event_notification">通知栏</string>
     <string name="dynamic_bar_event_notification_summary">收到通知提醒</string>
     <string name="dynamic_bar_compact_notifications">紧凑型通知</string>

@@ -602,6 +602,15 @@
     <!-- Quick setting categories -->
     <string name="qs_misc_category">Ajustes varios</string>
     <string name="qs_footer_category">Pie de página</string>
+    <!-- Shade layout -->
+    <string name="shade_layout_title">Shade layout</string>
+    <string name="shade_layout_combined">Combined</string>
+    <string name="shade_layout_split">Split</string>
+    <string name="shade_layout_combined_summary">Swipe down from anywhere at the top of the screen to open quick settings and notifications together.</string>
+    <string name="shade_layout_split_summary">Swipe down from the top right corner for quick settings, or from anywhere else at the top for notifications. Swipe sideways to switch between them.</string>
+    <string name="shade_layout_split_area_title">Quick settings swipe zone</string>
+    <string name="shade_layout_split_area_summary">How much of the status bar, from the right edge, opens quick settings</string>
+    <string name="shade_layout_quick_pulldown_unavailable">Not available with the split shade layout</string>
     <!-- QS clock -->
     <string name="qs_clock_title">Reloj</string>
     <string name="qs_clock_summary">Mostrar reloj en el encabezado de la barra de estado rápida</string>
@@ -1302,7 +1311,11 @@
     <string name="ls_media_art_blur_level_summary">Intensidad de Difuminado Cuando se Aplica el Filtro de Desenfoque</string>
     <!-- Pulse music visualizer -->
     <string name="pulse_settings_title">Visualizador Musical</string>
-    <string name="pulse_settings_summary">Ecualizador gráfico de audio para la barra de navegación y pantalla de bloqueo</string>
+    <string name="pulse_settings_summary">Show a bar visualizer on the lock screen or navigation bar while music is playing</string>
+    <string name="lockscreen_pulse_enabled_title">Lock screen</string>
+    <string name="lockscreen_pulse_enabled_summary">Show visualizer on the lock screen</string>
+    <string name="navigation_pulse_enabled_title">Barra de navegación</string>
+    <string name="navigation_pulse_enabled_summary">Show visualizer in the navigation bar. The lock screen visualizer takes over while locked if enabled</string>
     <string name="ambient_pulse_enabled_title">Pulse en pantalla ambiente</string>
     <string name="ambient_pulse_enabled_summary">Mostrar Visualizador en Pantalla Ambiente</string>
     <string name="pulse_bass_haptics_title">Vibración de graves</string>
@@ -1465,6 +1478,25 @@
     <string name="dynamic_bar_event_call_summary">Llamadas entrantes y activas</string>
     <string name="dynamic_bar_event_media">Reproducción multimedia</string>
     <string name="dynamic_bar_event_media_summary">Reproduciendo controles de música y audio</string>
+    <string name="dynamic_bar_event_lyrics">Letras</string>
+    <string name="dynamic_bar_event_lyrics_summary">Letras sincronizadas en la tarjeta multimedia expandida</string>
+    <string name="dynamic_bar_lyrics_title">Letras</string>
+    <string name="dynamic_bar_lyrics_settings_summary">Servidores de idioma, pantalla y letras</string>
+    <string name="dynamic_bar_lyrics_language">Idioma de las letras</string>
+    <string name="dynamic_bar_lyrics_language_original">Original</string>
+    <string name="dynamic_bar_lyrics_language_romanized">Romanizado</string>
+    <string name="dynamic_bar_lyrics_language_translated">Traducir</string>
+    <string name="dynamic_bar_lyrics_translate_to">Traducir a</string>
+    <string name="dynamic_bar_lyrics_translate_to_system">Idioma del sistema (%1$s)</string>
+    <string name="dynamic_bar_lyrics_device_languages">Idiomas en el dispositivo</string>
+    <string name="dynamic_bar_lyrics_device_languages_summary">Descargue los idiomas en los que están sus canciones para traducirlas sin enviar las letras a ningún sitio</string>
+    <string name="dynamic_bar_lyrics_online_translation">Traducir en línea</string>
+    <string name="dynamic_bar_lyrics_online_translation_summary">Cuando no haya ningún traductor instalado en el dispositivo, envíe las letras a Google Translate</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on">Mantener la pantalla encendida</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on_summary">Mientras la tarjeta expandida muestra las letras de una canción en reproducción</string>
+    <string name="dynamic_bar_lyrics_sources">Servidores de letras personalizados</string>
+    <string name="dynamic_bar_lyrics_sources_message">Se consultarán antes de lrclib.net, en orden. Ingrese direcciones https separadas por punto y coma: una dirección base que responda a /v1/lyrics y /v2/lyrics, o una dirección que termine en /lyrics. Cada servidor recibirá el título, el artista, la duración y la aplicación de cada canción.</string>
+    <string name="dynamic_bar_lyrics_sources_none">Ninguno, solo lrclib.net</string>
     <string name="dynamic_bar_event_notification">Notificaciones</string>
     <string name="dynamic_bar_event_notification_summary">Alertas de notificación entrantes</string>
     <string name="dynamic_bar_compact_notifications">Notificaciones compactas</string>
