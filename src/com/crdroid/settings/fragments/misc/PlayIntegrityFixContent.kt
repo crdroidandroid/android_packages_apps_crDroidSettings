@@ -38,8 +38,8 @@ import com.android.settings.R
 
 /** Dialog shown over the Play Integrity Fix screen. The fragment sets it, [PifDialogs] renders it. */
 internal sealed interface PifDialog {
-    object Channel : PifDialog
-    class DevicePicker(val names: List<String>, val selected: Int) : PifDialog
+    class Channel(val selected: Int) : PifDialog
+    class DevicePicker(val names: List<String>, val selected: Int, val subtitle: String?) : PifDialog
     object Delete : PifDialog
     object ResetFlags : PifDialog
     class VerboseLogs(val entries: List<String>, val selected: Int) : PifDialog
@@ -385,7 +385,7 @@ private fun PifDialogs(state: PifUiState, actions: PifActions) {
     val dismiss = { state.dialog = null }
     when (val dialog = state.dialog) {
         null -> Unit
-        PifDialog.Channel -> SpoofChoiceDialog(
+        is PifDialog.Channel -> SpoofChoiceDialog(
             title = stringResource(R.string.pif_select_channel),
             options = listOf(
                 stringResource(R.string.pif_channel_latest_release),
@@ -395,12 +395,13 @@ private fun PifDialogs(state: PifUiState, actions: PifActions) {
                 stringResource(R.string.pif_channel_latest_release_summary),
                 stringResource(R.string.pif_channel_canary_release_summary),
             ),
-            selected = -1,
+            selected = dialog.selected,
             onPick = { actions.onPickChannel(canary = it == 1) },
             onDismiss = dismiss,
         )
         is PifDialog.DevicePicker -> SpoofChoiceDialog(
             title = stringResource(R.string.pif_select_device),
+            subtitle = dialog.subtitle,
             options = dialog.names,
             selected = dialog.selected,
             onPick = actions::onPickDevice,

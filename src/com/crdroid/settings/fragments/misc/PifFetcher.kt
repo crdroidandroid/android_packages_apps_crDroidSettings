@@ -47,8 +47,13 @@ internal object PifFetcher {
         data class Error(val message: String) : PifFetchResult()
     }
 
-    /** Devices offered by [channel] and, for Canary, the Flash Tool API key. */
-    data class DeviceList(val devices: List<PifDevice>, val apiKey: String?)
+    /** Devices offered by [channel], their Android version and, for Canary, the Flash Tool API key. */
+    data class DeviceList(
+        val devices: List<PifDevice>,
+        val apiKey: String?,
+        val version: Int? = null,
+        val qpr: Int = 0,
+    )
 
     val DEVICE_MODEL_MAP = mapOf(
         "oriole" to "Pixel 6",
@@ -118,7 +123,7 @@ internal object PifFetcher {
     }
 
     fun fetchDevices(channel: PifChannel): DeviceList = when (channel) {
-        PifChannel.LATEST_RELEASE -> DeviceList(fetchAvailableDevices(), null)
+        PifChannel.LATEST_RELEASE -> fetchAvailableDevices()
         PifChannel.CANARY -> fetchAvailableCanaryDevices().let { DeviceList(it.first, it.second) }
     }
 
@@ -155,16 +160,24 @@ internal object PifFetcher {
     }
 
     /** Scrapes the developer site for every device with a beta OTA. */
-    private fun fetchAvailableDevices(): List<PifDevice> {
+    private fun fetchAvailableDevices(): DeviceList {
         val knownVersions = fetchKnownVersions()
 
-        val maxVersion = knownVersions.firstOrNull() ?: return emptyList()
+        val maxVersion = knownVersions.firstOrNull() ?: return DeviceList(emptyList(), null)
         val versions = listOf(maxVersion + 1) + knownVersions
 
         for (version in versions) {
-            try {
-                val downloadUrl = "$GOOGLE_URL/about/versions/$version/download-ota"
-                val otaHtml = URL(downloadUrl).readText(StandardCharsets.UTF_8)
+            val qprs = try {
+                Regex("""href="/about/versions/$version/qpr(\d+)/download-ota"""")
+                    .findAll(URL("$GOOGLE_URL/about/versions/$version").readText(StandardCharsets.UTF_8))
+                    .map { it.groupValues[1].toInt() }.toSet().sortedDescending()
+            } catch (_: Exception) { emptyList() }
+
+            // Newest QPR first, then the base release.
+            for (qpr in qprs + 0) try {
+                val path = if (qpr > 0) "$version/qpr$qpr" else "$version"
+                val otaHtml = URL("$GOOGLE_URL/about/versions/$path/download-ota")
+                    .readText(StandardCharsets.UTF_8)
                 val otaList = Regex("""href="(https://dl\.google\.com/[^"]*ota/([^/"]+_beta)[^"]*?)"""")
                     .findAll(otaHtml).map { it.groupValues[1] to it.groupValues[2] }.toList()
                 if (otaList.isEmpty()) continue
@@ -178,10 +191,10 @@ internal object PifFetcher {
                     val model = DEVICE_MODEL_MAP[device] ?: device
                     devices.add(PifDevice(product, device, model, otaUrl))
                 }
-                if (devices.isNotEmpty()) return devices
+                if (devices.isNotEmpty()) return DeviceList(devices, null, version, qpr)
             } catch (_: Exception) { continue }
         }
-        return emptyList()
+        return DeviceList(emptyList(), null)
     }
 
     /** Reads the OTA metadata of [pifDevice] and builds the config from it. */

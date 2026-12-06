@@ -60,6 +60,7 @@ internal object PifAutoRefresh {
     private const val PREFS = "pif_auto_refresh"
     private const val PREF_LAST_CHECKED = "last_checked"
     private const val PREF_LAST_UPDATED = "last_updated"
+    private const val PREF_LAST_CHANNEL = "last_channel"
 
     data class Source(val channel: PifChannel, val device: String, val model: String)
 
@@ -110,6 +111,15 @@ internal object PifAutoRefresh {
     fun lastChecked(context: Context): Long? =
         if (!isUnlocked(context)) null
         else prefs(context).getLong(PREF_LAST_CHECKED, 0L).takeIf { it > 0 }
+
+    fun lastChannel(context: Context): PifChannel =
+        runCatching {
+            PifChannel.valueOf(prefs(context).getString(PREF_LAST_CHANNEL, null)!!)
+        }.getOrDefault(PifChannel.LATEST_RELEASE)
+
+    fun setLastChannel(context: Context, channel: PifChannel) {
+        prefs(context).edit().putString(PREF_LAST_CHANNEL, channel.name).apply()
+    }
 
     fun sync(context: Context) {
         val ctx = context.applicationContext

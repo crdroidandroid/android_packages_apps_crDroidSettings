@@ -76,11 +76,14 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
 
     private val actions = object : PifActions {
         override fun onFetch() {
-            ui.dialog = PifDialog.Channel
+            ui.dialog = PifDialog.Channel(PifAutoRefresh.lastChannel(requireContext()).ordinal)
         }
 
-        override fun onPickChannel(canary: Boolean) =
-            fetchDevices(if (canary) PifChannel.CANARY else PifChannel.LATEST_RELEASE)
+        override fun onPickChannel(canary: Boolean) {
+            val channel = if (canary) PifChannel.CANARY else PifChannel.LATEST_RELEASE
+            PifAutoRefresh.setLastChannel(requireContext(), channel)
+            fetchDevices(channel)
+        }
 
         override fun onPickDevice(index: Int) {
             pickerDevices.getOrNull(index)?.let { generateAndSave(it) }
@@ -337,7 +340,12 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                         val current = list.devices.indexOfFirst { it.device == ui.config["DEVICE"] }
                             .takeIf { it >= 0 }
                             ?: list.devices.indexOfFirst { it.device in suggested }
-                        ui.dialog = PifDialog.DevicePicker(names, current)
+                        val subtitle = list.version?.let {
+                            if (list.qpr > 0) getString(R.string.pif_android_version_qpr, it, list.qpr)
+                            else getString(R.string.pif_android_version, it)
+                        }
+                            ?: getString(R.string.pif_android_canary).takeIf { channel == PifChannel.CANARY }
+                        ui.dialog = PifDialog.DevicePicker(names, current, subtitle)
                     }
                 }
             } catch (e: CancellationException) {
