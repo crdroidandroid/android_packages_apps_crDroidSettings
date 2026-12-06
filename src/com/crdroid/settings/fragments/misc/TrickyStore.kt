@@ -59,9 +59,7 @@ class TrickyStore : SettingsPreferenceFragment() {
         if (result.resultCode != Activity.RESULT_OK) return@registerForActivityResult
         result.data?.data?.let { uri ->
             try {
-                val bytes = requireContext().contentResolver.openInputStream(uri)
-                    ?.use { it.readBytes() } ?: ByteArray(0)
-                importKeybox(bytes.toString(Charsets.UTF_8))
+                importKeybox(readImport(uri, MAX_KEYBOX_BYTES))
             } catch (e: Exception) {
                 toast(getString(R.string.ts_failed, e.message ?: ""))
             }
@@ -74,9 +72,7 @@ class TrickyStore : SettingsPreferenceFragment() {
         if (result.resultCode != Activity.RESULT_OK) return@registerForActivityResult
         result.data?.data?.let { uri ->
             try {
-                val text = requireContext().contentResolver.openInputStream(uri)
-                    ?.use { it.readBytes().toString(StandardCharsets.UTF_8) } ?: ""
-                importTargets(text)
+                importTargets(readImport(uri, MAX_TARGETS_BYTES))
             } catch (e: Exception) {
                 toast(getString(R.string.ts_failed, e.message ?: ""))
             }
@@ -248,7 +244,7 @@ class TrickyStore : SettingsPreferenceFragment() {
             return
         }
         val encoded = Base64.encodeToString(xml.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
-        Settings.Secure.putString(requireContext().contentResolver, KEYBOX_KEY, encoded)
+        putSecure(KEYBOX_KEY, encoded)
         KeyboxMonitor.sync(requireContext())
         stopGmsFamily()
         toast(getString(R.string.ts_keybox_imported))
@@ -536,12 +532,24 @@ class TrickyStore : SettingsPreferenceFragment() {
                 return
             }
         }
-        Settings.Secure.putString(requireContext().contentResolver, TARGET_KEY, text)
+        putSecure(TARGET_KEY, text)
         toast(getString(R.string.ts_target_list_imported))
         refreshStatus()
     }
 
     // ---- Helpers ---------------------------------------------------------------------------
+
+    private fun readImport(uri: Uri, maxBytes: Int): String {
+        val bytes = requireContext().contentResolver.openInputStream(uri)
+            ?.use { it.readNBytes(maxBytes + 1) } ?: ByteArray(0)
+        require(bytes.size <= maxBytes) { getString(R.string.ts_file_too_large) }
+        return bytes.toString(StandardCharsets.UTF_8)
+    }
+
+    private fun putSecure(key: String, value: String) =
+        check(Settings.Secure.putString(requireContext().contentResolver, key, value)) {
+            getString(R.string.ts_write_failed)
+        }
 
     private fun stopGmsFamily() {
         val am = requireContext().getSystemService(ActivityManager::class.java)
@@ -555,6 +563,9 @@ class TrickyStore : SettingsPreferenceFragment() {
         internal const val KEYBOX_KEY = "spoof_trickystore_keybox"
         private const val TARGET_KEY = TrickyStoreAppSettings.TARGET_KEY
         internal const val PATCH_KEY = "spoof_trickystore_patch"
+
+        private const val MAX_KEYBOX_BYTES = 64 * 1024
+        private const val MAX_TARGETS_BYTES = 256 * 1024
 
         private const val KEYBOX_GUIDE_URL =
             "https://crdroid.net/blog/2026-11-07-keybox-and-pif-with-crDroid"
