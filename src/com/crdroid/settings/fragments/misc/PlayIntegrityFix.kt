@@ -86,11 +86,11 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
 
     private val actions = object : PifActions {
         override fun onFetch() {
-            ui.dialog = PifDialog.Channel(PifAutoRefresh.lastChannel(requireContext()).ordinal)
+            ui.dialog = PifDialog.Channel(
+                PifFetcher.CHANNELS.indexOf(PifAutoRefresh.lastChannel(requireContext())))
         }
 
-        override fun onPickChannel(canary: Boolean) {
-            val channel = if (canary) PifChannel.CANARY else PifChannel.LATEST_RELEASE
+        override fun onPickChannel(channel: PifChannel) {
             PifAutoRefresh.setLastChannel(requireContext(), channel)
             fetchDevices(channel)
         }
@@ -268,9 +268,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
             ui.autoRefreshSummary = ""
             return
         }
-        val channel = getString(
-            if (source.channel == PifChannel.CANARY) R.string.pif_channel_canary_release
-            else R.string.pif_channel_latest_release)
+        val channel = getString(channelLabel(source.channel))
         val model = source.model.ifEmpty { source.device }
         ui.autoRefreshSummary = if (!ui.autoRefreshEnabled) {
             getString(R.string.pif_auto_refresh_summary_off, model, channel)
