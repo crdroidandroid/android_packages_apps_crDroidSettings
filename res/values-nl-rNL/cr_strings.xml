@@ -829,6 +829,7 @@ Een kleine donatie helpt dit project in leven te houden en te verbeteren. U kunt
     <string name="screen_off_animation_iris">Iris</string>
     <string name="screen_off_animation_desaturate">Desatureren</string>
     <string name="screen_off_animation_shutter">Sluitertijd</string>
+    <string name="screen_off_animation_blackhole">Zwartgat</string>
     <!-- Fingerprint authentication vibration -->
     <string name="fp_success_vibrate_title">Vingerafdruk authenticatie trillen</string>
     <string name="fp_success_vibrate_summary">Trillen bij succesvolle vingerafdruk verificatie</string>
@@ -1577,6 +1578,9 @@ Een kleine donatie helpt dit project in leven te houden en te verbeteren. U kunt
     <string name="pif_fetched_model">Vingerafdruk voor %s opgehaald</string>
     <string name="pif_import">Import</string>
     <string name="pif_imported_as">Geïmporteerd als %s</string>
+    <string name="pif_file_too_large">Configuratiebestand is te groot</string>
+    <string name="pif_not_a_config">Geen geldige PIF configuratie</string>
+    <string name="pif_write_failed">Configuratie kon niet worden opgeslagen</string>
     <string name="pif_delete_title">Verwijder %s?</string>
     <string name="pif_delete_message">Dit configuratiebestand zal permanent worden verwijderd.</string>
     <string name="pif_deleted">Verwijderd %s</string>
@@ -1590,9 +1594,14 @@ Een kleine donatie helpt dit project in leven te houden en te verbeteren. U kunt
     <string name="pif_no_api_key">Failed to extract Flash Tool API key</string>
     <string name="pif_select_device">Apparaat selecteren</string>
     <string name="pif_device_suggested">%1$s · Voorgesteld</string>
+    <string name="pif_android_version">Android %1$d</string>
+    <string name="pif_android_version_qpr">Android %1$d QPR%2$d</string>
+    <string name="pif_android_canary">Android Canary</string>
     <string name="pif_select_channel">Selecteer kanaal</string>
-    <string name="pif_channel_latest_release">Nieuwste uitgave</string>
+    <string name="pif_channel_latest_release">Beta release</string>
     <string name="pif_channel_latest_release_summary">Fingerprint from the current beta OTA</string>
+    <string name="pif_channel_qpr_release">QPR release</string>
+    <string name="pif_channel_qpr_release_summary">Vingerafdruk van de nieuwste QPR beta OTA</string>
     <string name="pif_channel_canary_release">Canary release</string>
     <string name="pif_channel_canary_release_summary">Newest Canary build from the Android Flash Tool</string>
     <!-- Play Integrity Fix: periodic auto-refresh of a fetched fingerprint -->
@@ -1759,6 +1768,8 @@ Een kleine donatie helpt dit project in leven te houden en te verbeteren. U kunt
         <item quantity="other">Added %d apps</item>
     </plurals>
     <string name="ts_failed">Mislukt: %s</string>
+    <string name="ts_file_too_large">Bestand is te groot</string>
+    <string name="ts_write_failed">Kan de instellingen niet opslaan</string>
     <string name="ts_footer_body">1. Obtain a valid keybox XML from a trusted source. Keyboxes are not provided; you must find one yourself.\n2. Tap \"Import keybox\" and load the file. Its revocation status is checked with Google right away and again every 24 hours while you visit this screen.\n3. Google Play Services, the Play Store and other common targets are added automatically. Open \"Manage target apps\" to change them.\n4. Set target mode to \"Leaf\" if your device has a working TEE, otherwise leave it as Auto.\n5. Recheck your Play Integrity status.\n\nIf Google revokes a keybox, it may still allow passing up to device integrity even though strong integrity will fail.</string>
     <string name="ts_verification_mode">Verificatie modus</string>
     <string name="ts_verification_auto_count">%1$d automatisch</string>

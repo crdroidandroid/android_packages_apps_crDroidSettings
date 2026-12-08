@@ -607,14 +607,14 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <string name="qs_misc_category">Diverse</string>
     <string name="qs_footer_category">Subsol</string>
     <!-- Shade layout -->
-    <string name="shade_layout_title">Shade layout</string>
-    <string name="shade_layout_combined">Combined</string>
-    <string name="shade_layout_split">Split</string>
-    <string name="shade_layout_combined_summary">Swipe down from anywhere at the top of the screen to open quick settings and notifications together.</string>
-    <string name="shade_layout_split_summary">Swipe down from the top right corner for quick settings, or from anywhere else at the top for notifications. Swipe sideways to switch between them.</string>
-    <string name="shade_layout_split_area_title">Quick settings swipe zone</string>
-    <string name="shade_layout_split_area_summary">How much of the status bar, from the right edge, opens quick settings</string>
-    <string name="shade_layout_quick_pulldown_unavailable">Not available with the split shade layout</string>
+    <string name="shade_layout_title">Dispunerea umbrelor</string>
+    <string name="shade_layout_combined">Combinat</string>
+    <string name="shade_layout_split">Divizare</string>
+    <string name="shade_layout_combined_summary">Glisați în jos de oriunde în partea de sus a ecranului pentru a deschide setările rapide și notificările împreună.</string>
+    <string name="shade_layout_split_summary">Glisați în jos din colțul din dreapta sus pentru setări rapide sau de oriunde altundeva în partea de sus pentru notificări. Glisați lateral pentru a comuta între ele.</string>
+    <string name="shade_layout_split_area_title">Setări rapide zona glisată</string>
+    <string name="shade_layout_split_area_summary">Cât de mult din bara de stare din partea dreaptă, deschide setări rapide</string>
+    <string name="shade_layout_quick_pulldown_unavailable">Nu este disponibil cu umbra scindată</string>
     <!-- QS clock -->
     <string name="qs_clock_title">Ceas</string>
     <string name="qs_clock_summary">Afisare ceas in antet la bara de stare</string>
@@ -832,6 +832,7 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <string name="screen_off_animation_iris">Iris</string>
     <string name="screen_off_animation_desaturate">Desaturat</string>
     <string name="screen_off_animation_shutter">Obturator</string>
+    <string name="screen_off_animation_blackhole">Blackhole</string>
     <!-- Fingerprint authentication vibration -->
     <string name="fp_success_vibrate_title">Vibrație autentificare amprentă</string>
     <string name="fp_success_vibrate_summary">Vibrează când autentificarea cu amprentă are succes</string>
@@ -1317,11 +1318,11 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <string name="ls_media_art_blur_level_summary">Intensitate estompare atunci când se aplică filtru de estompare</string>
     <!-- Pulse music visualizer -->
     <string name="pulse_settings_title">Vizualizator Pulse</string>
-    <string name="pulse_settings_summary">Show a bar visualizer on the lock screen or navigation bar while music is playing</string>
-    <string name="lockscreen_pulse_enabled_title">Lock screen</string>
-    <string name="lockscreen_pulse_enabled_summary">Show visualizer on the lock screen</string>
+    <string name="pulse_settings_summary">Arată o bară de vizualizare pe ecranul de blocare sau bara de navigare în timp ce muzica este redată</string>
+    <string name="lockscreen_pulse_enabled_title">Ecran blocare</string>
+    <string name="lockscreen_pulse_enabled_summary">Arată vizualizatorul pe ecranul de blocare</string>
     <string name="navigation_pulse_enabled_title">Bară de navigare</string>
-    <string name="navigation_pulse_enabled_summary">Show visualizer in the navigation bar. The lock screen visualizer takes over while locked if enabled</string>
+    <string name="navigation_pulse_enabled_summary">Arată vizualizatorul în bara de navigare. Vizualizatorul ecranului de blocare preia controlul când este blocat</string>
     <string name="ambient_pulse_enabled_title">Pulse pe ecran ambiental</string>
     <string name="ambient_pulse_enabled_summary">Arată vizualizatorul pe ecranul ambiental</string>
     <string name="pulse_bass_haptics_title">Vibrațiile basului</string>
@@ -1485,25 +1486,25 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <string name="dynamic_bar_event_call_summary">Apeluri primite și active</string>
     <string name="dynamic_bar_event_media">Redare media</string>
     <string name="dynamic_bar_event_media_summary">Acum se redă muzica și controalele audio</string>
-    <string name="dynamic_bar_event_lyrics">Lyrics</string>
-    <string name="dynamic_bar_event_lyrics_summary">Synced lyrics in the expanded media card</string>
-    <string name="dynamic_bar_lyrics_title">Lyrics</string>
-    <string name="dynamic_bar_lyrics_settings_summary">Language, screen and lyric servers</string>
-    <string name="dynamic_bar_lyrics_language">Lyrics language</string>
-    <string name="dynamic_bar_lyrics_language_original">Original</string>
-    <string name="dynamic_bar_lyrics_language_romanized">Romanized</string>
-    <string name="dynamic_bar_lyrics_language_translated">Translate</string>
-    <string name="dynamic_bar_lyrics_translate_to">Translate to</string>
-    <string name="dynamic_bar_lyrics_translate_to_system">System language (%1$s)</string>
-    <string name="dynamic_bar_lyrics_device_languages">On-device languages</string>
-    <string name="dynamic_bar_lyrics_device_languages_summary">Download the languages your songs are in, to translate them without sending lyrics anywhere</string>
-    <string name="dynamic_bar_lyrics_online_translation">Translate online</string>
-    <string name="dynamic_bar_lyrics_online_translation_summary">When no on-device translator is installed, send lyrics to Google Translate</string>
-    <string name="dynamic_bar_lyrics_keep_screen_on">Keep screen on</string>
-    <string name="dynamic_bar_lyrics_keep_screen_on_summary">While the expanded card shows lyrics of a playing song</string>
-    <string name="dynamic_bar_lyrics_sources">Custom lyric servers</string>
-    <string name="dynamic_bar_lyrics_sources_message">Asked before lrclib.net, in order. Enter https addresses separated by semicolons: a base address answering /v1/lyrics and /v2/lyrics, or an address ending in /lyrics. Each server receives the title, artist, length and app of every song.</string>
-    <string name="dynamic_bar_lyrics_sources_none">None, lrclib.net only</string>
+    <string name="dynamic_bar_event_lyrics">Versuri</string>
+    <string name="dynamic_bar_event_lyrics_summary">Versuri sincronizate în cardul media extins</string>
+    <string name="dynamic_bar_lyrics_title">Versuri</string>
+    <string name="dynamic_bar_lyrics_settings_summary">Servere lingvistice, de ecran și lichefiate</string>
+    <string name="dynamic_bar_lyrics_language">Limba versurilor</string>
+    <string name="dynamic_bar_lyrics_language_original">Originală</string>
+    <string name="dynamic_bar_lyrics_language_romanized">Romanizat</string>
+    <string name="dynamic_bar_lyrics_language_translated">Tradu</string>
+    <string name="dynamic_bar_lyrics_translate_to">Tradu în</string>
+    <string name="dynamic_bar_lyrics_translate_to_system">Limba sistemului (%1$s)</string>
+    <string name="dynamic_bar_lyrics_device_languages">Limbi pe dispozitiv</string>
+    <string name="dynamic_bar_lyrics_device_languages_summary">Descarcă limbile în care sunt cântecele tale, pentru a le traduce fără a trimite versuri oriunde</string>
+    <string name="dynamic_bar_lyrics_online_translation">Traducere online</string>
+    <string name="dynamic_bar_lyrics_online_translation_summary">Când nu este instalată nicio traducătoare pe dispozitiv, trimite versuri către Google Translate</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on">Păstrați ecranul pornit</string>
+    <string name="dynamic_bar_lyrics_keep_screen_on_summary">În timp ce cartela extinsă arată versurile unei melodii de redat</string>
+    <string name="dynamic_bar_lyrics_sources">Servere logice personalizate</string>
+    <string name="dynamic_bar_lyrics_sources_message">Întrebat înainte de lrclib.net, în ordine. Introduceți adrese https separate prin punct și virgulă: o adresă de bază răspunzând /v1/versuri și /v2/versuri, sau o adresă care se termină în /versuri. Fiecare server primește titlul, artistul, lungimea și aplicația fiecărei melodii.</string>
+    <string name="dynamic_bar_lyrics_sources_none">Niciuna, doar lrclib.net</string>
     <string name="dynamic_bar_event_notification">Notificări</string>
     <string name="dynamic_bar_event_notification_summary">Alerte notificări primite</string>
     <string name="dynamic_bar_compact_notifications">Notificări compacte</string>
@@ -1584,6 +1585,9 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <string name="pif_fetched_model">Amprentă preluată pentru %s</string>
     <string name="pif_import">Importă</string>
     <string name="pif_imported_as">Importat ca %s</string>
+    <string name="pif_file_too_large">Config file is too large</string>
+    <string name="pif_not_a_config">Not a valid PIF config</string>
+    <string name="pif_write_failed">Could not save config</string>
     <string name="pif_delete_title">Ştergeţi %s?</string>
     <string name="pif_delete_message">Acest fișier de configurare va fi șters definitiv.</string>
     <string name="pif_deleted">S-a șters %s</string>
@@ -1597,9 +1601,14 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <string name="pif_no_api_key">Extragere cheie Flash Tool API eșuată</string>
     <string name="pif_select_device">Selectaţi dispozitivul</string>
     <string name="pif_device_suggested">%1$s · Sugerat</string>
+    <string name="pif_android_version">Android %1$d</string>
+    <string name="pif_android_version_qpr">Android %1$d QPR%2$d</string>
+    <string name="pif_android_canary">Android Canary</string>
     <string name="pif_select_channel">Selectați canalul</string>
-    <string name="pif_channel_latest_release">Ultima versiune</string>
+    <string name="pif_channel_latest_release">Beta release</string>
     <string name="pif_channel_latest_release_summary">Amprentă din beta OTA curentă</string>
+    <string name="pif_channel_qpr_release">QPR release</string>
+    <string name="pif_channel_qpr_release_summary">Fingerprint from the newest QPR beta OTA</string>
     <string name="pif_channel_canary_release">Versiune experimentală</string>
     <string name="pif_channel_canary_release_summary">Cea mai nouă versiune canary din unealta Flash Android</string>
     <!-- Play Integrity Fix: periodic auto-refresh of a fetched fingerprint -->
@@ -1769,6 +1778,8 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
         <item quantity="other">Adăugat aplicații %d</item>
     </plurals>
     <string name="ts_failed">Eșuat: %s</string>
+    <string name="ts_file_too_large">File is too large</string>
+    <string name="ts_write_failed">Could not save to settings</string>
     <string name="ts_footer_body">1. Obține o cheie XML validă dintr-o sursă de încredere. Keybox-urile nu sunt furnizate; trebuie să găsești una singur.\n2. Apasă \"Importă keybox\" și încarcă fișierul. Starea de revocare este verificată cu Google imediat și din nou la fiecare 24 de ore în timp ce vizitați acest ecran.\n3. Serviciile Google Play, Magazinul Play şi alte obiective comune sunt adăugate automat. Deschide \"Gestionează aplicațiile țintă\" pentru a le schimba.\n4. Setați modul țintă la \"Leaf\" în cazul în care dispozitivul are un TEE funcțional, altfel lăsați-l ca Auto.\n5. Reverifica starea ta de integritate.\n\nDacă Google revocă un keybox, acesta poate permite totuși trecerea la integritatea dispozitivului, chiar dacă integritatea puternică va eșua.</string>
     <string name="ts_verification_mode">Mod verificare</string>
     <string name="ts_verification_auto_count">%1$d automat</string>

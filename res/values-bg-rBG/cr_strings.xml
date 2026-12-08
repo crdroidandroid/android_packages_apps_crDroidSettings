@@ -829,6 +829,7 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="screen_off_animation_iris">Iris</string>
     <string name="screen_off_animation_desaturate">Desaturate</string>
     <string name="screen_off_animation_shutter">Shutter</string>
+    <string name="screen_off_animation_blackhole">Blackhole</string>
     <!-- Fingerprint authentication vibration -->
     <string name="fp_success_vibrate_title">Вибрация при удостоверяване с пръстов отпечатък</string>
     <string name="fp_success_vibrate_summary">Вибрация при успешно удостоверяване с пръстов отпечатък</string>
@@ -1577,6 +1578,9 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="pif_fetched_model">Събран е пръстовият отпечатък за %s</string>
     <string name="pif_import">Import</string>
     <string name="pif_imported_as">Вмъкнато като %s</string>
+    <string name="pif_file_too_large">Config file is too large</string>
+    <string name="pif_not_a_config">Not a valid PIF config</string>
+    <string name="pif_write_failed">Could not save config</string>
     <string name="pif_delete_title">Изтрий %s?</string>
     <string name="pif_delete_message">Този конфигурационен файл ще бъде изтрит завинаги.</string>
     <string name="pif_deleted">%s е изтрито</string>
@@ -1590,9 +1594,14 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="pif_no_api_key">Failed to extract Flash Tool API key</string>
     <string name="pif_select_device">Избери устройство</string>
     <string name="pif_device_suggested">%1$s · Suggested</string>
+    <string name="pif_android_version">Android %1$d</string>
+    <string name="pif_android_version_qpr">Android %1$d QPR%2$d</string>
+    <string name="pif_android_canary">Android Canary</string>
     <string name="pif_select_channel">Изберете канал</string>
-    <string name="pif_channel_latest_release">Последна версия</string>
+    <string name="pif_channel_latest_release">Beta release</string>
     <string name="pif_channel_latest_release_summary">Fingerprint from the current beta OTA</string>
+    <string name="pif_channel_qpr_release">QPR release</string>
+    <string name="pif_channel_qpr_release_summary">Fingerprint from the newest QPR beta OTA</string>
     <string name="pif_channel_canary_release">Версия Canary</string>
     <string name="pif_channel_canary_release_summary">Newest Canary build from the Android Flash Tool</string>
     <!-- Play Integrity Fix: periodic auto-refresh of a fetched fingerprint -->
@@ -1759,6 +1768,8 @@ A small donation helps keep this project alive and improving. You can dismiss th
         <item quantity="other">Added %d apps</item>
     </plurals>
     <string name="ts_failed">Грешно: %s</string>
+    <string name="ts_file_too_large">File is too large</string>
+    <string name="ts_write_failed">Could not save to settings</string>
     <string name="ts_footer_body">1. Obtain a valid keybox XML from a trusted source. Keyboxes are not provided; you must find one yourself.\n2. Tap \"Import keybox\" and load the file. Its revocation status is checked with Google right away and again every 24 hours while you visit this screen.\n3. Google Play Services, the Play Store and other common targets are added automatically. Open \"Manage target apps\" to change them.\n4. Set target mode to \"Leaf\" if your device has a working TEE, otherwise leave it as Auto.\n5. Recheck your Play Integrity status.\n\nIf Google revokes a keybox, it may still allow passing up to device integrity even though strong integrity will fail.</string>
     <string name="ts_verification_mode">Режим за проверка</string>
     <string name="ts_verification_auto_count">%1$d автоматично</string>
