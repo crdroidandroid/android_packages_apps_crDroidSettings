@@ -87,6 +87,13 @@
             android:summary="@string/power_end_call_summary"
             android:persistent="false"/>
 
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="power_long_press_squeeze"
+            android:icon="@drawable/ic_fullscreen"
+            android:title="@string/power_long_press_squeeze_title"
+            android:summary="@string/power_long_press_squeeze_summary"
+            android:defaultValue="true" />
+
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="torch_long_press_power_gesture"
             android:icon="@drawable/ic_flashlight"
