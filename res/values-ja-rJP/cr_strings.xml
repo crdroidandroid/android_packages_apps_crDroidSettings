@@ -198,6 +198,8 @@
     <string name="volbtn_cursor_control_on_reverse">音量の上 / 下ボタンでカーソルを右 / 左に移動</string>
     <string name="power_end_call_title">通話を終了</string>
     <string name="power_end_call_summary">電源ボタンを押して通話を終了します</string>
+    <string name="power_long_press_squeeze_title">Squeeze effect</string>
+    <string name="power_long_press_squeeze_summary">Squeeze the screen edges while holding the power button</string>
     <string name="swap_volume_buttons_title">再配置</string>
     <string name="swap_volume_buttons_summary">画面回転時に音量ボタンを入れ替えます</string>
     <string name="button_wake_title">画面を点灯</string>
@@ -825,6 +827,16 @@
     <string name="screen_off_animation_iris">アイリス</string>
     <string name="screen_off_animation_desaturate">彩度を下げる</string>
     <string name="screen_off_animation_shutter">シャッター</string>
+    <string name="screen_off_animation_blackhole">ブラックホール</string>
+    <string name="screen_off_animation_burn">Burn</string>
+    <string name="screen_off_animation_particle">パーティクル</string>
+    <string name="screen_off_animation_shatter">Shatter</string>
+    <string name="screen_off_animation_neon">Neon</string>
+    <string name="screen_off_animation_halftone">Halftone</string>
+    <string name="screen_off_animation_flash">稲妻</string>
+    <string name="screen_off_animation_thermal">Thermal</string>
+    <string name="screen_off_animation_peel">Peel</string>
+    <string name="screen_off_animation_ripple">リップル（波紋）</string>
     <!-- Fingerprint authentication vibration -->
     <string name="fp_success_vibrate_title">指紋認証時の振動</string>
     <string name="fp_success_vibrate_summary">指紋認証が成功した際に振動させます</string>
@@ -1570,6 +1582,9 @@
     <string name="pif_fetched_model">%s のフィンガープリントを取得しました</string>
     <string name="pif_import">インポート</string>
     <string name="pif_imported_as">%s としてインポートされました</string>
+    <string name="pif_file_too_large">設定ファイルが大きすぎます</string>
+    <string name="pif_not_a_config">有効な PIF 設定ではありません</string>
+    <string name="pif_write_failed">設定を保存できませんでした</string>
     <string name="pif_delete_title">%s を削除しますか？</string>
     <string name="pif_delete_message">この設定ファイルは完全に削除されます。</string>
     <string name="pif_deleted">%s を削除しました</string>
@@ -1583,9 +1598,14 @@
     <string name="pif_no_api_key">Flash Tool API キーの抽出に失敗しました</string>
     <string name="pif_select_device">デバイスを選択</string>
     <string name="pif_device_suggested">%1$s ・提案</string>
+    <string name="pif_android_version">Android %1$d</string>
+    <string name="pif_android_version_qpr">Android %1$d QPR%2$d</string>
+    <string name="pif_android_canary">Android Canary</string>
     <string name="pif_select_channel">チャンネルを選択</string>
-    <string name="pif_channel_latest_release">最新のリリース</string>
+    <string name="pif_channel_latest_release">ベータリリース</string>
     <string name="pif_channel_latest_release_summary">現在のベータ版OTAからのフィンガープリント</string>
+    <string name="pif_channel_qpr_release">QPR リリース</string>
+    <string name="pif_channel_qpr_release_summary">最新のQPRベータ版OTAからのフィンガープリント</string>
     <string name="pif_channel_canary_release">Canary リリース</string>
     <string name="pif_channel_canary_release_summary">Android Flash ツールからの最新のCanary ビルド</string>
     <!-- Play Integrity Fix: periodic auto-refresh of a fetched fingerprint -->
@@ -1749,6 +1769,8 @@
         <item quantity="other">%d アプリを追加しました</item>
     </plurals>
     <string name="ts_failed">失敗: %s</string>
+    <string name="ts_file_too_large">ファイルサイズが大きすぎます</string>
+    <string name="ts_write_failed">設定を保存できませんでした</string>
     <string name="ts_footer_body">1.信頼できる情報元から有効なキーボックスのXMLファイルを入手します。　※キーボックスは同梱されていないため、ご自身で探して入手する必要があります。\n2.「キーボックスをインポート」をタップしてファイルを読み込みます。失効状態はすぐにチェックされ、この画面を開いている間は24時間ごとに再確認されます。\n3.Google Play開発者サービス、Google Playストア、その他の主要な対象アプリは自動的に追加されます。変更したい場合は「対象アプリの管理」を開いてください。\n4.端末のTEEが正常に機能している場合はターゲットモードを「Leaf」に設定し、そうでない場合は「自動」のままにしてください。\n5.再度Play Integrityのステータスを確認します。\n\nGoogleによってキーボックスが失効された場合、Strong integrityの検証には失敗しますが、Device integrityまでは通過できることがあります。</string>
     <string name="ts_verification_mode">確認モード</string>
     <string name="ts_verification_auto_count">%1$d 自動</string>

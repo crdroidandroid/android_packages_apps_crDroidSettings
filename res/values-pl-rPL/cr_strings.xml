@@ -200,6 +200,8 @@ udzielanie wsparcia, jeśli tylko możesz. Twoje wsparcie wiele dla nas znaczy!<
     <string name="volbtn_cursor_control_on_reverse">Podgłaśnianie/ściszanie porusza kursorem w prawo/lewo</string>
     <string name="power_end_call_title">Zakończ połączenie</string>
     <string name="power_end_call_summary">Kończenie bieżącego połączenia naciśnięciem przycisku zasilania</string>
+    <string name="power_long_press_squeeze_title">Efekt ściśnięcia</string>
+    <string name="power_long_press_squeeze_summary">Ściskanie krawędzi ekranu poprzez przytrzymanie wciśniętego przycisku zasilania</string>
     <string name="swap_volume_buttons_title">Zmień orientację</string>
     <string name="swap_volume_buttons_summary">Zamieniaj przyciski głośności po obróceniu ekranu</string>
     <string name="button_wake_title">Wybudź urządzenie</string>
@@ -836,6 +838,16 @@ udzielanie wsparcia, jeśli tylko możesz. Twoje wsparcie wiele dla nas znaczy!<
     <string name="screen_off_animation_iris">Źrenica</string>
     <string name="screen_off_animation_desaturate">Zmniejszanie nasycenia</string>
     <string name="screen_off_animation_shutter">Migawka</string>
+    <string name="screen_off_animation_blackhole">Czarna dziura</string>
+    <string name="screen_off_animation_burn">Spalanie</string>
+    <string name="screen_off_animation_particle">Cząsteczka</string>
+    <string name="screen_off_animation_shatter">Rozbijanie</string>
+    <string name="screen_off_animation_neon">Neon</string>
+    <string name="screen_off_animation_halftone">Półton</string>
+    <string name="screen_off_animation_flash">Błysk</string>
+    <string name="screen_off_animation_thermal">Cieplna</string>
+    <string name="screen_off_animation_peel">Obieranie</string>
+    <string name="screen_off_animation_ripple">Falowanie</string>
     <!-- Fingerprint authentication vibration -->
     <string name="fp_success_vibrate_title">Wibracja uwierzytelniania odcisku palca</string>
     <string name="fp_success_vibrate_summary">Wibracje po udanym uwierzytelnieniu odcisku palca</string>
@@ -1592,6 +1604,9 @@ udzielanie wsparcia, jeśli tylko możesz. Twoje wsparcie wiele dla nas znaczy!<
     <string name="pif_fetched_model">Pobrano odcisk palca dla %s</string>
     <string name="pif_import">Importuj</string>
     <string name="pif_imported_as">Zaimportowano jako %s</string>
+    <string name="pif_file_too_large">Plik konfiguracyjny jest zbyt duży</string>
+    <string name="pif_not_a_config">Nieprawidłowa konfiguracja PIF</string>
+    <string name="pif_write_failed">Nie można zapisać konfiguracji</string>
     <string name="pif_delete_title">Usunąć %s?</string>
     <string name="pif_delete_message">Ten plik konfiguracyjny zostanie trwale usunięty.</string>
     <string name="pif_deleted">Usunięto %s</string>
@@ -1605,9 +1620,14 @@ udzielanie wsparcia, jeśli tylko możesz. Twoje wsparcie wiele dla nas znaczy!<
     <string name="pif_no_api_key">Nie udało się wyodrębnić klucza API Flash Tool</string>
     <string name="pif_select_device">Wybierz urządzenie</string>
     <string name="pif_device_suggested">%1$s · Sugerowane</string>
+    <string name="pif_android_version">Android %1$d</string>
+    <string name="pif_android_version_qpr">Android %1$d QPR%2$d</string>
+    <string name="pif_android_canary">Android Canary</string>
     <string name="pif_select_channel">Wybierz kanał</string>
-    <string name="pif_channel_latest_release">Najnowsze wydanie</string>
+    <string name="pif_channel_latest_release">Wersja Beta</string>
     <string name="pif_channel_latest_release_summary">Odcisk palca z aktualnej wersji beta OTA</string>
+    <string name="pif_channel_qpr_release">Wersja QPR</string>
+    <string name="pif_channel_qpr_release_summary">Odcisk palca od najnowszej wersji QPR beta OTA</string>
     <string name="pif_channel_canary_release">Wydanie Canary</string>
     <string name="pif_channel_canary_release_summary">Najnowsza wersja Canary z narzędzia Android Flash Tool</string>
     <!-- Play Integrity Fix: periodic auto-refresh of a fetched fingerprint -->
@@ -1780,6 +1800,8 @@ udzielanie wsparcia, jeśli tylko możesz. Twoje wsparcie wiele dla nas znaczy!<
         <item quantity="other">Dodano %d aplikacji</item>
     </plurals>
     <string name="ts_failed">Niepowodzenie: %s</string>
+    <string name="ts_file_too_large">Plik jest zbyt duży</string>
+    <string name="ts_write_failed">Nie można zapisać do ustawień</string>
     <string name="ts_footer_body">1. Pobierz poprawny plik XML zestawu kluczy z zaufanego źródła. Zestawy kluczy nie są udostępniane; musisz samodzielnie znaleźć odpowiedni.\n2. Naciśnij „Importuj zestaw kluczy” i załaduj plik. Jego status unieważnienia jest sprawdzany w serwisie Google natychmiast, a następnie co 24 godziny, gdy przeglądasz ten ekran.\n3. Usługi Google Play, Sklep Play i inne popularne cele są dodawane automatycznie. Aby je zmienić, otwórz opcję „Zarządzaj aplikacjami docelowymi”.\n4. Ustaw tryb docelowy na „Liść”, jeśli twoje urządzenie posiada działające środowisko TEE, w przeciwnym razie pozostaw ustawienie „Automatyczny”.\n5. Ponownie sprawdź status integralności w Play.\n\nJeśli Google unieważni zestaw kluczy, może nadal zezwolić na przejście do poziomu integralności urządzenia, nawet jeśli test silnej integralności zakończy się niepowodzeniem.</string>
     <string name="ts_verification_mode">Tryb weryfikacji</string>
     <string name="ts_verification_auto_count">%1$d auto</string>

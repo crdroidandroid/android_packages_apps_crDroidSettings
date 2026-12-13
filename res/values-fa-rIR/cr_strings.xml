@@ -199,6 +199,8 @@
     <string name="volbtn_cursor_control_on_reverse">زدن کلید بالا/پایین صدا باعث رفتن مکان‌نما به چپ/راست می‌شود</string>
     <string name="power_end_call_title">پایان تماس</string>
     <string name="power_end_call_summary">پایان تماس جاری با فشردن دکمه پاور</string>
+    <string name="power_long_press_squeeze_title">اثر فشردگی</string>
+    <string name="power_long_press_squeeze_summary">در حالی که دکمه پاور را نگه داشته‌اید، لبه‌های صفحه نمایش را فشار دهید</string>
     <string name="swap_volume_buttons_title">جهت گیری مجدد</string>
     <string name="swap_volume_buttons_summary">هنگام چرخش صفحه، عملکرد کلیدهای صدا برعکس شود</string>
     <string name="button_wake_title">بیدار کردن دستگاه</string>
@@ -829,6 +831,16 @@
     <string name="screen_off_animation_iris">قوس</string>
     <string name="screen_off_animation_desaturate">غیر اشباع</string>
     <string name="screen_off_animation_shutter">دیافراگم</string>
+    <string name="screen_off_animation_blackhole">سیاهچاله</string>
+    <string name="screen_off_animation_burn">Burn</string>
+    <string name="screen_off_animation_particle">ذره</string>
+    <string name="screen_off_animation_shatter">Shatter</string>
+    <string name="screen_off_animation_neon">Neon</string>
+    <string name="screen_off_animation_halftone">Halftone</string>
+    <string name="screen_off_animation_flash">فلاش</string>
+    <string name="screen_off_animation_thermal">Thermal</string>
+    <string name="screen_off_animation_peel">Peel</string>
+    <string name="screen_off_animation_ripple">موج‌دار</string>
     <!-- Fingerprint authentication vibration -->
     <string name="fp_success_vibrate_title">لرزش هنگام تایید اثر انگشت</string>
     <string name="fp_success_vibrate_summary">لرزش زمانی که شناسایی اثر انگشت موفقیت امیز باشد</string>
@@ -1577,6 +1589,9 @@
     <string name="pif_fetched_model">اثر انگشت برای %s دریافت شد</string>
     <string name="pif_import">وارد کردن</string>
     <string name="pif_imported_as">جای‌گذاری شده به عنوان %s</string>
+    <string name="pif_file_too_large">فایل پیکربندی بیش از حد بزرگ است</string>
+    <string name="pif_not_a_config">پیکربندی PIF معتبر نیست</string>
+    <string name="pif_write_failed">ذخیره پیکربندی امکان‌پذیر نبود</string>
     <string name="pif_delete_title">%s حذف شود؟</string>
     <string name="pif_delete_message">این فایل پیکربندی به طور دائم حذف خواهد شد.</string>
     <string name="pif_deleted">%s حذف شد</string>
@@ -1590,9 +1605,14 @@
     <string name="pif_no_api_key">استخراج کلید API ابزار فلش ناموفق بود</string>
     <string name="pif_select_device">انتخاب دستگاه</string>
     <string name="pif_device_suggested">%1$s - پیشنهادی</string>
+    <string name="pif_android_version">اندروید %1$d</string>
+    <string name="pif_android_version_qpr">اندروید %1$d انتشار‌فصلی%2$d</string>
+    <string name="pif_android_canary">اندروید قناری</string>
     <string name="pif_select_channel">انتخاب کانال</string>
-    <string name="pif_channel_latest_release">آخرین نسخه</string>
+    <string name="pif_channel_latest_release">نسخه آزمایشی</string>
     <string name="pif_channel_latest_release_summary">اثر انگشت از نسخه بتای فعلی بروزرسانی بی‌سیم</string>
+    <string name="pif_channel_qpr_release">انتشار فصلی</string>
+    <string name="pif_channel_qpr_release_summary">اثر انگشت از جدیدترین نسخه آزمایشی فصلی که به‌صورت OTA منتشر شده است</string>
     <string name="pif_channel_canary_release">نسخه کاناری</string>
     <string name="pif_channel_canary_release_summary">جدیدترین نسخه قناری از طریق ابزار فلش اندروید</string>
     <!-- Play Integrity Fix: periodic auto-refresh of a fetched fingerprint -->
@@ -1759,6 +1779,8 @@
         <item quantity="other">%d برنامه اضافه شد</item>
     </plurals>
     <string name="ts_failed">شکست خورد: %s</string>
+    <string name="ts_file_too_large">پرونده بسیار بزرگ است</string>
+    <string name="ts_write_failed">ذخیره در تنظیمات امکان‌پذیر نبود</string>
     <string name="ts_footer_body">۱. یک فایل XML معتبر برای جعبه کلید از یک منبع معتبر تهیه کنید. جعبه کلید ارائه نمی‌شود؛ باید خودتان یکی پیدا کنید.\n۲. روی «وارد کردن جعبه کلید» ضربه بزنید و فایل را بارگذاری کنید. وضعیت ابطال آن بلافاصله و دوباره هر ۲۴ ساعت یکبار هنگام بازدید از این صفحه با گوگل بررسی می‌شود.\n۳. سرویس‌های گوگل پلی، فروشگاه پلی و سایر اهداف رایج به طور خودکار اضافه می‌شوند. برای تغییر آنها، «مدیریت برنامه‌های هدف» را باز کنید.\n۴. اگر دستگاه شما TEE فعال دارد، حالت هدف را روی «برگ» تنظیم کنید، در غیر این صورت آن را روی خودکار بگذارید.\n۵. وضعیت یکپارچگی بازی خود را دوباره بررسی کنید.\n\nاگر گوگل یک جعبه کلید را لغو کند، ممکن است همچنان اجازه انتقال به یکپارچگی دستگاه را بدهد، حتی اگر یکپارچگی قوی از کار بیفتد.</string>
     <string name="ts_verification_mode">حالت احراز هویت</string>
     <string name="ts_verification_auto_count">%1$d خودکار</string>
