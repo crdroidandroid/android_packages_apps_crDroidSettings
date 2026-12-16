@@ -21,6 +21,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.os.Binder;
 import android.os.IBinder;
 import android.util.Log;
 
@@ -91,9 +92,18 @@ public class DozeService extends Service {
         }
     }
 
+    /*
+     * SystemUI binds to this service while a doze sensor gesture is enabled.
+     * The binding keeps our process out of the cached state, so the app
+     * freezer does not suspend it and sensor events keep being handled
+     * after the Settings UI has been left or closed.
+     */
+    private final IBinder mBinder = new Binder();
+
     @Override
     public IBinder onBind(Intent intent) {
-        return null;
+        if (DEBUG) Log.d(TAG, "Bound by " + intent);
+        return mBinder;
     }
 
     private void onDisplayOn() {
