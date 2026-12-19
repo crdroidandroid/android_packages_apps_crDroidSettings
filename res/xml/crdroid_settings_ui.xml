@@ -138,6 +138,17 @@
         android:summary="@string/charging_animation_summary"
         android:defaultValue="true" /> -->
 
+    <!-- Charging animation style -->
+    <Preference
+        android:key="charging_animation_style"
+        android:icon="@drawable/ic_battery_charging"
+        android:title="@string/charging_animation_title"
+        android:summary="@string/charging_animation_style_summary">
+        <intent
+            android:targetPackage="com.crdroid.themestore"
+            android:targetClass="com.crdroid.themestore.charging.ChargingAnimationsActivity" />
+    </Preference>
+
     <!-- Display Cutout -->
     <Preference
         android:key="display_cutout_force_fullscreen_settings"
