@@ -28,8 +28,11 @@
             android:key="lockscreen_custom_clock_style"
             android:icon="@drawable/ic_font"
             android:title="@string/lockscreen_custom_clock_style_title"
-            android:summary="@string/lockscreen_custom_clock_style_summary"
-            android:fragment="com.crdroid.settings.fragments.lockscreen.CustomClockPreview" />
+            android:summary="@string/lockscreen_custom_clock_style_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.clock.ClockStyleActivity" />
+        </Preference>
     </PreferenceCategory>
 
     <PreferenceCategory
