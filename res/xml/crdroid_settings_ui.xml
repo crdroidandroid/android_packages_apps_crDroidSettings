@@ -91,6 +91,17 @@
             android:targetClass="com.crdroid.themestore.fonts.EmojiPickerActivity" />
     </Preference>
 
+    <!-- System icon pack -->
+    <Preference
+        android:key="icon_pack"
+        android:icon="@drawable/ic_drawing"
+        android:title="@string/theme_customization_icon_pack_title"
+        android:summary="@string/theme_customization_icon_pack_summary">
+        <intent
+            android:targetPackage="com.crdroid.themestore"
+            android:targetClass="com.crdroid.themestore.iconpacks.IconPacksActivity" />
+    </Preference>
+
     <!-- Monet Theme Engine -->
     <Preference
         android:key="monet_engine"
