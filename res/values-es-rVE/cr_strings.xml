@@ -385,147 +385,11 @@
     <string name="theme_customization_wifi_icon_summary">Establecer icono de WiFi personalizado</string>
     <string name="theme_customization_navbar_title">Estilo de la Barra de navegación</string>
     <string name="theme_customization_navbar_summary">Establecer estilo personalizado de barra de navegación</string>
-    <string name="theme_customization_lock_clock_title">Estilo de fuente del reloj</string>
-    <string name="theme_customization_lock_clock_summary">Establecer el estilo de fuente del reloj de la pantalla de bloqueo</string>
     <string name="theme_customization_brightness_slider_title">Estilo de la barra de brillo</string>
     <string name="theme_customization_brightness_slider_summary">Establece un estilo personalizado de la barra de brillo</string>
-    <!-- Fonts -->
-    <string name="add_font"></string>
-    <string name="toast_failed_apply_font">No se pudo aplicar la fuente</string>
-    <string name="toast_invalid_font_file">Archivo de fuente inválido</string>
-    <string name="font_preview_quote">The quick brown fox jumps over the lazy dog.</string>
-    <string name="font_sample_glyphs">Aa</string>
-    <string name="font_sample_short">The quick brown fox</string>
-    <string name="font_sample_alphabet">ABCDEFGHIJKLM abcdefghijklm</string>
-    <string name="font_default">Predeterminado</string>
-    <string name="font_current">Fuente actual</string>
-    <string name="font_selected">Seleccionado</string>
-    <string name="font_system_section">Fuentes del sistema</string>
-    <string name="font_custom_section">Fuente personalizada</string>
-    <string name="font_custom_chip">Personalizado</string>
-    <string name="font_replace_custom">Instalar otra fuente</string>
-    <string name="font_replace">Reemplazar</string>
-    <string name="font_remove">Quitar</string>
-    <string name="font_reading">Leyendo archivo de fuente…</string>
-    <string name="font_installing">Instalando %1$s…</string>
-    <string name="font_install_failed">No se pudo instalar la fuente (error %1$d)</string>
-    <string name="font_apply_systemui_message">Las aplicaciones cambian a %1$s de inmediato. La barra de estado, la pantalla de bloqueo y los ajustes rápidos cambian después de que se reinicie SystemUI.</string>
-    <string name="font_apply_reboot_message">Esto elimina su fuente personalizada y cambia a %1$s. Es necesario reiniciar el dispositivo para que todas las aplicaciones utilicen la nueva fuente.</string>
-    <string name="font_apply_restart_now">Aplicar y reiniciar SystemUI</string>
-    <string name="font_apply_restart_later">Aplicar, reiniciar más tarde</string>
-    <string name="font_apply_reboot_now">Aplicar y reiniciar</string>
-    <string name="font_apply_reboot_later">Aplicar, reiniciar más tarde</string>
-    <string name="font_install_message">Esta fuente se utiliza para el texto del sistema y de las aplicaciones hasta que elija otra fuente. Solo se instala el estilo de este archivo, por lo que el texto en negrita y cursiva se genera a partir de él. El estilo de fuente se restablece a Predeterminado y es necesario reiniciar el dispositivo para aplicarlo en todas partes.</string>
-    <string name="font_install_reboot_now">Instalar y reiniciar</string>
-    <string name="font_install_reboot_later">Instalar, reiniciar más tarde</string>
-    <string name="font_pending_reboot_title">Reiniciar para finalizar</string>
-    <string name="font_pending_reboot_body">%1$s está configurada. Algunas aplicaciones mantienen la fuente anterior hasta que reinicie el dispositivo.</string>
-    <string name="font_pending_systemui_title">Reiniciar SystemUI para finalizar</string>
-    <string name="font_pending_systemui_body">%1$s está configurada. La barra de estado, la pantalla de bloqueo y los ajustes rápidos mantienen la fuente anterior hasta que se reinicie SystemUI.</string>
-    <string name="font_restart_systemui">Reiniciar SystemUI</string>
-    <string name="font_summary_pending_reboot">%1$s · reinicio pendiente</string>
-    <string name="font_summary_pending_systemui">%1$s · reinicio de SystemUI pendiente</string>
-    <string name="font_picker_footer">Los estilos de fuente proporcionados por el sistema se muestran arriba. Para utilizar una fuente propia, toque Añadir fuente y seleccione un archivo .ttf o .otf de hasta 64 MB. También puede descargar una desde Google Fonts, en Fuentes en línea. La fuente personalizada se utiliza en todo el texto del sistema y de las aplicaciones que emplean las fuentes estándar de la interfaz de usuario.</string>
-    <string name="font_error_title">No se pudo cambiar la fuente</string>
-    <string name="font_error_updater_disabled">Las fuentes personalizadas no están disponibles en este dispositivo. Requieren compatibilidad con fs-verity en el kernel y en la partición de datos.</string>
-    <string name="font_error_invalid_file">Este archivo no es una fuente que el sistema pueda utilizar. Solo se admiten fuentes OpenType (.ttf, .otf) de hasta 64 MB.</string>
-    <string name="font_error_invalid_name">Esta fuente no tiene un nombre PostScript, por lo que el sistema no puede registrarla.</string>
-    <string name="font_error_downgrading">El sistema ya tiene una versión más reciente de esta fuente.</string>
-    <string name="font_error_verification">El sistema no pudo proteger el archivo de fuente con fs-verity, por lo que no se instaló.</string>
-    <string name="font_error_storage">El sistema no pudo guardar la fuente. Compruebe que haya espacio de almacenamiento disponible e inténtelo de nuevo.</string>
-    <!-- Online fonts (Google Fonts) -->
-    <string name="online_fonts_section">Fuentes en línea</string>
-    <string name="online_fonts_title">Fuentes en línea</string>
-    <string name="online_fonts_browse">Explorar Google Fonts</string>
-    <string name="online_fonts_browse_summary">Explore más de 1.800 fuentes gratuitas de Google y dé un nuevo aspecto a su teléfono</string>
-    <string name="online_fonts_search">Buscar fuentes</string>
-    <string name="online_fonts_sort_name">A–Z</string>
-    <string name="online_fonts_category_all">Todas</string>
-    <string name="online_fonts_category_sans">Sans Serif</string>
-    <string name="online_fonts_category_serif">Serif</string>
-    <string name="online_fonts_category_display">Pantalla</string>
-    <string name="online_fonts_category_handwriting">Escritura a mano</string>
-    <string name="online_fonts_category_mono">Monoespaciada</string>
-    <plurals name="online_fonts_styles">
-        <item quantity="one">%d estilo</item>
-        <item quantity="other">%d estilos</item>
-    </plurals>
-    <string name="online_fonts_error">No se pudo cargar las fuentes de Google. Compruebe su conexión.</string>
-    <string name="online_fonts_empty_title">No se encontraron fuentes</string>
-    <string name="online_fonts_empty_body">Pruebe con otro nombre o categoría.</string>
-    <string name="online_fonts_downloading">Descargando…</string>
-    <string name="online_fonts_downloading_progress">Descargando... %1$d%%</string>
-    <string name="online_fonts_download_failed">No se pudo descargar este estilo.</string>
-    <string name="online_fonts_footer">Las fuentes provienen de Google Fonts y son gratuitas. Toque una para verla en detalle antes de instalarla o descárguela para instalarla más tarde. Las fuentes descargadas aparecen primero y funcionan sin conexión. Solo se instala el estilo seleccionado y es necesario reiniciar el dispositivo para aplicarlo en todo el sistema.</string>
-    <string name="online_fonts_downloaded">Descargado</string>
-    <string name="online_fonts_download_only">Descargar, instalar más tarde</string>
-    <string name="online_fonts_delete_download">Eliminar descarga</string>
-    <string name="online_fonts_download_done">%1$s descargado</string>
-    <string name="online_fonts_download_deleted">%1$s eliminado</string>
-    <string name="online_fonts_offline">No tiene conexión. Se muestran las fuentes descargadas.</string>
-    <string name="font_weight_thin">Delgada</string>
-    <string name="font_weight_extra_light">Extra ligera</string>
-    <string name="font_weight_light">Ligera</string>
-    <string name="font_weight_regular">Normal</string>
-    <string name="font_weight_medium">Mediana</string>
-    <string name="font_weight_semi_bold">Semi negrita</string>
-    <string name="font_weight_bold">Negrita</string>
-    <string name="font_weight_extra_bold">Extra negrita</string>
-    <string name="font_weight_black">Negra</string>
-    <string name="font_variant_italic">Cursiva</string>
-    <string name="font_variant_weight_italic">%1$s cursiva</string>
-    <string name="font_overlay_reset_failed">La fuente personalizada se instaló, pero no se pudo restablecer el estilo de fuente a Predeterminado</string>
     <!-- System emoji -->
     <string name="emoji_picker_title">Emoji del sistema</string>
     <string name="emoji_picker_summary">Usar su propia fuente de emojis</string>
-    <string name="emoji_presets_section">Estilos de emojis</string>
-    <string name="emoji_download_size">Descargar · %1$s</string>
-    <string name="emoji_downloading">Descargando %1$s… %2$d%%</string>
-    <string name="emoji_applying">Aplicando %1$s…</string>
-    <string name="emoji_downloaded">Descargado</string>
-    <string name="emoji_downloaded_size">Descargado · %1$s</string>
-    <string name="emoji_download_only">Descargar, aplicar más tarde</string>
-    <string name="emoji_download_done">%1$s descargado</string>
-    <string name="emoji_delete_download">Eliminar descarga</string>
-    <string name="emoji_catalog_error">No se pudo cargar los estilos de emojis. Compruebe su conexión.</string>
-    <string name="emoji_catalog_retry">Reintentar</string>
-    <string name="emoji_error_download">No se pudo descargar la fuente de emojis. Compruebe su conexión e inténtelo de nuevo.</string>
-    <string name="emoji_error_checksum">La fuente de emojis descargada no coincide con el archivo esperado. Inténtelo de nuevo más tarde.</string>
-    <string name="emoji_custom_section">Emoji personalizado</string>
-    <string name="emoji_replace_custom">Instalar otra fuente de emojis</string>
-    <string name="emoji_apply_restart_now">Aplicar y reiniciar</string>
-    <string name="emoji_apply_restart_later">Aplicar, reiniciar más tarde</string>
-    <string name="emoji_current">Emoji actuales</string>
-    <string name="emoji_add">Elegir fuente de emojis personalizada</string>
-    <string name="emoji_removing">Eliminando emojis personalizados…</string>
-    <string name="emoji_updating_apps">Actualizando emojis en las aplicaciones…</string>
-    <string name="emoji_install_message">Estos emojis reemplazarán a los emojis del sistema en todas las aplicaciones que utilicen la fuente del sistema. Al reiniciar ahora, se reiniciará SystemUI y se cerrarán todas las aplicaciones en ejecución para que utilicen los nuevos emojis. Si reinicia más tarde, cada aplicación los aplicará la próxima vez que se inicie.</string>
-    <string name="emoji_install_restart_now">Instalar y reiniciar</string>
-    <string name="emoji_install_restart_later">Instalar, reiniciar más tarde</string>
-    <string name="emoji_remove_title">¿Eliminar emojis personalizados?</string>
-    <string name="emoji_remove_message">Los emojis del sistema volverán una vez que SystemUI y las aplicaciones se reinicien. Reiniciar ahora cerrará todas las aplicaciones en ejecución. Las fuentes de emojis copiadas en las aplicaciones se eliminarán para que estas las obtengan nuevamente, y las aplicaciones afectadas se detendrán de forma forzada.</string>
-    <string name="emoji_remove_restart_now">Eliminar y reiniciar</string>
-    <string name="emoji_remove_restart_later">Eliminar, reiniciar más tarde</string>
-    <string name="emoji_pending_systemui_body">Hay %1$s emojis configurados. SystemUI y las aplicaciones en ejecución conservarán los emojis anteriores hasta que se reinicien. Reiniciar cerrará todas las aplicaciones en ejecución.</string>
-    <string name="emoji_apps_section">Aplicaciones de terceros</string>
-    <string name="emoji_apps_summary">Algunas aplicaciones incluyen o descargan sus propios emojis (Facebook, Messenger y las aplicaciones que utilizan los emojis descargables de Google). Restablecerlas copia tu fuente de emojis sobre la suya.</string>
-    <string name="emoji_apps_reset">Restablecer aplicaciones de terceros</string>
-    <string name="emoji_apps_confirm">Esto copia su fuente de emojis sobre todas las fuentes de emojis almacenadas en los datos de las aplicaciones, impide que Facebook y Messenger descarguen las suyas, borra las cachés de esas aplicaciones y de Gboard, y desactiva el proveedor de fuentes de Google Play Services. Las aplicaciones afectadas se detendrán de forma forzada. Vuelva a ejecutarlo después de que esas aplicaciones se actualicen.</string>
-    <string name="emoji_apps_confirm_button">Reiniciar</string>
-    <string name="emoji_apps_restore_summary">Si aplicaciones como Gboard, Facebook o Messenger siguen mostrando emojis de una fuente que ha eliminado, restaurarlos eliminará las fuentes de emojis copiadas para que cada aplicación obtenga las suyas nuevamente.</string>
-    <string name="emoji_apps_restore">Restaurar aplicaciones de terceros</string>
-    <string name="emoji_apps_restore_confirm">Esto elimina todas las fuentes de emojis almacenadas en los datos de las aplicaciones, permite que Facebook y Messenger descarguen las suyas nuevamente, borra las cachés de esas aplicaciones y de Gboard, y vuelve a activar el proveedor de fuentes de Google Play Services. Las aplicaciones afectadas se detienen de forma forzada.</string>
-    <string name="emoji_apps_restore_button">Restaurar</string>
-    <string name="emoji_apps_restored">Las aplicaciones que tenían una fuente de emojis copiada ahora obtienen la suya nuevamente.</string>
-    <plurals name="emoji_apps_done">
-        <item quantity="one">Se reemplazó %1$d fuente de emojis en los datos de las aplicaciones. Las aplicaciones que utilizan emojis descargables ahora utilizan los emojis del sistema.</item>
-        <item quantity="other">Se reemplazaron %1$d fuentes de emojis en los datos de las aplicaciones. Las aplicaciones que utilizan emojis descargables ahora utilizan los emojis del sistema.</item>
-    </plurals>
-    <string name="emoji_picker_footer">Los estilos de emojis se descargan del repositorio de temas de crDroid y se guardan en el dispositivo, por lo que puede cambiar entre ellos sin tener que volver a descargarlos. También puede añadir su propia fuente de emojis .ttf de hasta 128 MB, por ejemplo, desde un módulo de emojis de Magisk (system/fonts/NotoColorEmoji.ttf). Los emojis que no estén disponibles en una fuente seguirán utilizando los del sistema.</string>
-    <string name="emoji_error_title">No se pudo cambiar los emojis</string>
-    <string name="emoji_error_invalid_file">Este archivo no es una fuente de emojis compatible con el sistema. Seleccione una fuente .ttf de hasta 128 MB que contenga emojis a color.</string>
-    <string name="emoji_error_not_installed">Instale primero una fuente de emojis personalizada.</string>
-    <string name="emoji_error_generic">No se pudo cambiar los emojis (error %1$d)</string>
     <!-- Refresh rate -->
     <string name="default_refresh_rate_title_custom">Frecuencia de refresco predeterminada</string>
     <string name="peak_refresh_rate_title_custom">Frecuencia máxima de refresco</string>
@@ -575,6 +439,8 @@
     <string name="status_bar_battery_style_filled_circle">Círculo relleno</string>
     <string name="status_bar_battery_style_text">Texto</string>
     <string name="status_bar_battery_style_hidden">Oculto</string>
+    <string name="status_bar_battery_theme_title">Battery icon theme</string>
+    <string name="status_bar_battery_theme_summary">Replace the battery icon with a themed design</string>
     <string name="status_bar_battery_percent_title">Porcentaje de la batería</string>
     <string name="status_bar_battery_percent_hidden">Oculto</string>
     <string name="status_bar_battery_percent_text_inside">Dentro del icono</string>
@@ -848,6 +714,7 @@
     <!-- Charging animation -->
     <string name="charging_animation_title">Animación de carga</string>
     <string name="charging_animation_summary">Mostrar una animación cuando se conecte el cargador</string>
+    <string name="charging_animation_style_summary">Choose the animation shown when the device is plugged in</string>
     <!-- One shot automatic brightness -->
     <string name="auto_brightness_one_shot_title">Brillo automático en un toque</string>
     <string name="auto_brightness_one_shot_summary">El ajuste de brillo solo se producirá en el momento en que la pantalla esté encendida</string>
@@ -983,6 +850,8 @@
     <!-- Back gesture animation -->
     <string name="back_gesture_arrow_title">Animación del gesto atrás</string>
     <string name="back_gesture_arrow_summary">Mostrar una flecha animada para el gesto de atrás</string>
+    <string name="back_gesture_arrow_style_title">Back gesture arrow style</string>
+    <string name="back_gesture_arrow_style_summary">Choose how the back gesture arrow looks</string>
     <!-- Back gesture haptic -->
     <string name="back_gesture_haptic_title">Respuesta háptica para retroceder</string>
     <string name="back_gesture_haptic_summary">Vibrar al realizar el gesto de retroceder</string>
@@ -1273,7 +1142,6 @@
     <string name="reboot_required_title">Se requiere reinicio</string>
     <string name="reboot_required_message">Es necesario reiniciar para aplicar los cambios. ¿Reiniciar ahora?</string>
     <string name="action_later">Luego</string>
-    <string name="action_reboot_now">Reiniciar ahora</string>
     <!-- Notification / Power Menu Styles -->
     <string name="notification_style_title">Estilo de notificación</string>
     <string name="powermenu_style_title">Estilo del menú de apagado</string>
@@ -1413,21 +1281,6 @@
     <!-- Custom clock style -->
     <string name="lockscreen_custom_clock_style_title">Estilo de reloj personalizado</string>
     <string name="lockscreen_custom_clock_style_summary">Configurar estilos de reloj de la pantalla de bloqueo</string>
-    <string name="lockscreen_custom_clock_style_highlight_text">Desliza hacia la izquierda o derecha para previsualizar los estilos de reloj</string>
-    <string name="lockscreen_custom_clock_style_info">El estilo de reloj personalizado sustituye los estilos de reloj de AOSP por relojes personalizados. Smartspace quedará desactivado. En su lugar, puedes activar y utilizar el servicio de clima personalizado.</string>
-    <string name="lockscreen_custom_clock_opacity_title">Opacidad personalizada del reloj</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Ajustar la transparencia del estilo de reloj personalizado</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_title">Altura personalizada del reloj</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_summary">Ajustar la altura del estilo de reloj personalizado</string>
-    <string name="lockscreen_custom_clock_color_mode_title">Modo de color de reloj personalizado</string>
-    <string name="lockscreen_custom_clock_size_title">Tamaño del reloj</string>
-    <string name="lockscreen_custom_clock_size_summary">Escalar el reloj de la pantalla de bloqueo</string>
-    <string name="lockscreen_custom_clock_dynamic_size_title">Tamaño dinámico del reloj</string>
-    <string name="lockscreen_custom_clock_dynamic_size_summary">Aumenta el tamaño del reloj cuando no hay notificaciones ni contenido multimedia en la pantalla de bloqueo. Los estilos de reloj muy grandes mantienen su tamaño</string>
-    <string name="lockscreen_custom_clock_aod_anim_title">Animación personalizada de reloj AOD</string>
-    <string name="lockscreen_custom_clock_aod_anim_summary">Establecer animación AOD para estilo de reloj personalizado</string>
-    <string name="lockscreen_custom_clock_browse_all_clocks">Explorar todos los relojes</string>
-    <string name="lockscreen_custom_clock_applied"><xliff:g id="clock_name" example="Reloj OnePlus">%1$s</xliff:g> aplicado</string>
     <!-- QS Panel style -->
     <string name="qs_panel_style_title">Estilo del panel de ajustes rápidos</string>
     <string name="qs_panel_style_card">Estilo de tarjeta</string>
@@ -1555,9 +1408,6 @@
     <string name="dynamic_bar_footer_title">Acerca de la barra dinámica</string>
     <string name="dynamic_bar_footer_body">La Barra dinámica transforma tu barra de estado en un centro interactivo. Los indicadores de estado aparecen y se animan según los eventos del sistema, brindándote información de un vistazo sin interrumpir tu actividad. \n\n
 Cada tipo de evento tiene su propio color de acento y una tarjeta expandida con acciones rápidas.</string>
-    <!-- Themes -->
-    <string name="custom_system_theme_title">Temas</string>
-    <string name="custom_system_theme_summary">Personalizar la apariencia del sistema con temas y paquetes de iconos</string>
     <!-- Misc preference entries -->
     <string name="play_integrity_fix_title">Corrección de integridad de Google Play</string>
     <string name="play_integrity_fix_summary">Administrar la configuración PIF y las huellas dactilares del dispositivo para la integridad básica</string>
