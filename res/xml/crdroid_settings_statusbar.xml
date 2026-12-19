@@ -32,6 +32,16 @@
         </Preference>
 
         <Preference
+            android:key="signal_icons"
+            android:icon="@drawable/ic_signal"
+            android:title="@string/theme_customization_signal_icon_title"
+            android:summary="@string/theme_customization_signal_icon_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.signal.SignalIconsActivity" />
+        </Preference>
+
+        <Preference
             android:key="dynamic_bar"
             android:icon="@drawable/ic_dynamic_feed"
             android:title="@string/dynamic_bar"
