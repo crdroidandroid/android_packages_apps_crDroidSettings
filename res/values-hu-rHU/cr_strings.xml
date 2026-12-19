@@ -386,147 +386,11 @@ Egy kisebb adomány segít életben tartani és továbbfejleszteni a projektet. 
     <string name="theme_customization_wifi_icon_summary">Egyéni Wi-Fi-ikonstílus állítható be</string>
     <string name="theme_customization_navbar_title">A Navigációs sáv stílusa</string>
     <string name="theme_customization_navbar_summary">Egyéni navigációssáv-stílus beállítása</string>
-    <string name="theme_customization_lock_clock_title">Az Óra betűstílusa</string>
-    <string name="theme_customization_lock_clock_summary">A záróképernyő órájának betűtípusát állíthatja be</string>
     <string name="theme_customization_brightness_slider_title">A Fényerőcsúszka stílusa</string>
     <string name="theme_customization_brightness_slider_summary">Itt állíthatja be a csúszka egyéni stílusát</string>
-    <!-- Fonts -->
-    <string name="add_font">Betűtípus hozzáadása</string>
-    <string name="toast_failed_apply_font">Nem sikerült beállítani a betűkészletet</string>
-    <string name="toast_invalid_font_file">Hibás betűkészlet-fájl</string>
-    <string name="font_preview_quote">The quick brown fox jumps over the lazy dog.</string>
-    <string name="font_sample_glyphs">Aa</string>
-    <string name="font_sample_short">The quick brown fox</string>
-    <string name="font_sample_alphabet">ABCDEFGHIJKLM abcdefghijklm</string>
-    <string name="font_default">Alapértelmezett</string>
-    <string name="font_current">Jelenlegi betűtípus</string>
-    <string name="font_selected">Kiválasztva</string>
-    <string name="font_system_section">Rendszer betűtípusok</string>
-    <string name="font_custom_section">Egyéni betűtípus</string>
-    <string name="font_custom_chip">Egyéni</string>
-    <string name="font_replace_custom">Másik betűtípus telepítése</string>
-    <string name="font_replace">Csere</string>
-    <string name="font_remove">Eltávolítás</string>
-    <string name="font_reading">Betűtípusfájl olvasása…</string>
-    <string name="font_installing">%1$s telepítése…</string>
-    <string name="font_install_failed">Nem sikerült telepíteni a betűtípust (hiba %1$d)</string>
-    <string name="font_apply_systemui_message">Az alkalmazások azonnal átváltanak a(z) %1$s értékre. Az állapotsor, a lezárási képernyő és a gyorsbeállítások a Rendszer újraindulása után váltanak át.</string>
-    <string name="font_apply_reboot_message">Ez eltávolítja az egyéni betűtípust, és a helyére a(z) %1$s betűtípust állítja be. Az új betűtípus minden alkalmazásban való használatához újraindítás szükséges.</string>
-    <string name="font_apply_restart_now">Alkalmazás és a Rendszer újraindítása</string>
-    <string name="font_apply_restart_later">Alkalmazás, újraindítás később</string>
-    <string name="font_apply_reboot_now">Alkalmazás és újraindítás</string>
-    <string name="font_apply_reboot_later">Alkalmazás, újraindítás később</string>
-    <string name="font_install_message">Ez a betűtípus szolgál a rendszer és az alkalmazásszövegek megjelenítésére, amíg Ön másikat nem választ. A rendszer csak ezt a fájlstílust telepíti, így a félkövér és dőlt szövegek is ebből képződnek. A betűtípus stílusa visszaáll az alapértelmezettre; a módosítás teljes körű érvényesítéséhez újraindítás szükséges.</string>
-    <string name="font_install_reboot_now">Telepítés és újraindítás</string>
-    <string name="font_install_reboot_later">Telepítés, újraindítás később</string>
-    <string name="font_pending_reboot_title">Az újraindítás befejezi a folyamatot</string>
-    <string name="font_pending_reboot_body">A(z) %1$s be van állítva. Egyes alkalmazások az újraindításig megtartják az előző betűtípust.</string>
-    <string name="font_pending_systemui_title">A befejezéshez indítsd újra a Rendszert</string>
-    <string name="font_pending_systemui_body">A(z) %1$s be van állítva. Az állapotsor, a zárolási képernyő és a gyorsbeállítások a korábbi betűtípust használják, amíg a Rendszer újra nem indul.</string>
-    <string name="font_restart_systemui">Rendszer újraindítása</string>
-    <string name="font_summary_pending_reboot">%1$s · újraindítás függőben</string>
-    <string name="font_summary_pending_systemui">%1$s · Rendszer újraindítás függőben</string>
-    <string name="font_picker_footer">A rendszer-betűtípusok fent láthatók. Saját betűtípus használatához kattintson a \'Betűtípus hozzáadása\' lehetőségre, és válasszon ki egy legfeljebb 64 MB méretű .ttf vagy .otf fájlt. Az Online betűtípusok menüpontból a Google Fonts kínálatából is letölthet egyet. Az új betűtípus minden rendszer- és alkalmazás-szövegnél megjelenik, ami a szabványos felhasználói felületi betűtípusokat használja.</string>
-    <string name="font_error_title">A betűkészlet megváltoztatása nem sikerült</string>
-    <string name="font_error_updater_disabled">Ezen a készüléken nem használható egyéni betűtípus. A kernelben és az adatpartíción fs-verity támogatás szükséges.</string>
-    <string name="font_error_invalid_file">Ez a fájl nem olyan betűtípus, amelyet a rendszer használni tud. Kizárólag max. 64 MB méretű OpenType betűtípusok (.ttf, .otf) támogatottak.</string>
-    <string name="font_error_invalid_name">Ennek a betűtípusnak nincs PostScript-neve, ezért a rendszer nem tudja regisztrálni.</string>
-    <string name="font_error_downgrading">A rendszer jelenleg ennél frissebb verziót használ.</string>
-    <string name="font_error_verification">A rendszer nem tudta megvédeni a betűtípusfájlt az fs-verity-vel, ezért nem került telepítésre.</string>
-    <string name="font_error_storage">A rendszer nem tudta menteni a betűtípust. Szabadítson fel tárhelyet majd próbálja újra.</string>
-    <!-- Online fonts (Google Fonts) -->
-    <string name="online_fonts_section">Online betűtípusok</string>
-    <string name="online_fonts_title">Online betűtípusok</string>
-    <string name="online_fonts_browse">Böngésszen a Google betűtipusokból</string>
-    <string name="online_fonts_browse_summary">Válasszon több mint 1800 ingyenes betűtípusból a Google-tól, és varázsoljon teljesen új megjelenést telefonjának!</string>
-    <string name="online_fonts_search">Betűtípus-keresés</string>
-    <string name="online_fonts_sort_name">A–Z</string>
-    <string name="online_fonts_category_all">Az összes</string>
-    <string name="online_fonts_category_sans">Sans Serif</string>
-    <string name="online_fonts_category_serif">Serif</string>
-    <string name="online_fonts_category_display">Megjelenítés</string>
-    <string name="online_fonts_category_handwriting">Kézzelírott</string>
-    <string name="online_fonts_category_mono">Monospace</string>
-    <plurals name="online_fonts_styles">
-        <item quantity="one">%d stílus</item>
-        <item quantity="other">%d stílus</item>
-    </plurals>
-    <string name="online_fonts_error">A Google Betűtipusok nem tölthetők be. Ellenőrizze az internet-kapcsolatot.</string>
-    <string name="online_fonts_empty_title">Nem találhatók betűtípusok</string>
-    <string name="online_fonts_empty_body">Próbáljon más kategóriát vagy más nevet.</string>
-    <string name="online_fonts_downloading">Letöltés…</string>
-    <string name="online_fonts_downloading_progress">Letöltés… %1$d%%</string>
-    <string name="online_fonts_download_failed">Ez a stílus nem tölthető le.</string>
-    <string name="online_fonts_footer">A betűtípusok a Google Betűtípustól származnak, és ingyenesek. Koppintson rá az egyikre, hogy telepítés megtekinthesse, vagy töltse le, és telepítse később. A letöltött betűtípusok jelennek meg elsőként, és kapcsolat nélkül is használhatók. Csak a kiválasztott stílus kerül telepítésre, és az érvényesítéséhez – hogy mindenhol megjelenjen – újraindítás szükséges.</string>
-    <string name="online_fonts_downloaded">Letöltve</string>
-    <string name="online_fonts_download_only">Letöltés, telepítés később</string>
-    <string name="online_fonts_delete_download">Letöltés törlése</string>
-    <string name="online_fonts_download_done">%1$s letöltve</string>
-    <string name="online_fonts_download_deleted">%1$s törölve</string>
-    <string name="online_fonts_offline">Ön offline üzemmódba van. Csak a már letöltött betűtípusok láthatók.</string>
-    <string name="font_weight_thin">Vékony</string>
-    <string name="font_weight_extra_light">Rendkívül vékony</string>
-    <string name="font_weight_light">Vékonyított</string>
-    <string name="font_weight_regular">Szokásos</string>
-    <string name="font_weight_medium">Közepes</string>
-    <string name="font_weight_semi_bold">Enyhén vastagított</string>
-    <string name="font_weight_bold">Félkövér</string>
-    <string name="font_weight_extra_bold">Extrán vastag</string>
-    <string name="font_weight_black">Fekete</string>
-    <string name="font_variant_italic">Dőlt</string>
-    <string name="font_variant_weight_italic">%1$s dőlt</string>
-    <string name="font_overlay_reset_failed">Egyéni betűtípus telepítve, de a betűstílust nem sikerült visszaállítani az alapértelmezettre</string>
     <!-- System emoji -->
     <string name="emoji_picker_title">Rendszer-hangulatjelek</string>
     <string name="emoji_picker_summary">Használja saját emoji-csomagját</string>
-    <string name="emoji_presets_section">Hangulatjel-stílus</string>
-    <string name="emoji_download_size">Letöltés • %1$s</string>
-    <string name="emoji_downloading">%1$s letöltése... %2$d%%</string>
-    <string name="emoji_applying">%1$s beállítása...</string>
-    <string name="emoji_downloaded">Letöltve</string>
-    <string name="emoji_downloaded_size">%1$s • letöltve</string>
-    <string name="emoji_download_only">Letöltés, telepítés később</string>
-    <string name="emoji_download_done">%1$s letöltve</string>
-    <string name="emoji_delete_download">Letöltés törlése</string>
-    <string name="emoji_catalog_error">Nem lehet betölteni a hangulatjel-stílusokat. Ellenőrizze az internet-kapcsolatot.</string>
-    <string name="emoji_catalog_retry">Próbálja újra</string>
-    <string name="emoji_error_download">Nem lehet letölteni az emoji-csomagot. Ellenőrizze az internet-kapcsolatot, majd próbálja újra.</string>
-    <string name="emoji_error_checksum">A letöltött emoji-csomag nem egyezik meg azzal, amire szükség lenne. Próbálja újra később.</string>
-    <string name="emoji_custom_section">Egyéni emoji</string>
-    <string name="emoji_replace_custom">Másik hangulatjel-típus telepítése</string>
-    <string name="emoji_apply_restart_now">Alkalmazás és újraindítás</string>
-    <string name="emoji_apply_restart_later">Alkalmazás, újraindítás később</string>
-    <string name="emoji_current">Jelenlegi emoji</string>
-    <string name="emoji_add">Válasszon egyéni emoji-csomagot</string>
-    <string name="emoji_removing">Az egyéni emoji eltávolítása...</string>
-    <string name="emoji_updating_apps">Emojik frissítése az alkalmazásokban...</string>
-    <string name="emoji_install_message">Ezek az emojik minden olyan alkalmazásban lecserélik a rendszer-emojikat, amelyek rendszer-betűtípust használnak. Az újraindul a rendszerfelület , ez bezárja az összes futó alkalmazást, hogy azok átvegyék az új emojikat. Ha később indítja újra, az egyes alkalmazások a következő indításkor váltanak át.</string>
-    <string name="emoji_install_restart_now">Telepítés és újraindítás</string>
-    <string name="emoji_install_restart_later">Telepítés, újraindítás később</string>
-    <string name="emoji_remove_title">Eltávolítja az egyéni emojikat?</string>
-    <string name="emoji_remove_message">A rendszer-emojik a Rendszer és az alkalmazások újraindulását követően térnek vissza. Az újraindítás bezárja az összes futó alkalmazást. Az alkalmazásokba bemásolt emoji-betűtípusok törlődnek – így az alkalmazások újra letöltik a sajátjukat –, az érintett alkalmazásokat pedig a rendszer kényszerített leállítással bezárja.</string>
-    <string name="emoji_remove_restart_now">Eltávolítás és újraindítás</string>
-    <string name="emoji_remove_restart_later">Eltávolítás, újraindítás később</string>
-    <string name="emoji_pending_systemui_body">%1$s-emoji beállítva. A rendszerfelület és a futó alkalmazások az újraindításukig megtartják a korábbi emojit. Az újraindítás bezárja az összes futó alkalmazást.</string>
-    <string name="emoji_apps_section">Másik féltől származó alkalmazások</string>
-    <string name="emoji_apps_summary">Egyes alkalmazások saját emojikat tartalmaznak vagy töltenek le (Facebook, Messenger, és a Google letölthető hangulatjeleit használó alkalmazások). A visszaállításukkal a saját emoji-csomagodat másolod az övékre.</string>
-    <string name="emoji_apps_reset">Másik féltől származó alkalmazások visszaállítása</string>
-    <string name="emoji_apps_confirm">Ez az eljárás az alkalmazásadatokban tárolt összes emojit lecseréli a az Ön emoji-jára, megakadályozza, hogy a Facebook és a Messenger letöltse a sajátját, törli ezen alkalmazások, valamint a Gboard gyorsítótárát, továbbá kikapcsolja a Google Play-szolgáltatások betűtípus-szolgáltatóját.</string>
-    <string name="emoji_apps_confirm_button">Visszaállítás</string>
-    <string name="emoji_apps_restore_summary">Ha az olyan alkalmazások, mint a Gboard, a Facebook vagy a Messenger továbbra is egy olyan betűtípusból származó emojikat jelenítenek meg amelyet eltávolított, akkor a betűtípusok visszaállítása törli a másolt emoji-készleteket így minden alkalmazás újra letölti a sajátját.</string>
-    <string name="emoji_apps_restore">Harmadik féltől származó alkalmazások visszaállítása</string>
-    <string name="emoji_apps_restore_confirm">Ez törli az alkalmazásadatokban tárolt összes emojibetűtípust, lehetővé teszi a Facebook és a Messenger számára, hogy újra letöltsék a sajátjukat, törli ezen alkalmazások, valamint a Gboard gyorsítótárát, továbbá visszakapcsolja a Google Play-szolgáltatások betűtípus-szolgáltatóját. Az érintett alkalmazásokat a rendszer kényszerített leállítással bezárja.</string>
-    <string name="emoji_apps_restore_button">Visszaállítás</string>
-    <string name="emoji_apps_restored">Azok az alkalmazások, amelyek korábban másolt készletet használtak, most ismét a sajátjukat töltik le.</string>
-    <plurals name="emoji_apps_done">
-        <item quantity="one">%1$d emoji-készlet lecserélve az alkalmazás-adatokban. A letölthető hangulatjeleket használó alkalmazások mostantól a rendszer hangulatjeleire váltanak vissza. </item>
-        <item quantity="other">%1$d emoji-készlet lecserélve az alkalmazás-adatokban. A letölthető hangulatjeleket használó alkalmazások mostantól a rendszer hangulatjeleire váltanak vissza. </item>
-    </plurals>
-    <string name="emoji_picker_footer">Az emojistílusok a crDroid tématárából töltődnek le, és az eszközön tárolódnak, így újbóli letöltés nélkül válthat közöttük. Lehetősége van saját, legfeljebb 128 MB méretű .ttf formátumú emojibetűtípus hozzáadására is – például egy emojikat tartalmazó Magisk-modulból (system/fonts/NotoColorEmoji.ttf). Ha egy betűtípusból hiányoznak bizonyos emojik, azok a rendszer alapértelmezett emojikészletéből jelennek meg.</string>
-    <string name="emoji_error_title">Nem cserélhetőle az emoji</string>
-    <string name="emoji_error_invalid_file">Ez a fájl nem olyan emoji-típus, amelyet a rendszer használni tudna. Válasszon egy legfeljebb 128 MB méretű, színes hangulatjeleket tartalmazó .ttf betűtípust.</string>
-    <string name="emoji_error_not_installed">Előbb telepítsen egy egyéni emoji-csomagot.</string>
-    <string name="emoji_error_generic">Nem cserélhetőle az emoji ( %1$d hiba )</string>
     <!-- Refresh rate -->
     <string name="default_refresh_rate_title_custom">Alapértelmezett képernyőfrissítés</string>
     <string name="peak_refresh_rate_title_custom">Képernyőfrissítés-emelés</string>
@@ -576,6 +440,8 @@ Egy kisebb adomány segít életben tartani és továbbfejleszteni a projektet. 
     <string name="status_bar_battery_style_filled_circle">Tele kör</string>
     <string name="status_bar_battery_style_text">Szöveg</string>
     <string name="status_bar_battery_style_hidden">Rejtett</string>
+    <string name="status_bar_battery_theme_title">Battery icon theme</string>
+    <string name="status_bar_battery_theme_summary">Replace the battery icon with a themed design</string>
     <string name="status_bar_battery_percent_title">Akkumulátorszázalék</string>
     <string name="status_bar_battery_percent_hidden">Rejtett</string>
     <string name="status_bar_battery_percent_text_inside">Az ikon belsejében</string>
@@ -849,6 +715,7 @@ Egy kisebb adomány segít életben tartani és továbbfejleszteni a projektet. 
     <!-- Charging animation -->
     <string name="charging_animation_title">Töltésanimáció</string>
     <string name="charging_animation_summary">Töltéskor megjelenít egy animációt</string>
+    <string name="charging_animation_style_summary">Choose the animation shown when the device is plugged in</string>
     <!-- One shot automatic brightness -->
     <string name="auto_brightness_one_shot_title">Egylövéses automata-fényerő</string>
     <string name="auto_brightness_one_shot_summary">A fényerőbeállítás csak a képernyő bekapcsolásának pillanatában történik</string>
@@ -984,6 +851,8 @@ Egy kisebb adomány segít életben tartani és továbbfejleszteni a projektet. 
     <!-- Back gesture animation -->
     <string name="back_gesture_arrow_title">A Vissza gesztus animációja</string>
     <string name="back_gesture_arrow_summary">Mutasson egy animált nyilat a \'Vissza\'-mozdulatvezérléshez</string>
+    <string name="back_gesture_arrow_style_title">Back gesture arrow style</string>
+    <string name="back_gesture_arrow_style_summary">Choose how the back gesture arrow looks</string>
     <!-- Back gesture haptic -->
     <string name="back_gesture_haptic_title">Rezgés \'Vissza\'-vezérléskor</string>
     <string name="back_gesture_haptic_summary">Rezegni fog a készülék amikor a \'Vissza\'-vezérlőt használja</string>
@@ -1276,7 +1145,6 @@ Egy kisebb adomány segít életben tartani és továbbfejleszteni a projektet. 
     <string name="reboot_required_title">Újraindítás szükséges</string>
     <string name="reboot_required_message">A módosítások életbe léptetéséhez újra kell indítani a készüléket. Újraindítja most?</string>
     <string name="action_later">Később</string>
-    <string name="action_reboot_now">Újraindítás most</string>
     <!-- Notification / Power Menu Styles -->
     <string name="notification_style_title">Az Értesítések stílusa</string>
     <string name="powermenu_style_title">A kikapcsolási menü stílusa</string>
@@ -1416,21 +1284,6 @@ Egy kisebb adomány segít életben tartani és továbbfejleszteni a projektet. 
     <!-- Custom clock style -->
     <string name="lockscreen_custom_clock_style_title">Egyéni órastílus</string>
     <string name="lockscreen_custom_clock_style_summary">Itt állíthatja be a záróképernyő órastílusát</string>
-    <string name="lockscreen_custom_clock_style_highlight_text">Csúsztassa balra vagy jobbra az órastílusok megtekintéséhez</string>
-    <string name="lockscreen_custom_clock_style_info">Az egyéni órastílus az AOSP órastílusokat egyéni órákra cseréli. A Smartspace letiltásra kerül. Helyette engedélyezheti és használhatja az egyéni időjárás-előrejelzést.</string>
-    <string name="lockscreen_custom_clock_opacity_title">Egyéni óra-áttetszőség</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Az egyéni órastílus átlátszóságának beállítása</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_title">Egyéni óramagasság</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_summary">Az egyéni óramagasság beállítása</string>
-    <string name="lockscreen_custom_clock_color_mode_title">Az egyéni óra színmódja</string>
-    <string name="lockscreen_custom_clock_size_title">Óraméret</string>
-    <string name="lockscreen_custom_clock_size_summary">A záróképernyő órája méretezhető</string>
-    <string name="lockscreen_custom_clock_dynamic_size_title">A dinamikus óra mérete</string>
-    <string name="lockscreen_custom_clock_dynamic_size_summary">Az óra nagyítása, ha nincsenek értesítések vagy média a zárolási képernyőn. A különösen nagy órastílusok megtartják a méretüket</string>
-    <string name="lockscreen_custom_clock_aod_anim_title">Egyéni \"Mindig bekapcsolva\" óraanimáció</string>
-    <string name="lockscreen_custom_clock_aod_anim_summary">AOD animáció beállítása az egyéni órastílushoz</string>
-    <string name="lockscreen_custom_clock_browse_all_clocks">Nézelődés az összes Óra között</string>
-    <string name="lockscreen_custom_clock_applied"><xliff:g id="clock_name" example="OnePlus Clock">%1$s</xliff:g> alkalmazva</string>
     <!-- QS Panel style -->
     <string name="qs_panel_style_title">A Gyorsbeállítások panel stílusa</string>
     <string name="qs_panel_style_card">Kártyastílus</string>
@@ -1557,9 +1410,6 @@ Egy kisebb adomány segít életben tartani és továbbfejleszteni a projektet. 
     <string name="dynamic_bar_guide_keyguard_title">Záróképernyő elem</string>
     <string name="dynamic_bar_footer_title">A Dynamic Bar-ról</string>
     <string name="dynamic_bar_footer_body">A Dynamic Bar interaktív központtá alakítja az állapotsort. Az állapotelemek a rendszeresemények alapján jelennek meg és animálódnak, így egy pillantással információt nyújtanak a munkafolyamat megszakítása nélkül.\\n\\nMinden eseménytípusnak saját kiemelő színe és kibővített kártyája van gyors műveletekkel.</string>
-    <!-- Themes -->
-    <string name="custom_system_theme_title">Témák</string>
-    <string name="custom_system_theme_summary">Szabja testre a rendszer megjelenését témákkal és ikoncsomagokkal</string>
     <!-- Misc preference entries -->
     <string name="play_integrity_fix_title">Play Integritás javítás</string>
     <string name="play_integrity_fix_summary">A PIF-konfiguráció és az ujjlenyomatok kezelése az alapvető összhang érdekében</string>
