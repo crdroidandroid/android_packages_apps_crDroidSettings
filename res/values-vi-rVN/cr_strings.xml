@@ -385,145 +385,11 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="theme_customization_wifi_icon_summary">Tùy chỉnh biểu tượng WiFi</string>
     <string name="theme_customization_navbar_title">Kiểu thanh điều hướng</string>
     <string name="theme_customization_navbar_summary">Chọn kiểu thanh điều hướng tuỳ biến</string>
-    <string name="theme_customization_lock_clock_title">Kiểu chữ đồng hồ</string>
-    <string name="theme_customization_lock_clock_summary">Kiểu chữ đồng hồ ở màn hình khóa</string>
     <string name="theme_customization_brightness_slider_title">Kiểu thanh điều chỉnh độ sáng</string>
     <string name="theme_customization_brightness_slider_summary">Đặt kiểu thanh điều chỉnh độ sáng</string>
-    <!-- Fonts -->
-    <string name="add_font">Thêm phông chữ</string>
-    <string name="toast_failed_apply_font">Không thể áp dụng phông chữ</string>
-    <string name="toast_invalid_font_file">Tệp phông chữ không hợp lệ</string>
-    <string name="font_preview_quote">The quick brown fox jumps over the lazy dog.</string>
-    <string name="font_sample_glyphs">Aa</string>
-    <string name="font_sample_short">The quick brown fox</string>
-    <string name="font_sample_alphabet">ABCDEFGHIJKLM abcdefghijklm</string>
-    <string name="font_default">Mặc định</string>
-    <string name="font_current">Phông chữ hiện tại</string>
-    <string name="font_selected">Đã chọn</string>
-    <string name="font_system_section">Phông chữ hệ thống</string>
-    <string name="font_custom_section">Phông chữ tùy chỉnh</string>
-    <string name="font_custom_chip">Tùy chỉnh</string>
-    <string name="font_replace_custom">Cài phông chữ khác</string>
-    <string name="font_replace">Thay thế</string>
-    <string name="font_remove">Xóa</string>
-    <string name="font_reading">Đang đọc tệp phông chữ…</string>
-    <string name="font_installing">Đang cài đặt %1$s…</string>
-    <string name="font_install_failed">Không thể cài phông chữ (lỗi %1$d)</string>
-    <string name="font_apply_systemui_message">Các ứng dụng chuyển sang %1$s ngay. Thanh trạng thái, màn hình khóa và bảng Cài đặt nhanh sẽ đổi phông sau khi SystemUI khởi động lại.</string>
-    <string name="font_apply_reboot_message">Thao tác này xóa phông chữ tùy chỉnh và chuyển sang %1$s. Cần khởi động lại thiết bị để mọi ứng dụng dùng phông mới.</string>
-    <string name="font_apply_restart_now">Áp dụng và khởi động lại SystemUI</string>
-    <string name="font_apply_restart_later">Áp dụng, khởi động lại SystemUI sau</string>
-    <string name="font_apply_reboot_now">Áp dụng và khởi động lại thiết bị</string>
-    <string name="font_apply_reboot_later">Áp dụng, khởi động lại thiết bị sau</string>
-    <string name="font_install_message">Phông chữ này được dùng cho văn bản hệ thống và ứng dụng cho đến khi bạn chọn phông khác. Hệ thống chỉ cài kiểu chữ có trong tệp và tự tạo chữ đậm, chữ nghiêng từ kiểu đó. Kiểu chữ sẽ về Mặc định. Hãy khởi động lại thiết bị để áp dụng ở mọi nơi.</string>
-    <string name="font_install_reboot_now">Cài đặt và khởi động lại</string>
-    <string name="font_install_reboot_later">Cài đặt, khởi động lại sau</string>
-    <string name="font_pending_reboot_title">Khởi động lại để hoàn tất</string>
-    <string name="font_pending_reboot_body">Đã chọn %1$s. Một số ứng dụng vẫn dùng phông cũ cho đến khi bạn khởi động lại thiết bị.</string>
-    <string name="font_pending_systemui_title">Khởi động lại SystemUI để hoàn tất</string>
-    <string name="font_pending_systemui_body">Đã chọn %1$s. Thanh trạng thái, màn hình khóa và bảng Cài đặt nhanh vẫn dùng phông cũ cho đến khi SystemUI khởi động lại.</string>
-    <string name="font_restart_systemui">Khởi động lại SystemUI</string>
-    <string name="font_summary_pending_reboot">%1$s · Đang chờ khởi động lại thiết bị</string>
-    <string name="font_summary_pending_systemui">%1$s · Đang chờ khởi động lại SystemUI</string>
-    <string name="font_picker_footer">Các kiểu chữ hệ thống nằm trong danh sách bên trên. Để dùng phông riêng, chạm vào Thêm phông chữ rồi chọn tệp .ttf hoặc .otf tối đa 64 MB. Bạn cũng có thể tải phông từ Google Fonts trong mục Phông trực tuyến. Phông tùy chỉnh được áp dụng cho văn bản hệ thống và các ứng dụng dùng phông giao diện mặc định.</string>
-    <string name="font_error_title">Không thể đổi phông chữ</string>
-    <string name="font_error_updater_disabled">Thiết bị này không dùng được phông tùy chỉnh. Tính năng này cần nhân hệ thống và phân vùng dữ liệu hỗ trợ fs-verity.</string>
-    <string name="font_error_invalid_file">Hệ thống không dùng được phông trong tệp này. Chỉ hỗ trợ phông OpenType (.ttf, .otf) tối đa 64 MB.</string>
-    <string name="font_error_invalid_name">Phông chữ này thiếu tên PostScript nên hệ thống không thể đăng ký.</string>
-    <string name="font_error_downgrading">Hệ thống đã có phiên bản mới hơn của phông chữ này.</string>
-    <string name="font_error_verification">Hệ thống không thể bảo vệ tệp phông chữ bằng fs-verity nên đã bỏ qua cài đặt.</string>
-    <string name="font_error_storage">Hệ thống không lưu được phông chữ. Hãy kiểm tra dung lượng trống rồi thử lại.</string>
-    <!-- Online fonts (Google Fonts) -->
-    <string name="online_fonts_section">Font trực tuyến</string>
-    <string name="online_fonts_title">Font trực tuyến</string>
-    <string name="online_fonts_browse">Chọn font của Google</string>
-    <string name="online_fonts_browse_summary">Khám phá trên 1800 font từ Google và mang đến điện thoại của bạn một diện mạo mới hoàn toàn</string>
-    <string name="online_fonts_search">Tìm phông chữ</string>
-    <string name="online_fonts_sort_name">A–Z</string>
-    <string name="online_fonts_category_all">Tất cả</string>
-    <string name="online_fonts_category_sans">Không chân</string>
-    <string name="online_fonts_category_serif">Có chân</string>
-    <string name="online_fonts_category_display">Hiển thị</string>
-    <string name="online_fonts_category_handwriting">Chữ viết tay</string>
-    <string name="online_fonts_category_mono">Độ rộng đều</string>
-    <plurals name="online_fonts_styles">
-        <item quantity="other">%d kiểu</item>
-    </plurals>
-    <string name="online_fonts_error">Không thể tải Google Fonts. Hãy kiểm tra kết nối.</string>
-    <string name="online_fonts_empty_title">Không tìm thấy phông chữ</string>
-    <string name="online_fonts_empty_body">Hãy thử tìm tên khác hoặc chọn danh mục khác.</string>
-    <string name="online_fonts_downloading">Đang tải xuống…</string>
-    <string name="online_fonts_downloading_progress">Đang tải xuống… %1$d%%</string>
-    <string name="online_fonts_download_failed">Không thể tải kiểu chữ này.</string>
-    <string name="online_fonts_footer">Các phông chữ từ Google Fonts được dùng miễn phí. Chạm vào phông để xem trước đầy đủ hoặc tải về để cài sau. Phông đã tải nằm đầu danh sách và dùng được khi không có mạng. Hệ thống chỉ cài kiểu chữ đã chọn. Hãy khởi động lại thiết bị để áp dụng ở mọi nơi.</string>
-    <string name="online_fonts_downloaded">Đã tải xuống</string>
-    <string name="online_fonts_download_only">Tải xuống, cài sau</string>
-    <string name="online_fonts_delete_download">Xóa tệp đã tải</string>
-    <string name="online_fonts_download_done">Đã tải xuống %1$s</string>
-    <string name="online_fonts_download_deleted">Đã xóa %1$s</string>
-    <string name="online_fonts_offline">Bạn đang ngoại tuyến. Chỉ hiện các phông đã tải xuống.</string>
-    <string name="font_weight_thin">Mỏng</string>
-    <string name="font_weight_extra_light">Siêu mảnh</string>
-    <string name="font_weight_light">Mảnh</string>
-    <string name="font_weight_regular">Bình thường</string>
-    <string name="font_weight_medium">Vừa</string>
-    <string name="font_weight_semi_bold">Bán đậm</string>
-    <string name="font_weight_bold">Đậm</string>
-    <string name="font_weight_extra_bold">Rất đậm</string>
-    <string name="font_weight_black">Siêu đậm</string>
-    <string name="font_variant_italic">Nghiêng</string>
-    <string name="font_variant_weight_italic">%1$s nghiêng</string>
-    <string name="font_overlay_reset_failed">Đã cài phông tùy chỉnh, nhưng không thể đưa kiểu chữ về Mặc định</string>
     <!-- System emoji -->
     <string name="emoji_picker_title">Emoji hệ thống</string>
     <string name="emoji_picker_summary">Dùng phông emoji riêng của bạn</string>
-    <string name="emoji_presets_section">Kiểu emoji</string>
-    <string name="emoji_download_size">Tải xuống · %1$s</string>
-    <string name="emoji_downloading">Đang tải %1$s… %2$d%%</string>
-    <string name="emoji_applying">Đang áp dụng %1$s…</string>
-    <string name="emoji_downloaded">Đã tải xuống</string>
-    <string name="emoji_downloaded_size">Đã tải xuống · %1$s</string>
-    <string name="emoji_download_only">Tải xuống, áp dụng sau</string>
-    <string name="emoji_download_done">Đã tải xuống %1$s</string>
-    <string name="emoji_delete_download">Xóa tệp đã tải</string>
-    <string name="emoji_catalog_error">Không thể tải danh sách kiểu emoji. Hãy kiểm tra kết nối.</string>
-    <string name="emoji_catalog_retry">Thử lại</string>
-    <string name="emoji_error_download">Không tải được phông emoji. Hãy kiểm tra kết nối rồi thử lại.</string>
-    <string name="emoji_error_checksum">Phông emoji đã tải không khớp với tệp dự kiến. Hãy thử lại sau.</string>
-    <string name="emoji_custom_section">Emoji tùy chỉnh</string>
-    <string name="emoji_replace_custom">Cài phông emoji khác</string>
-    <string name="emoji_apply_restart_now">Áp dụng và khởi động lại</string>
-    <string name="emoji_apply_restart_later">Áp dụng, khởi động lại SystemUI sau</string>
-    <string name="emoji_current">Emoji hiện tại</string>
-    <string name="emoji_add">Chọn phông emoji tùy chỉnh</string>
-    <string name="emoji_removing">Đang gỡ emoji tùy chỉnh…</string>
-    <string name="emoji_updating_apps">Đang cập nhật emoji trong các ứng dụng…</string>
-    <string name="emoji_install_message">Bộ emoji này thay emoji hệ thống trong mọi ứng dụng dùng phông hệ thống. Nếu khởi động lại ngay, SystemUI sẽ khởi động lại và đóng mọi ứng dụng đang chạy để chúng nhận emoji mới. Nếu để sau, từng ứng dụng sẽ đổi emoji ở lần mở tiếp theo.</string>
-    <string name="emoji_install_restart_now">Cài và khởi động lại</string>
-    <string name="emoji_install_restart_later">Cài, khởi động lại sau</string>
-    <string name="emoji_remove_title">Gỡ emoji tùy chỉnh?</string>
-    <string name="emoji_remove_message">Emoji hệ thống sẽ trở lại khi SystemUI và các ứng dụng khởi động lại. Khởi động lại ngay sẽ đóng mọi ứng dụng đang chạy. Phông emoji đã sao chép vào các ứng dụng sẽ bị xóa để chúng tải lại phông riêng. Các ứng dụng liên quan sẽ bị buộc dừng.</string>
-    <string name="emoji_remove_restart_now">Gỡ và khởi động lại</string>
-    <string name="emoji_remove_restart_later">Gỡ, khởi động lại sau</string>
-    <string name="emoji_pending_systemui_body">Đã chọn emoji %1$s. SystemUI và các ứng dụng đang chạy sẽ dùng emoji cũ cho đến khi khởi động lại. Khởi động lại sẽ đóng mọi ứng dụng đang chạy.</string>
-    <string name="emoji_apps_section">Ứng dụng bên thứ ba</string>
-    <string name="emoji_apps_summary">Một số ứng dụng như Facebook, Messenger và ứng dụng dùng emoji tải xuống của Google đi kèm hoặc tự tải emoji riêng. Đặt lại các ứng dụng này sẽ thay phông emoji của chúng bằng phông bạn chọn.</string>
-    <string name="emoji_apps_reset">Đặt lại ứng dụng bên thứ ba</string>
-    <string name="emoji_apps_confirm">Thao tác này thay thế mọi phông emoji lưu trong dữ liệu ứng dụng bằng phông của bạn, ngăn Facebook và Messenger tải phông riêng, xóa bộ nhớ đệm của hai ứng dụng đó và Gboard, đồng thời tắt trình cung cấp phông của Dịch vụ Google Play. Các ứng dụng liên quan sẽ bị buộc dừng. Hãy thực hiện lại sau khi các ứng dụng đó cập nhật.</string>
-    <string name="emoji_apps_confirm_button">Đặt lại</string>
-    <string name="emoji_apps_restore_summary">Nếu Gboard, Facebook, Messenger hoặc ứng dụng khác vẫn hiện emoji từ phông bạn đã gỡ, hãy khôi phục ứng dụng để xóa phông đã sao chép và cho từng ứng dụng tải lại phông riêng.</string>
-    <string name="emoji_apps_restore">Khôi phục ứng dụng bên thứ ba</string>
-    <string name="emoji_apps_restore_confirm">Thao tác này xóa mọi phông emoji lưu trong dữ liệu ứng dụng, cho phép Facebook và Messenger tải lại phông riêng, xóa bộ nhớ đệm của hai ứng dụng đó và Gboard, đồng thời bật lại trình cung cấp phông của Dịch vụ Google Play. Các ứng dụng liên quan sẽ bị buộc dừng.</string>
-    <string name="emoji_apps_restore_button">Khôi phục</string>
-    <string name="emoji_apps_restored">Các ứng dụng từng dùng phông emoji sao chép giờ sẽ tải lại phông riêng.</string>
-    <plurals name="emoji_apps_done">
-        <item quantity="other">Đã thay %1$d phông emoji trong dữ liệu ứng dụng. Các ứng dụng dùng emoji tải xuống sẽ chuyển sang dùng emoji hệ thống.</item>
-    </plurals>
-    <string name="emoji_picker_footer">Các kiểu emoji được tải từ kho chủ đề của crDroid và lưu trên thiết bị, nên bạn có thể đổi kiểu mà không cần tải lại. Bạn cũng có thể thêm phông emoji .ttf riêng tối đa 128 MB, chẳng hạn phông từ mô-đun Magisk (system/fonts/NotoColorEmoji.ttf). Emoji thiếu trong phông mới vẫn được lấy từ phông hệ thống.</string>
-    <string name="emoji_error_title">Không thể đổi emoji</string>
-    <string name="emoji_error_invalid_file">Hệ thống không dùng được phông emoji trong tệp này. Hãy chọn phông .ttf tối đa 128 MB có emoji màu.</string>
-    <string name="emoji_error_not_installed">Trước tiên, hãy cài phông emoji tùy chỉnh.</string>
-    <string name="emoji_error_generic">Không thể đổi emoji (lỗi %1$d)</string>
     <!-- Refresh rate -->
     <string name="default_refresh_rate_title_custom">Tốc độ làm mới mặc định</string>
     <string name="peak_refresh_rate_title_custom">Tốc độ làm mới cao nhất</string>
@@ -573,6 +439,8 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="status_bar_battery_style_filled_circle">Vòng tròn kín</string>
     <string name="status_bar_battery_style_text">Chữ</string>
     <string name="status_bar_battery_style_hidden">Ẩn</string>
+    <string name="status_bar_battery_theme_title">Battery icon theme</string>
+    <string name="status_bar_battery_theme_summary">Replace the battery icon with a themed design</string>
     <string name="status_bar_battery_percent_title">Phần trăm pin</string>
     <string name="status_bar_battery_percent_hidden">Ẩn</string>
     <string name="status_bar_battery_percent_text_inside">Bên trong biểu tượng pin</string>
@@ -846,6 +714,7 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <!-- Charging animation -->
     <string name="charging_animation_title">Hiệu ứng sạc</string>
     <string name="charging_animation_summary">Hiển thị hình động khi thiết bị được cắm sạc</string>
+    <string name="charging_animation_style_summary">Choose the animation shown when the device is plugged in</string>
     <!-- One shot automatic brightness -->
     <string name="auto_brightness_one_shot_title">Tự động điều chỉnh độ sáng một lần</string>
     <string name="auto_brightness_one_shot_summary">Điều chỉnh độ sáng sẽ chỉ thực hiện tại thời điểm màn hình được bật</string>
@@ -980,6 +849,8 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <!-- Back gesture animation -->
     <string name="back_gesture_arrow_title">Hiệu ứng cử chỉ quay lại</string>
     <string name="back_gesture_arrow_summary">Hiển thị một mũi tên chuyển động cho cử chỉ quay lại</string>
+    <string name="back_gesture_arrow_style_title">Back gesture arrow style</string>
+    <string name="back_gesture_arrow_style_summary">Choose how the back gesture arrow looks</string>
     <!-- Back gesture haptic -->
     <string name="back_gesture_haptic_title">Rung khi có cử chỉ quay lại</string>
     <string name="back_gesture_haptic_summary">Rung khi thực hiện động tác quay lại</string>
@@ -1271,7 +1142,6 @@ Dùng để phát hiện các cổng kết nối cố định.</string>
     <string name="reboot_required_title">Cần khởi động lại</string>
     <string name="reboot_required_message">Cần khởi động lại để áp dụng thay đổi. Khởi động lại ngay?</string>
     <string name="action_later">Để sau</string>
-    <string name="action_reboot_now">Khởi động lại ngay</string>
     <!-- Notification / Power Menu Styles -->
     <string name="notification_style_title">Kiểu thông báo</string>
     <string name="powermenu_style_title">Kiểu trình đơn nguồn</string>
@@ -1411,21 +1281,6 @@ Dùng để phát hiện các cổng kết nối cố định.</string>
     <!-- Custom clock style -->
     <string name="lockscreen_custom_clock_style_title">Tùy chỉnh kiểu đồng hồ</string>
     <string name="lockscreen_custom_clock_style_summary">Tùy chỉnh kiểu đồng hồ màn hình khóa</string>
-    <string name="lockscreen_custom_clock_style_highlight_text">Vuốt trái/phải để xem trước kiểu đồng hồ</string>
-    <string name="lockscreen_custom_clock_style_info">Sẽ thay thế các kiểu đồng hồ mặc định bằng đồng hồ tùy chỉnh. Chức năng không gian thông minh sẽ bị tắt. Có thể sử dụng thời tiết tùy chỉnh để thay thế.</string>
-    <string name="lockscreen_custom_clock_opacity_title">Độ mờ đồng hồ tùy chỉnh</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Tùy chỉnh độ trong suốt của kiểu đồng hồ tùy chỉnh</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_title">Chiều cao đồng hồ tùy chỉnh</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_summary">Tùy chỉnh độ cao của kiểu đồng hồ tùy chỉnh</string>
-    <string name="lockscreen_custom_clock_color_mode_title">Chế độ màu đồng hồ tùy chỉnh</string>
-    <string name="lockscreen_custom_clock_size_title">Kích thước đồng hồ</string>
-    <string name="lockscreen_custom_clock_size_summary">Điều chỉnh kích thước đồng hồ trên màn hình khóa</string>
-    <string name="lockscreen_custom_clock_dynamic_size_title">Tự điều chỉnh cỡ đồng hồ</string>
-    <string name="lockscreen_custom_clock_dynamic_size_summary">Phóng to đồng hồ khi màn hình khóa không có thông báo hay trình phát. Các kiểu đồng hồ rất lớn sẽ giữ nguyên kích thước.</string>
-    <string name="lockscreen_custom_clock_aod_anim_title">Hiệu ứng trên màn hình luôn bật</string>
-    <string name="lockscreen_custom_clock_aod_anim_summary">Thiết lập hiệu ứng đồng hồ trên màn hình luôn bật</string>
-    <string name="lockscreen_custom_clock_browse_all_clocks">Xem mọi kiểu đồng hồ</string>
-    <string name="lockscreen_custom_clock_applied">Đã áp dụng <xliff:g id="clock_name" example="OnePlus Clock">%1$s</xliff:g></string>
     <!-- QS Panel style -->
     <string name="qs_panel_style_title">Kiểu bảng cài đặt nhanh</string>
     <string name="qs_panel_style_card">Kiểu thẻ</string>
@@ -1552,9 +1407,6 @@ Dùng để phát hiện các cổng kết nối cố định.</string>
     <string name="dynamic_bar_guide_keyguard_title">Thanh màn hình khóa</string>
     <string name="dynamic_bar_footer_title">Giới thiệu về thanh động</string>
     <string name="dynamic_bar_footer_body">Thanh động biến thanh trạng thái thành trung tâm thông tin tương tác. Các thanh trạng thái xuất hiện và chuyển động theo sự kiện hệ thống, giúp nắm nhanh thông tin quan trọng mà không làm gián đoạn công việc.\\n\\nMỗi loại sự kiện có màu nhấn riêng và thẻ mở rộng chứa các thao tác nhanh.</string>
-    <!-- Themes -->
-    <string name="custom_system_theme_title">Chủ đề</string>
-    <string name="custom_system_theme_summary">Tùy chỉnh giao diện hệ thống với chủ đề và bộ biểu tượng</string>
     <!-- Misc preference entries -->
     <string name="play_integrity_fix_title">Sửa tính toàn vẹn trò chơi</string>
     <string name="play_integrity_fix_summary">Quản lý PIF và dấu vân tay thiết bị để đạt tính toàn vẹn cơ bản</string>
