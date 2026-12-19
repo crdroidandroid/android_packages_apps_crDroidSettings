@@ -42,6 +42,16 @@
         </Preference>
 
         <Preference
+            android:key="wifi_icons"
+            android:icon="@drawable/ic_wifi"
+            android:title="@string/theme_customization_wifi_icon_title"
+            android:summary="@string/theme_customization_wifi_icon_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.wifi.WifiIconsActivity" />
+        </Preference>
+
+        <Preference
             android:key="dynamic_bar"
             android:icon="@drawable/ic_dynamic_feed"
             android:title="@string/dynamic_bar"
