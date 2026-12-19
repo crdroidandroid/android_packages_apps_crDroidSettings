@@ -20,6 +20,7 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.hardware.fingerprint.FingerprintManager;
+import android.hardware.fingerprint.FingerprintSensorPropertiesInternal;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.hardware.camera2.CameraCharacteristics;
@@ -210,5 +211,14 @@ public class DeviceUtils {
             return false;
         }
         return true;
+    }
+
+    public static boolean hasUdfps(Context context) {
+        if (!hasFingerprint(context)) {
+            return false;
+        }
+        FingerprintManager fp = context.getSystemService(FingerprintManager.class);
+        return fp.getSensorPropertiesInternal().stream()
+                .anyMatch(FingerprintSensorPropertiesInternal::isAnyUdfpsType);
     }
 }

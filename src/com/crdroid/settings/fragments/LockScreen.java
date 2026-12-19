@@ -28,7 +28,6 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
-import com.android.internal.util.crdroid.Utils;
 
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
@@ -37,8 +36,6 @@ import com.android.settingslib.search.SearchIndexable;
 
 import com.crdroid.settings.fragments.lockscreen.PulseSettings;
 import com.crdroid.settings.fragments.lockscreen.MediaArtSettings;
-import com.crdroid.settings.fragments.lockscreen.UdfpsAnimation;
-import com.crdroid.settings.fragments.lockscreen.UdfpsIconPicker;
 import com.crdroid.settings.utils.DeviceUtils;
 
 import org.omnirom.omnijaws.client.OmniJawsClient;
@@ -88,16 +85,11 @@ public class LockScreen extends SettingsPreferenceFragment
 
         boolean hasFingerprint = DeviceUtils.hasFingerprint(context);
         if (!hasFingerprint) {
+            gestCategory.removePreference(mRippleEffect);
+        }
+        if (!DeviceUtils.hasUdfps(context)) {
             gestCategory.removePreference(mUdfpsAnimations);
             gestCategory.removePreference(mUdfpsIcons);
-            gestCategory.removePreference(mRippleEffect);
-        } else {
-            if (!Utils.isPackageInstalled(context, "com.crdroid.udfps.animations")) {
-                gestCategory.removePreference(mUdfpsAnimations);
-            }
-            if (!Utils.isPackageInstalled(context, "com.crdroid.udfps.icons")) {
-                gestCategory.removePreference(mUdfpsIcons);
-            }
         }
 
         boolean hapticAvailable = DeviceUtils.hasVibrator(context);
@@ -151,8 +143,6 @@ public class LockScreen extends SettingsPreferenceFragment
                 Settings.System.LOCKSCREEN_WEATHER_HUMIDITY_INFO, 0, UserHandle.USER_CURRENT);
         PulseSettings.reset(mContext);
         MediaArtSettings.reset(mContext);
-        UdfpsAnimation.Companion.reset(mContext);
-        UdfpsIconPicker.Companion.reset(mContext);
     }
 
     private void updateWeatherSettings() {
@@ -195,16 +185,11 @@ public class LockScreen extends SettingsPreferenceFragment
 
                     boolean hasFingerprint = DeviceUtils.hasFingerprint(context);
                     if (!hasFingerprint) {
+                        keys.add(KEY_RIPPLE_EFFECT);
+                    }
+                    if (!DeviceUtils.hasUdfps(context)) {
                         keys.add(KEY_UDFPS_ANIMATIONS);
                         keys.add(KEY_UDFPS_ICONS);
-                        keys.add(KEY_RIPPLE_EFFECT);
-                    } else {
-                        if (!Utils.isPackageInstalled(context, "com.crdroid.udfps.animations")) {
-                            keys.add(KEY_UDFPS_ANIMATIONS);
-                        }
-                        if (!Utils.isPackageInstalled(context, "com.crdroid.udfps.icons")) {
-                            keys.add(KEY_UDFPS_ICONS);
-                        }
                     }
                     boolean hapticAvailable = DeviceUtils.hasVibrator(context);
                     if (!hasFingerprint || !hapticAvailable) {

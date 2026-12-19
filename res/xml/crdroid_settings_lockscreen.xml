@@ -139,15 +139,21 @@
             android:key="udfps_icon_picker"
             android:icon="@drawable/ic_fp_selector"
             android:title="@string/udfps_icon_picker_title"
-            android:summary="@string/udfps_icon_picker_summary"
-            android:fragment="com.crdroid.settings.fragments.lockscreen.UdfpsIconPicker" />
+            android:summary="@string/udfps_icon_picker_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.udfps.UdfpsIconsActivity" />
+        </Preference>
 
         <Preference
             android:key="udfps_recognizing_animation_preview"
             android:icon="@drawable/ic_fp_selector"
             android:title="@string/udfps_recog_animation_effect_title"
-            android:summary="@string/udfps_recog_animation_effect_summary"
-            android:fragment="com.crdroid.settings.fragments.lockscreen.UdfpsAnimation" />
+            android:summary="@string/udfps_recog_animation_effect_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.udfps.UdfpsAnimationsActivity" />
+        </Preference>
 
         <com.crdroid.settings.preferences.SystemSettingSwitchPreference
             android:key="fp_success_vibrate"
