@@ -387,149 +387,11 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <string name="theme_customization_wifi_icon_summary">Setează stilul de pictogramă wifi personalizat</string>
     <string name="theme_customization_navbar_title">Stil bară navigare</string>
     <string name="theme_customization_navbar_summary">Setați stilul personalizat al barei de navigare</string>
-    <string name="theme_customization_lock_clock_title">Stil font ceas</string>
-    <string name="theme_customization_lock_clock_summary">Setați stilul fontului ceasului pe ecranul de blocare</string>
     <string name="theme_customization_brightness_slider_title">Stil glisor luminozitate</string>
     <string name="theme_customization_brightness_slider_summary">Setează stilul pentru glisor luminozitate</string>
-    <!-- Fonts -->
-    <string name="add_font">Add font</string>
-    <string name="toast_failed_apply_font">Fontul nu a putut fi aplicat</string>
-    <string name="toast_invalid_font_file">Font invalid</string>
-    <string name="font_preview_quote">The quick brown fox jumps over the lazy dog.</string>
-    <string name="font_sample_glyphs">Aa</string>
-    <string name="font_sample_short">The quick brown fox</string>
-    <string name="font_sample_alphabet">ABCDEFGHIJKLM abcdefghijklm</string>
-    <string name="font_default">Prestabilit</string>
-    <string name="font_current">Font curent</string>
-    <string name="font_selected">Selectat</string>
-    <string name="font_system_section">Fonturi de sistem</string>
-    <string name="font_custom_section">Font personalizat</string>
-    <string name="font_custom_chip">Personalizat</string>
-    <string name="font_replace_custom">Instalează un alt font</string>
-    <string name="font_replace">Înlocuiește</string>
-    <string name="font_remove">Șterge</string>
-    <string name="font_reading">Citire fișier font…</string>
-    <string name="font_installing">Se instalează %1$s…</string>
-    <string name="font_install_failed">Fontul nu a putut fi instalat (eroare %1$d)</string>
-    <string name="font_apply_systemui_message">Comutați imediat la %1$s. Bara de stare, ecranul de blocare și comutatorul de setări rapide după repornirea interfeței sistemului.</string>
-    <string name="font_apply_reboot_message">Acest lucru elimină fontul personalizat și comută la %1$s. Este necesară o repornire înainte ca fiecare aplicație să folosească noul font.</string>
-    <string name="font_apply_restart_now">Aplicați și reporniți UI sistem</string>
-    <string name="font_apply_restart_later">Aplică, repornește mai târziu</string>
-    <string name="font_apply_reboot_now">Aplicați și reporniți</string>
-    <string name="font_apply_reboot_later">Aplică, restartează mai târziu</string>
-    <string name="font_install_message">Acest font este folosit pentru textul sistemului și al aplicației până când alegeți un alt font. Doar stilul acestui fișier este instalat, așa că este generat un text îngroșat și italic. Stilul fontului este setat înapoi la cel implicit și este necesară o repornire pentru a-l aplica oriunde.</string>
-    <string name="font_install_reboot_now">Instaleaza si restarteaza</string>
-    <string name="font_install_reboot_later">Instalează, restartează mai târziu</string>
-    <string name="font_pending_reboot_title">Reporniți pentru a termina</string>
-    <string name="font_pending_reboot_body">%1$s este setat. Unele aplicații păstrează fontul anterior până la repornire.</string>
-    <string name="font_pending_systemui_title">Reporniți SystemUI pentru a termina</string>
-    <string name="font_pending_systemui_body">%1$s este setat. Bara de stare, ecranul de blocare şi setările rapide păstrează fontul anterior până când SystemUI reporneşte.</string>
-    <string name="font_restart_systemui">Repornire SystemUI</string>
-    <string name="font_summary_pending_reboot">%1$s · așteptare repornire</string>
-    <string name="font_summary_pending_systemui">%1$s · Restartare UI sistem în așteptare</string>
-    <string name="font_picker_footer">Tipurile de fonturi furnizate de sistem sunt enumerate mai sus. Pentru a vă folosi propriul font, apăsați pe Adaugă font și alegeți un fișier .ttf sau .otf de până la 64 MB. De asemenea, poți descărca unul din Fonturile Google sub fonturi online. Un font personalizat este folosit pentru tot textul sistemului și al aplicației care folosește fonturile interfeței standard.</string>
-    <string name="font_error_title">Fontul nu a putut fi schimbat</string>
-    <string name="font_error_updater_disabled">Fonturile personalizate nu sunt disponibile pe acest dispozitiv. Ei au nevoie de suport fs-verity în nucleu și pe partiția de date.</string>
-    <string name="font_error_invalid_file">Acest fișier nu este un font pe care îl poate folosi sistemul. Numai fonturile OpenType (.ttf, .otf) de până la 64 MB sunt suportate.</string>
-    <string name="font_error_invalid_name">Acest font nu are nume PostScript, astfel încât sistemul nu îl poate înregistra.</string>
-    <string name="font_error_downgrading">Sistemul are deja o versiune mai nouă a acestui font.</string>
-    <string name="font_error_verification">Sistemul nu a putut proteja fișierul font cu fs-verity, deci nu a fost instalat.</string>
-    <string name="font_error_storage">Sistemul nu a putut salva fontul. Verificați dacă există spațiu de stocare gratuit și încercați din nou.</string>
-    <!-- Online fonts (Google Fonts) -->
-    <string name="online_fonts_section">Fonturi online</string>
-    <string name="online_fonts_title">Fonturi online</string>
-    <string name="online_fonts_browse">Caută pe Google Fonts</string>
-    <string name="online_fonts_browse_summary">Explorați 1800+ fonturi gratuite de la Google și oferiți telefonului dvs. un aspect nou</string>
-    <string name="online_fonts_search">Căutare fonturi</string>
-    <string name="online_fonts_sort_name">A-Z</string>
-    <string name="online_fonts_category_all">Toate</string>
-    <string name="online_fonts_category_sans">Sans serif</string>
-    <string name="online_fonts_category_serif">Serif</string>
-    <string name="online_fonts_category_display">Afișaj</string>
-    <string name="online_fonts_category_handwriting">Scriere de mână</string>
-    <string name="online_fonts_category_mono">Monospațiat</string>
-    <plurals name="online_fonts_styles">
-        <item quantity="one">Stil %d</item>
-        <item quantity="few">Stiluri %d</item>
-        <item quantity="other">Stiluri %d</item>
-    </plurals>
-    <string name="online_fonts_error">Nu s-a putut încărca Google Fonts. Verificați conexiunea.</string>
-    <string name="online_fonts_empty_title">Nici un font găsit</string>
-    <string name="online_fonts_empty_body">Încearcă alt nume sau altă categorie.</string>
-    <string name="online_fonts_downloading">Descărcare…</string>
-    <string name="online_fonts_downloading_progress">Se descarcă… %1$d%%</string>
-    <string name="online_fonts_download_failed">Nu s-a putut descărca acest stil.</string>
-    <string name="online_fonts_footer">Fonturile provin din Google Fonts și sunt gratuite de utilizat. Atingeți unul pentru a-l vedea complet înainte de a fi instalat sau descărcați-l mai târziu. Fonturile descărcate sunt listate mai întâi și funcționează fără o conexiune. Numai stilul ales este instalat și este necesară o repornire pentru a o aplica peste tot.</string>
-    <string name="online_fonts_downloaded">Descărcat</string>
-    <string name="online_fonts_download_only">Descărcaţi, instalaţi mai târziu</string>
-    <string name="online_fonts_delete_download">Șterge descărcări</string>
-    <string name="online_fonts_download_done">%1$s descărcat</string>
-    <string name="online_fonts_download_deleted">%1$s șters</string>
-    <string name="online_fonts_offline">Ești offline. Afișează fonturile descărcate.</string>
-    <string name="font_weight_thin">Subţire</string>
-    <string name="font_weight_extra_light">Lumină extra</string>
-    <string name="font_weight_light">Luminos</string>
-    <string name="font_weight_regular">Normal</string>
-    <string name="font_weight_medium">Mediu</string>
-    <string name="font_weight_semi_bold">Semi îngroșat</string>
-    <string name="font_weight_bold">Îngroşat</string>
-    <string name="font_weight_extra_bold">Extra îngroșat</string>
-    <string name="font_weight_black">Negru</string>
-    <string name="font_variant_italic">Înclinat</string>
-    <string name="font_variant_weight_italic">%1$s italic</string>
-    <string name="font_overlay_reset_failed">Font personalizat instalat, dar stilul fontului nu a putut fi setat înapoi la implicit</string>
     <!-- System emoji -->
     <string name="emoji_picker_title">Emoji de sistem</string>
     <string name="emoji_picker_summary">Folosește propriul font emoji</string>
-    <string name="emoji_presets_section">Stil emoji</string>
-    <string name="emoji_download_size">Descarcă · %1$s</string>
-    <string name="emoji_downloading">Se descarcă %1$s… %2$d%%</string>
-    <string name="emoji_applying">Se aplică %1$s…</string>
-    <string name="emoji_downloaded">Descărcat</string>
-    <string name="emoji_downloaded_size">Descărcat · %1$s</string>
-    <string name="emoji_download_only">Descărcaţi, aplicaţi mai târziu</string>
-    <string name="emoji_download_done">%1$s descărcat</string>
-    <string name="emoji_delete_download">Șterge descărcări</string>
-    <string name="emoji_catalog_error">Nu s-au putut încărca stilurile emoji-urilor. Verificați conexiunea.</string>
-    <string name="emoji_catalog_retry">Reîncercați</string>
-    <string name="emoji_error_download">Nu s-a putut descărca fontul emoji-ului. Verificați conexiunea și încercați din nou.</string>
-    <string name="emoji_error_checksum">Fontul descărcat al emoji-urilor nu se potrivește cu fișierul așteptat. Încercați din nou mai târziu.</string>
-    <string name="emoji_custom_section">Emoji personalizat</string>
-    <string name="emoji_replace_custom">Instalează alt font emoji</string>
-    <string name="emoji_apply_restart_now">Aplică și repornește</string>
-    <string name="emoji_apply_restart_later">Aplică, repornește mai târziu</string>
-    <string name="emoji_current">Emoji curent</string>
-    <string name="emoji_add">Alege font personalizat pentru emoji</string>
-    <string name="emoji_removing">Se elimină emoji-urile personalizate…</string>
-    <string name="emoji_updating_apps">Actualizarea emoji-urilor în aplicațiile…</string>
-    <string name="emoji_install_message">Aceste emoji înlocuiesc emoji-urile de sistem din fiecare aplicație care folosește fontul sistemului. Reporniți acum interfața de sistem și închideți toate aplicațiile care rulează astfel încât acestea să preia noile emoji. Dacă reporniți mai târziu, fiecare aplicație comută data următoare când se pornește.</string>
-    <string name="emoji_install_restart_now">Instalează și repornește</string>
-    <string name="emoji_install_restart_later">Instalare, repornește mai târziu</string>
-    <string name="emoji_remove_title">Elimină emoji-uri personalizate?</string>
-    <string name="emoji_remove_message">Emoji-urile de sistem se întorc după repornirea interfeței de sistem și a aplicațiilor. Reporniți acum toate aplicațiile care rulează. Fonturile emotigramelor copiate în aplicații sunt șterse astfel încât aplicațiile să își preia propriile fonturi din nou, iar aplicațiile afectate să fie oprite forțat.</string>
-    <string name="emoji_remove_restart_now">Elimină și repornește</string>
-    <string name="emoji_remove_restart_later">Elimină, repornește mai târziu</string>
-    <string name="emoji_pending_systemui_body">%1$s emoji sunt setate. SystemUI și aplicațiile care rulează mențin emoji-urile anterioare până la repornirea lor. Reporniți toate aplicațiile care rulează.</string>
-    <string name="emoji_apps_section">Aplicații terțe</string>
-    <string name="emoji_apps_summary">Unele aplicații livrează sau descarcă propriile lor emoji (Facebook, Messenger și aplicații folosind fișierele descărcabile Google emoji). Resetarea le copiază fontul emoji prin intermediul lor.</string>
-    <string name="emoji_apps_reset">Resetați aplicațiile terțe</string>
-    <string name="emoji_apps_confirm">Aceasta copiază fontul tău emoji peste fiecare font emoji stocat în datele aplicației, oprește Facebook și Messenger să își descarce propriul font, curăţă geocutiile acelor aplicaţii şi Gboard, şi dezactivează fontul furnizorului de servicii Google Play. Aplicațiile afectate sunt oprite forțat. Rulează din nou după actualizarea aplicațiilor.</string>
-    <string name="emoji_apps_confirm_button">Reset</string>
-    <string name="emoji_apps_restore_summary">Dacă aplicații precum Gboard, Facebook sau Messenger încă mai afișează emoji de la un font eliminat, restaurarea lor șterge fonturile copiate ale emoji-urilor astfel încât fiecare aplicație își preia fonturile din nou.</string>
-    <string name="emoji_apps_restore">Restabilire aplicații terțe</string>
-    <string name="emoji_apps_restore_confirm">Acest lucru șterge fiecare font emoji stocat în datele aplicației, permite Facebook și Messenger să descarce din nou, șterge geocutiile acelor aplicații și Gboard, și activează din nou furnizorul de fonturi Google Play. Aplicațiile afectate sunt forțate oprite.</string>
-    <string name="emoji_apps_restore_button">Restabilire</string>
-    <string name="emoji_apps_restored">Aplicațiile care au copiat fontul emoji acum își iau propriul font din nou.</string>
-    <plurals name="emoji_apps_done">
-        <item quantity="one">Înlocuiește fontul %1$d emoji în datele aplicației. Aplicațiile care utilizează emoji descărcabile se întorc acum la emoji-ul sistemului.</item>
-        <item quantity="few">Înlocuiește fontul %1$d emoji în datele aplicației. Aplicațiile care utilizează emoji descărcabile se întorc acum la emoji-ul sistemului.</item>
-        <item quantity="other">Înlocuiește fonturile %1$d emoji în datele aplicației. Aplicațiile care folosesc emoji descărcabile se întorc acum la emoji-ul sistemului.</item>
-    </plurals>
-    <string name="emoji_picker_footer">Modurile emoji sunt descărcate din depozitul de teme crDroid și păstrate pe dispozitiv, astfel încât să puteți trece între ele fără a descărca din nou. Poți de asemenea să adaugi al tău. font tf emoji de până la 128 MB, de exemplu dintr-un modul emoji Magisk (sistem/fonts/NotoColorEmoji. tf). Orice font lipseşte din emoji-ul sistemului.</string>
-    <string name="emoji_error_title">Nu s-a putut schimba emoji-ul</string>
-    <string name="emoji_error_invalid_file">Acest fișier nu este un font emoji pe care îl poate folosi sistemul. Alegeți un font .ttf de până la 128 MB care conține culori emoji.</string>
-    <string name="emoji_error_not_installed">Instalați mai întâi un font personalizat pentru emoji-uri.</string>
-    <string name="emoji_error_generic">Emoji-ul nu a putut fi schimbat (eroare %1$d)</string>
     <!-- Refresh rate -->
     <string name="default_refresh_rate_title_custom">Rata de reîmprospătare implicită</string>
     <string name="peak_refresh_rate_title_custom">Rata maximă de reîmprospătare</string>
@@ -579,6 +441,8 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <string name="status_bar_battery_style_filled_circle">Cerc completat</string>
     <string name="status_bar_battery_style_text">Text</string>
     <string name="status_bar_battery_style_hidden">Ascuns</string>
+    <string name="status_bar_battery_theme_title">Battery icon theme</string>
+    <string name="status_bar_battery_theme_summary">Replace the battery icon with a themed design</string>
     <string name="status_bar_battery_percent_title">Procentaj baterie</string>
     <string name="status_bar_battery_percent_hidden">Ascuns</string>
     <string name="status_bar_battery_percent_text_inside">În interiorul pictogramei</string>
@@ -852,6 +716,7 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <!-- Charging animation -->
     <string name="charging_animation_title">Animație la încărcare</string>
     <string name="charging_animation_summary">Afișează o animație atunci când dispozitivul este conectat</string>
+    <string name="charging_animation_style_summary">Choose the animation shown when the device is plugged in</string>
     <!-- One shot automatic brightness -->
     <string name="auto_brightness_one_shot_title">Luminozitate automată cu o singură lovitură</string>
     <string name="auto_brightness_one_shot_summary">Ajustarea luminozității va avea loc doar în momentul în care ecranul este pornit</string>
@@ -988,6 +853,8 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <!-- Back gesture animation -->
     <string name="back_gesture_arrow_title">Animație gest înapoi</string>
     <string name="back_gesture_arrow_summary">Arată o săgeată animată pentru gestul înapoi</string>
+    <string name="back_gesture_arrow_style_title">Back gesture arrow style</string>
+    <string name="back_gesture_arrow_style_summary">Choose how the back gesture arrow looks</string>
     <!-- Back gesture haptic -->
     <string name="back_gesture_haptic_title">Gest haptic înapoi</string>
     <string name="back_gesture_haptic_summary">Vibrează când efectuezi un gest înapoi</string>
@@ -1279,7 +1146,6 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <string name="reboot_required_title">Repornire necesară</string>
     <string name="reboot_required_message">Este necesară o repornire pentru a aplica modificările. Reporniți acum?</string>
     <string name="action_later">Mai târziu</string>
-    <string name="action_reboot_now">Repornire acum</string>
     <!-- Notification / Power Menu Styles -->
     <string name="notification_style_title">Stil notificări</string>
     <string name="powermenu_style_title">Stil meniu pornire</string>
@@ -1420,21 +1286,6 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <!-- Custom clock style -->
     <string name="lockscreen_custom_clock_style_title">Stil de ceas personalizat</string>
     <string name="lockscreen_custom_clock_style_summary">Configurați stilurile ceasului pe ecranul de blocare</string>
-    <string name="lockscreen_custom_clock_style_highlight_text">Glisați la stânga sau la dreapta pentru a previzualiza stilurile ceasului</string>
-    <string name="lockscreen_custom_clock_style_info">Stilul ceasului personalizat înlocuiește stilurile AOSP cu ceasuri personalizate. Smartspace va fi dezactivat. Poți activa și folosi condiții meteo personalizate.</string>
-    <string name="lockscreen_custom_clock_opacity_title">Opacitate ceas personalizată</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Reglaţi transparenţa stilului de ceas personalizat</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_title">Înălțime ceas personalizată</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_summary">Reglaţi înălţimea stilului ceasului personalizat</string>
-    <string name="lockscreen_custom_clock_color_mode_title">Mod culoare ceas personalizat</string>
-    <string name="lockscreen_custom_clock_size_title">Dimensiune ceas</string>
-    <string name="lockscreen_custom_clock_size_summary">Scalează ceasul ecranului de blocare</string>
-    <string name="lockscreen_custom_clock_dynamic_size_title">Dimensiune ceas dinamic</string>
-    <string name="lockscreen_custom_clock_dynamic_size_summary">Mărește ceasul atunci când nu există notificări sau fișiere media pe ecranul de blocare. Stilurile foarte mari își păstrează dimensiunea</string>
-    <string name="lockscreen_custom_clock_aod_anim_title">Animație AOD personalizată</string>
-    <string name="lockscreen_custom_clock_aod_anim_summary">Setați animația AOD pentru stilul de ceas personalizat</string>
-    <string name="lockscreen_custom_clock_browse_all_clocks">Răsfoiți toate ceasurile</string>
-    <string name="lockscreen_custom_clock_applied"><xliff:g id="clock_name" example="OnePlus Clock">%1$s</xliff:g> aplicat</string>
     <!-- QS Panel style -->
     <string name="qs_panel_style_title">Stil Panou QS</string>
     <string name="qs_panel_style_card">Stilul cardului</string>
@@ -1561,9 +1412,6 @@ O donație mică ajută la menținerea acestui proiect în viață și la îmbun
     <string name="dynamic_bar_guide_keyguard_title">Cip ecran de blocare</string>
     <string name="dynamic_bar_footer_title">Despre bara dinamică</string>
     <string name="dynamic_bar_footer_body">Bara dinamică transformă bara de stare într-un nod interactiv. Cipurile de stare apar și animează pe baza evenimentelor de sistem, oferindu-vă informații de la o privire fără a întrerupe fluxul de lucru.\n\nFiecare tip de eveniment are propria culoare de accent şi a extins cardul cu acţiuni rapide.</string>
-    <!-- Themes -->
-    <string name="custom_system_theme_title">Teme</string>
-    <string name="custom_system_theme_summary">Personalizați aspectul sistemului cu teme și pachete de pictograme</string>
     <!-- Misc preference entries -->
     <string name="play_integrity_fix_title">Reparația integrității play</string>
     <string name="play_integrity_fix_summary">Gestionează configurația PIF și amprentele digitale ale dispozitivului pentru integritatea de bază</string>
