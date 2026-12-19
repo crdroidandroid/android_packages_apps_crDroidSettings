@@ -388,151 +388,11 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="theme_customization_wifi_icon_summary">Встановити користувацький стиль іконок wifi</string>
     <string name="theme_customization_navbar_title">Стиль панелі навігації</string>
     <string name="theme_customization_navbar_summary">Встановити користувацький стиль панелі навігації</string>
-    <string name="theme_customization_lock_clock_title">Стиль шрифту годинника</string>
-    <string name="theme_customization_lock_clock_summary">Встановити стиль шрифту годинника на екрані блокування</string>
     <string name="theme_customization_brightness_slider_title">Стиль повзунка яскравості</string>
     <string name="theme_customization_brightness_slider_summary">Встановити користувацький стиль повзунка яскравості</string>
-    <!-- Fonts -->
-    <string name="add_font">Додати Шрифт</string>
-    <string name="toast_failed_apply_font">Не вдалося застосувати шрифт</string>
-    <string name="toast_invalid_font_file">Недійсний файл шрифту</string>
-    <string name="font_preview_quote">The quick brown fox jumps over the lazy dog.</string>
-    <string name="font_sample_glyphs">Aa</string>
-    <string name="font_sample_short">The quick brown fox</string>
-    <string name="font_sample_alphabet">ABCDEFGHIJKLM abcdefghijklm</string>
-    <string name="font_default">За замовчуванням</string>
-    <string name="font_current">Нинішній шрифт</string>
-    <string name="font_selected">Обрано</string>
-    <string name="font_system_section">Шрифти системи</string>
-    <string name="font_custom_section">Власні шрифти</string>
-    <string name="font_custom_chip">Користувацька</string>
-    <string name="font_replace_custom">Встановлення інших шрифтів</string>
-    <string name="font_replace">Замінити</string>
-    <string name="font_remove">Вилучити</string>
-    <string name="font_reading">Зчитування файлу шрифтів…</string>
-    <string name="font_installing">Встановлення %1$s…</string>
-    <string name="font_install_failed">Неможливо встановити шрифт (error %1$d)</string>
-    <string name="font_apply_systemui_message">Додатки миттєво перемикаються на %1$s. Панель стану, екран блокування та швидкі налаштування перемикаються після перезапуску SystemUI.</string>
-    <string name="font_apply_reboot_message">Це призведе до видалення вашого власного шрифту та переходу на %1$s. Щоб усі додатки почали використовувати новий шрифт, потрібно перезавантажити пристрій.</string>
-    <string name="font_apply_restart_now">Прийняти та перезапустити SystemUI</string>
-    <string name="font_apply_restart_later">Прийняти та перезапустити пізніше</string>
-    <string name="font_apply_reboot_now">Прийняти та ребутнути</string>
-    <string name="font_apply_reboot_later">Прийняти, зробити ребут пізніше</string>
-    <string name="font_install_message">Цей шрифт використовується для системного тексту та тексту в програмах, доки ви не оберете інший шрифт. Встановлюється лише стиль цього файлу, тому жирний та курсивний текст генерується на його основі. Стиль шрифту повертається до значення «За замовчуванням», і для його застосування в усіх місцях потрібно перезавантажити пристрій.</string>
-    <string name="font_install_reboot_now">Встановити та ребутнути</string>
-    <string name="font_install_reboot_later">Install, reboot later</string>
-    <string name="font_pending_reboot_title">Reboot to finish</string>
-    <string name="font_pending_reboot_body">%1$s is set. Some apps keep the previous font until you reboot.</string>
-    <string name="font_pending_systemui_title">Restart SystemUI to finish</string>
-    <string name="font_pending_systemui_body">%1$s is set. The status bar, lock screen and quick settings keep the previous font until SystemUI restarts.</string>
-    <string name="font_restart_systemui">Restart SystemUI</string>
-    <string name="font_summary_pending_reboot">%1$s · reboot pending</string>
-    <string name="font_summary_pending_systemui">%1$s · SystemUI restart pending</string>
-    <string name="font_picker_footer">Font styles provided by the system are listed above. To use your own, tap Add font and choose a .ttf or .otf file of up to 64 MB. You can also download one from Google Fonts under Online fonts. A custom font is used for all system and app text that uses the standard UI fonts.</string>
-    <string name="font_error_title">Couldn\'t change the font</string>
-    <string name="font_error_updater_disabled">Custom fonts aren\'t available on this device. They need fs-verity support in the kernel and on the data partition.</string>
-    <string name="font_error_invalid_file">This file isn\'t a font the system can use. Only OpenType fonts (.ttf, .otf) of up to 64 MB are supported.</string>
-    <string name="font_error_invalid_name">This font has no PostScript name, so the system can\'t register it.</string>
-    <string name="font_error_downgrading">The system already has a newer version of this font.</string>
-    <string name="font_error_verification">The system couldn\'t protect the font file with fs-verity, so it was not installed.</string>
-    <string name="font_error_storage">The system couldn\'t save the font. Check that there is free storage and try again.</string>
-    <!-- Online fonts (Google Fonts) -->
-    <string name="online_fonts_section">Online fonts</string>
-    <string name="online_fonts_title">Online fonts</string>
-    <string name="online_fonts_browse">Browse Google Fonts</string>
-    <string name="online_fonts_browse_summary">Explore 1,800+ free fonts from Google and give your phone a whole new look</string>
-    <string name="online_fonts_search">Search fonts</string>
-    <string name="online_fonts_sort_name">A–Z</string>
-    <string name="online_fonts_category_all">All</string>
-    <string name="online_fonts_category_sans">Sans serif</string>
-    <string name="online_fonts_category_serif">Serif</string>
-    <string name="online_fonts_category_display">Відображати</string>
-    <string name="online_fonts_category_handwriting">Handwriting</string>
-    <string name="online_fonts_category_mono">Monospace</string>
-    <plurals name="online_fonts_styles">
-        <item quantity="one">%d style</item>
-        <item quantity="few">%d styles</item>
-        <item quantity="many">%d styles</item>
-        <item quantity="other">%d styles</item>
-    </plurals>
-    <string name="online_fonts_error">Couldn\'t load Google Fonts. Check your connection.</string>
-    <string name="online_fonts_empty_title">No fonts found</string>
-    <string name="online_fonts_empty_body">Try another name or category.</string>
-    <string name="online_fonts_downloading">Downloading…</string>
-    <string name="online_fonts_downloading_progress">Downloading… %1$d%%</string>
-    <string name="online_fonts_download_failed">Couldn\'t download this style.</string>
-    <string name="online_fonts_footer">Fonts come from Google Fonts and are free to use. Tap one to see it in full before installing, or download it to install later. Downloaded fonts are listed first and work without a connection. Only the chosen style is installed, and a reboot is needed to apply it everywhere.</string>
-    <string name="online_fonts_downloaded">Downloaded</string>
-    <string name="online_fonts_download_only">Download, install later</string>
-    <string name="online_fonts_delete_download">Delete download</string>
-    <string name="online_fonts_download_done">%1$s downloaded</string>
-    <string name="online_fonts_download_deleted">%1$s deleted</string>
-    <string name="online_fonts_offline">You\'re offline. Showing your downloaded fonts.</string>
-    <string name="font_weight_thin">Тонкий</string>
-    <string name="font_weight_extra_light">Extra light</string>
-    <string name="font_weight_light">Light</string>
-    <string name="font_weight_regular">Звичайне</string>
-    <string name="font_weight_medium">Medium</string>
-    <string name="font_weight_semi_bold">Semi bold</string>
-    <string name="font_weight_bold">Bold</string>
-    <string name="font_weight_extra_bold">Extra bold</string>
-    <string name="font_weight_black">Black</string>
-    <string name="font_variant_italic">Italic</string>
-    <string name="font_variant_weight_italic">%1$s italic</string>
-    <string name="font_overlay_reset_failed">Custom font installed, but the font style couldn\'t be set back to Default</string>
     <!-- System emoji -->
     <string name="emoji_picker_title">System emoji</string>
     <string name="emoji_picker_summary">Use your own emoji font</string>
-    <string name="emoji_presets_section">Emoji styles</string>
-    <string name="emoji_download_size">Download · %1$s</string>
-    <string name="emoji_downloading">Downloading %1$s… %2$d%%</string>
-    <string name="emoji_applying">Applying %1$s…</string>
-    <string name="emoji_downloaded">Downloaded</string>
-    <string name="emoji_downloaded_size">Downloaded · %1$s</string>
-    <string name="emoji_download_only">Download, apply later</string>
-    <string name="emoji_download_done">%1$s downloaded</string>
-    <string name="emoji_delete_download">Delete download</string>
-    <string name="emoji_catalog_error">Couldn\'t load the emoji styles. Check your connection.</string>
-    <string name="emoji_catalog_retry">Retry</string>
-    <string name="emoji_error_download">Couldn\'t download the emoji font. Check your connection and try again.</string>
-    <string name="emoji_error_checksum">The downloaded emoji font didn\'t match the expected file. Try again later.</string>
-    <string name="emoji_custom_section">Custom emoji</string>
-    <string name="emoji_replace_custom">Install another emoji font</string>
-    <string name="emoji_apply_restart_now">Apply and restart</string>
-    <string name="emoji_apply_restart_later">Прийняти та перезапустити пізніше</string>
-    <string name="emoji_current">Current emoji</string>
-    <string name="emoji_add">Choose custom emoji font</string>
-    <string name="emoji_removing">Removing custom emoji…</string>
-    <string name="emoji_updating_apps">Updating emoji in apps…</string>
-    <string name="emoji_install_message">These emoji replace the system emoji in every app that uses the system font. Restarting now restarts SystemUI and closes all running apps so they pick up the new emoji. If you restart later, each app switches the next time it starts.</string>
-    <string name="emoji_install_restart_now">Install and restart</string>
-    <string name="emoji_install_restart_later">Install, restart later</string>
-    <string name="emoji_remove_title">Remove custom emoji?</string>
-    <string name="emoji_remove_message">The system emoji come back once SystemUI and apps restart. Restarting now closes all running apps. Emoji fonts copied into apps are deleted so those apps fetch their own again, and affected apps are force stopped.</string>
-    <string name="emoji_remove_restart_now">Remove and restart</string>
-    <string name="emoji_remove_restart_later">Remove, restart later</string>
-    <string name="emoji_pending_systemui_body">%1$s emoji are set. SystemUI and running apps keep the previous emoji until they restart. Restarting closes all running apps.</string>
-    <string name="emoji_apps_section">Third-party apps</string>
-    <string name="emoji_apps_summary">Some apps ship or download their own emoji (Facebook, Messenger, and apps using Google\'s downloadable emoji). Resetting them copies your emoji font over theirs.</string>
-    <string name="emoji_apps_reset">Reset third-party apps</string>
-    <string name="emoji_apps_confirm">This copies your emoji font over every emoji font stored in app data, stops Facebook and Messenger from downloading their own, clears the caches of those apps and Gboard, and turns off the Google Play services font provider. Affected apps are force stopped. Run it again after those apps update.</string>
-    <string name="emoji_apps_confirm_button">Скинути</string>
-    <string name="emoji_apps_restore_summary">If apps such as Gboard, Facebook or Messenger still show emoji from a font you removed, restoring them deletes the copied emoji fonts so each app fetches its own again.</string>
-    <string name="emoji_apps_restore">Restore third-party apps</string>
-    <string name="emoji_apps_restore_confirm">This deletes every emoji font stored in app data, lets Facebook and Messenger download their own again, clears the caches of those apps and Gboard, and turns the Google Play services font provider back on. Affected apps are force stopped.</string>
-    <string name="emoji_apps_restore_button">Restore</string>
-    <string name="emoji_apps_restored">Apps that had a copied emoji font now fetch their own again.</string>
-    <plurals name="emoji_apps_done">
-        <item quantity="one">Replaced %1$d emoji font in app data. Apps that use downloadable emoji now fall back to the system emoji.</item>
-        <item quantity="few">Replaced %1$d emoji fonts in app data. Apps that use downloadable emoji now fall back to the system emoji.</item>
-        <item quantity="many">Replaced %1$d emoji fonts in app data. Apps that use downloadable emoji now fall back to the system emoji.</item>
-        <item quantity="other">Replaced %1$d emoji fonts in app data. Apps that use downloadable emoji now fall back to the system emoji.</item>
-    </plurals>
-    <string name="emoji_picker_footer">Emoji styles are downloaded from crDroid\'s theme repository and kept on the device, so you can switch between them without downloading again. You can also add your own .ttf emoji font of up to 128 MB, for example from an emoji Magisk module (system/fonts/NotoColorEmoji.ttf). Any emoji a font lacks still come from the system emoji.</string>
-    <string name="emoji_error_title">Couldn\'t change the emoji</string>
-    <string name="emoji_error_invalid_file">This file isn\'t an emoji font the system can use. Choose a .ttf font of up to 128 MB that contains color emoji.</string>
-    <string name="emoji_error_not_installed">Install a custom emoji font first.</string>
-    <string name="emoji_error_generic">Couldn\'t change the emoji (error %1$d)</string>
     <!-- Refresh rate -->
     <string name="default_refresh_rate_title_custom">Частота оновлення за замовчуванням</string>
     <string name="peak_refresh_rate_title_custom">Швидкість оновлення</string>
@@ -582,6 +442,8 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="status_bar_battery_style_filled_circle">Заповнене коло</string>
     <string name="status_bar_battery_style_text">Текст</string>
     <string name="status_bar_battery_style_hidden">Прихований</string>
+    <string name="status_bar_battery_theme_title">Battery icon theme</string>
+    <string name="status_bar_battery_theme_summary">Replace the battery icon with a themed design</string>
     <string name="status_bar_battery_percent_title">Відсоток заряду</string>
     <string name="status_bar_battery_percent_hidden">Прихований</string>
     <string name="status_bar_battery_percent_text_inside">Всередині іконки</string>
@@ -855,6 +717,7 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <!-- Charging animation -->
     <string name="charging_animation_title">Анімація зарядки</string>
     <string name="charging_animation_summary">Показувати анімацію при підключенні зарядного пристрою</string>
+    <string name="charging_animation_style_summary">Choose the animation shown when the device is plugged in</string>
     <!-- One shot automatic brightness -->
     <string name="auto_brightness_one_shot_title">Автояскравість одного знімка</string>
     <string name="auto_brightness_one_shot_summary">Регулювання яскравості відбудеться тільки в той момент, коли екран увімкнено</string>
@@ -992,6 +855,8 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <!-- Back gesture animation -->
     <string name="back_gesture_arrow_title">Анімація жесту назад</string>
     <string name="back_gesture_arrow_summary">Показати анімовану стрілку для жесту назад</string>
+    <string name="back_gesture_arrow_style_title">Back gesture arrow style</string>
+    <string name="back_gesture_arrow_style_summary">Choose how the back gesture arrow looks</string>
     <!-- Back gesture haptic -->
     <string name="back_gesture_haptic_title">Тактильний жест назад</string>
     <string name="back_gesture_haptic_summary">Вібрувати при виконанні жесту назад</string>
@@ -1284,7 +1149,6 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="reboot_required_title">Необхідно перезавантажити систему</string>
     <string name="reboot_required_message">Щоб застосувати зміни шрифту, потрібне перезавантаження. Перезавантажити зараз?</string>
     <string name="action_later">Пізніше</string>
-    <string name="action_reboot_now">Перезавантажити зараз</string>
     <!-- Notification / Power Menu Styles -->
     <string name="notification_style_title">Стиль сповіщення</string>
     <string name="powermenu_style_title">Стиль меню живлення</string>
@@ -1426,21 +1290,6 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <!-- Custom clock style -->
     <string name="lockscreen_custom_clock_style_title">Користувацький стиль годинника</string>
     <string name="lockscreen_custom_clock_style_summary">Налаштування стилів годинника на екрані блокування</string>
-    <string name="lockscreen_custom_clock_style_highlight_text">Проведіть вліво або вправо, щоб переглянути стиль годинника</string>
-    <string name="lockscreen_custom_clock_style_info">Користувацький стиль годинника замінює стилі годинника AOSP на користувальницькі clocks. Smartspace буде вимкнено. Ви можете включити і використовувати користувальницькі погоду.</string>
-    <string name="lockscreen_custom_clock_opacity_title">Налаштування непрозорості годинника</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Налаштування прозорості стилю годинника</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_title">Користувацька висота годинника</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_summary">Регулювати висоту стилю годинника</string>
-    <string name="lockscreen_custom_clock_color_mode_title">Користувацький режим кольору годинника</string>
-    <string name="lockscreen_custom_clock_size_title">Розмір годинника</string>
-    <string name="lockscreen_custom_clock_size_summary">Масштабувати годинник на екрані блокування</string>
-    <string name="lockscreen_custom_clock_dynamic_size_title">Dynamic clock size</string>
-    <string name="lockscreen_custom_clock_dynamic_size_summary">Enlarge the clock when there are no notifications or media on the lock screen. Very large clock styles keep their size</string>
-    <string name="lockscreen_custom_clock_aod_anim_title">Користувацька анімація годинника AOD</string>
-    <string name="lockscreen_custom_clock_aod_anim_summary">Встановіть AOD анімацію для користувацького стилю годинника</string>
-    <string name="lockscreen_custom_clock_browse_all_clocks">Browse All Clocks</string>
-    <string name="lockscreen_custom_clock_applied"><xliff:g id="clock_name" example="OnePlus Clock">%1$s</xliff:g> applied</string>
     <!-- QS Panel style -->
     <string name="qs_panel_style_title">Стиль панелі швидких налаштувань</string>
     <string name="qs_panel_style_card">Стиль картки</string>
@@ -1567,9 +1416,6 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="dynamic_bar_guide_keyguard_title">Підказка на екрані блокування</string>
     <string name="dynamic_bar_footer_title">Про динамічну панель</string>
     <string name="dynamic_bar_footer_body">Динамічний бар перетворює ваш рядок стану в інтерактивний центр. Подальші статус-чіпи з\'являються і анімуються на основі системних подій, даючи вам інформацію без переривання робочого процесу.\n\nкожен тип події має свій власний колір акценту на карті з швидкими діями.</string>
-    <!-- Themes -->
-    <string name="custom_system_theme_title">Теми</string>
-    <string name="custom_system_theme_summary">Налаштування зовнішнього вигляду системи за допомогою тем та пакетів значків</string>
     <!-- Misc preference entries -->
     <string name="play_integrity_fix_title">Play Integrity Fix</string>
     <string name="play_integrity_fix_summary">Керуйте налаштуваннями PIF і відбитками пристроїв для основної цілісності</string>
