@@ -200,8 +200,8 @@
     <string name="volbtn_cursor_control_on_reverse">按音量上／下鍵來右／左移動游標</string>
     <string name="power_end_call_title">結束通話</string>
     <string name="power_end_call_summary">按電源鍵結束當前通話</string>
-    <string name="power_long_press_squeeze_title">Squeeze effect</string>
-    <string name="power_long_press_squeeze_summary">Squeeze the screen edges while holding the power button</string>
+    <string name="power_long_press_squeeze_title">擠壓效果</string>
+    <string name="power_long_press_squeeze_summary">擠壓螢幕邊緣當按住電源鍵</string>
     <string name="swap_volume_buttons_title">調整方向</string>
     <string name="swap_volume_buttons_summary">當螢幕旋轉時交換音量鍵</string>
     <string name="button_wake_title">喚醒裝置</string>
@@ -440,6 +440,8 @@
     <string name="status_bar_battery_style_filled_circle">實心圓</string>
     <string name="status_bar_battery_style_text">文字</string>
     <string name="status_bar_battery_style_hidden">隱藏</string>
+    <string name="status_bar_battery_theme_title">電池圖示主題</string>
+    <string name="status_bar_battery_theme_summary">使用主題色設計取代電池圖示</string>
     <string name="status_bar_battery_percent_title">電量百分比</string>
     <string name="status_bar_battery_percent_hidden">隱藏</string>
     <string name="status_bar_battery_percent_text_inside">在圖標裡面</string>
@@ -470,8 +472,8 @@
     <string name="qs_misc_category">雜項</string>
     <string name="qs_footer_category">頁腳</string>
     <!-- Shade layout -->
-    <string name="shade_layout_title">Shade layout</string>
-    <string name="shade_layout_combined">Combined</string>
+    <string name="shade_layout_title">通知欄格式</string>
+    <string name="shade_layout_combined">組合</string>
     <string name="shade_layout_split">Split</string>
     <string name="shade_layout_combined_summary">Swipe down from anywhere at the top of the screen to open quick settings and notifications together.</string>
     <string name="shade_layout_split_summary">Swipe down from the top right corner for quick settings, or from anywhere else at the top for notifications. Swipe sideways to switch between them.</string>
@@ -713,6 +715,7 @@
     <!-- Charging animation -->
     <string name="charging_animation_title">充電動畫</string>
     <string name="charging_animation_summary">當裝置接上電源時顯示充電動畫</string>
+    <string name="charging_animation_style_summary">Choose the animation shown when the device is plugged in</string>
     <!-- One shot automatic brightness -->
     <string name="auto_brightness_one_shot_title">靜態亮度調整</string>
     <string name="auto_brightness_one_shot_summary">亮度只會在螢幕開啟後自動調整一次</string>
@@ -847,6 +850,8 @@
     <!-- Back gesture animation -->
     <string name="back_gesture_arrow_title">返回手勢動畫</string>
     <string name="back_gesture_arrow_summary">觸發返回手勢時顯示動畫</string>
+    <string name="back_gesture_arrow_style_title">Back gesture arrow style</string>
+    <string name="back_gesture_arrow_style_summary">Choose how the back gesture arrow looks</string>
     <!-- Back gesture haptic -->
     <string name="back_gesture_haptic_title">返回手勢震動</string>
     <string name="back_gesture_haptic_summary">觸發返回手勢時震動</string>
@@ -1431,9 +1436,9 @@
     <string name="pif_fetched_model">已取得%s的指紋</string>
     <string name="pif_import">匯入</string>
     <string name="pif_imported_as">導入為%s</string>
-    <string name="pif_file_too_large">Config file is too large</string>
-    <string name="pif_not_a_config">Not a valid PIF config</string>
-    <string name="pif_write_failed">Could not save config</string>
+    <string name="pif_file_too_large">設定檔過大</string>
+    <string name="pif_not_a_config">不是一個有效的 PIF 設定檔</string>
+    <string name="pif_write_failed">無法保存設定檔</string>
     <string name="pif_delete_title">確認要刪除刪除%s嗎？</string>
     <string name="pif_delete_message">此設定檔將永久刪除。</string>
     <string name="pif_deleted">刪除%s</string>
@@ -1451,10 +1456,10 @@
     <string name="pif_android_version_qpr">Android %1$d QPR%2$d</string>
     <string name="pif_android_canary">Android Canary</string>
     <string name="pif_select_channel">選取通道</string>
-    <string name="pif_channel_latest_release">Beta release</string>
+    <string name="pif_channel_latest_release">Beta 版本</string>
     <string name="pif_channel_latest_release_summary">來自目前 beta OTA 的指紋</string>
-    <string name="pif_channel_qpr_release">QPR release</string>
-    <string name="pif_channel_qpr_release_summary">Fingerprint from the newest QPR beta OTA</string>
+    <string name="pif_channel_qpr_release">QPR 版本</string>
+    <string name="pif_channel_qpr_release_summary">來自目前最新 QPR OTA 的指紋</string>
     <string name="pif_channel_canary_release">金絲雀版本</string>
     <string name="pif_channel_canary_release_summary">來自 Android Flash Tool 的最新 Canary 建置</string>
     <!-- Play Integrity Fix: periodic auto-refresh of a fetched fingerprint -->
@@ -1624,8 +1629,8 @@ DroidGuard 和 Play 商店會在設定變更時自動重新啟動。載入過期
         <item quantity="other">已新增 %d 個應用程式</item>
     </plurals>
     <string name="ts_failed">失敗：%s</string>
-    <string name="ts_file_too_large">File is too large</string>
-    <string name="ts_write_failed">Could not save to settings</string>
+    <string name="ts_file_too_large">檔案過大</string>
+    <string name="ts_write_failed">無法保存到設定</string>
     <string name="ts_footer_body">1. 從可信來源取得有效的 keybox XML。Keybox 不會提供；你必須自行尋找。
 2. 點按「匯入 keybox」並載入檔案。其撤銷狀態會立即向 Google 檢查，並在你造訪此畫面時每 24 小時再次檢查。
 3. Google Play 服務、Play 商店和其他常見目標會自動新增。開啟「管理目標應用程式」以變更它們。
