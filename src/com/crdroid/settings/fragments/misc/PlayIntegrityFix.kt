@@ -296,7 +296,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
 
     /**
      * Applies [block] to the active config and writes it back. The framework re-reads the
-     * config and restarts DroidGuard and the Play Store on its own (AxSpoofManager).
+     * config and restarts DroidGuard and the Play Store on its own (PlayIntegritySpoofManagerService).
      */
     private fun editConfig(block: (JSONObject) -> Unit) {
         try {

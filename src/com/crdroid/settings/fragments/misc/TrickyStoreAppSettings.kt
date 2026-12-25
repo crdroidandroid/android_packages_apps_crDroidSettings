@@ -99,7 +99,7 @@ class TrickyStoreAppSettings : SettingsPreferenceFragment() {
 
         /**
          * Defaults, parsed from the framework's [TrickyStoreService.DEFAULT_TARGET_LIST] so
-         * "Reset" here and AxSpoofManager's seed-on-keybox-load never drift apart.
+         * "Reset" here and TrickyStoreManagerService's seed-on-keybox-load never drift apart.
          */
         val DEFAULT_TARGET_MAP: Map<String, TargetMode> =
             parseTargetList(TrickyStoreService.DEFAULT_TARGET_LIST)
@@ -223,7 +223,7 @@ private fun TrickyStoreAppSettingsContent(context: Context) {
         isLoading = true
         val (apps, hidden) = withContext(Dispatchers.IO) {
             // null means "never configured"; "" is a list the user cleared and is respected,
-            // the same rule AxSpoofManager uses when it seeds the defaults.
+            // the same rule TrickyStoreManagerService uses when it seeds the defaults.
             val stored = Settings.Secure.getString(resolver, TrickyStoreAppSettings.TARGET_KEY)
             if (stored == null) {
                 Settings.Secure.putString(
