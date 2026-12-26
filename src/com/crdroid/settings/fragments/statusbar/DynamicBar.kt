@@ -32,30 +32,6 @@ class DynamicBar : CrDroidPreferenceFragment() {
     private val handler = Handler(Looper.getMainLooper())
     private var settingsObserver: ContentObserver? = null
 
-    private val eventTypeIds = listOf(
-        "screen_recording",
-        "privacy",
-        "audio_recording",
-        "media",
-        "call",
-        "notification",
-        "timer",
-        "stopwatch",
-        "alarm",
-        "charging",
-        "bluetooth",
-        "hotspot",
-        "ringer",
-        "vpn",
-        "clipboard",
-        "torch",
-        "casting",
-        "promoted_ongoing",
-        "sports",
-        "app_switch",
-        "biometric_unlock",
-    )
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         addPreferencesFromResource(R.xml.dynamic_bar)
@@ -122,7 +98,7 @@ class DynamicBar : CrDroidPreferenceFragment() {
     private fun setupEventToggles() {
         val disabledEvents = getDisabledEvents()
 
-        for (typeId in eventTypeIds) {
+        for (typeId in EVENT_TYPE_IDS) {
             val pref = findPreference<SwitchPreferenceCompat>("event_$typeId") ?: continue
             pref.isChecked = typeId !in disabledEvents
             pref.setOnPreferenceChangeListener { _, newValue ->
@@ -172,7 +148,7 @@ class DynamicBar : CrDroidPreferenceFragment() {
                 when (uri?.lastPathSegment) {
                     SETTINGS_KEY_EVENTS -> {
                         val disabledEvents = getDisabledEvents()
-                        for (typeId in eventTypeIds) {
+                        for (typeId in EVENT_TYPE_IDS) {
                             val pref = findPreference<SwitchPreferenceCompat>("event_$typeId")
                             pref?.isChecked = typeId !in disabledEvents
                         }
@@ -219,8 +195,33 @@ class DynamicBar : CrDroidPreferenceFragment() {
         private const val SETTINGS_KEY_SHADE_COLOR_STYLE = Settings.Secure.SHADE_COLOR_STYLE
         private const val CARD_STYLE_SHADE = 1
 
+        /** The events that can be turned off, as stored in the setting. */
+        internal val EVENT_TYPE_IDS = listOf(
+            "screen_recording",
+            "privacy",
+            "audio_recording",
+            "media",
+            "call",
+            "notification",
+            "timer",
+            "stopwatch",
+            "alarm",
+            "charging",
+            "bluetooth",
+            "hotspot",
+            "ringer",
+            "vpn",
+            "clipboard",
+            "torch",
+            "casting",
+            "promoted_ongoing",
+            "sports",
+            "app_switch",
+            "biometric_unlock",
+        )
+
         // Whether the camera cutout sits centred on the screen's natural top edge.
-        private fun hasCenterCutout(context: Context): Boolean {
+        internal fun hasCenterCutout(context: Context): Boolean {
             val display = context.display ?: return false
             val cutout = display.cutout ?: return false
             val rotation = display.rotation

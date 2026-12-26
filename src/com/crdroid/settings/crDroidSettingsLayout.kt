@@ -38,6 +38,7 @@ import com.android.settings.SettingsActivity
 import com.android.settings.core.SubSettingLauncher
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 
+import com.crdroid.settings.backup.BackupFragment
 import com.crdroid.settings.fragments.*
 import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 import com.crdroid.settings.fragments.about.ChangelogActivity
@@ -325,12 +326,15 @@ class crDroidSettingsLayout : CrDroidPreferenceFragment(), HomeActions,
         }
     }
 
-    // Search and reset
+    // Search, backup and reset
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         menu.add(0, R.id.crdroid_menu_search, 0, R.string.home_search_hint)
             .setIcon(R.drawable.ic_search)
             .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+        menu.add(0, R.id.crdroid_menu_backup, 0, R.string.backup_title)
+            .setIcon(R.drawable.ic_import_export)
+            .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
         menu.add(0, R.id.crdroid_menu_reset_all, 0, R.string.reset_settings_title)
             .setIcon(R.drawable.ic_reset)
             .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
@@ -339,6 +343,10 @@ class crDroidSettingsLayout : CrDroidPreferenceFragment(), HomeActions,
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == R.id.crdroid_menu_search) {
             state.query = if (state.query == null) "" else null
+            return true
+        }
+        if (item.itemId == R.id.crdroid_menu_backup) {
+            open(BackupFragment::class.java.name, getString(R.string.backup_title), null)
             return true
         }
         if (item.itemId == R.id.crdroid_menu_reset_all) {

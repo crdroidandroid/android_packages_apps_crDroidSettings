@@ -2062,4 +2062,79 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <!-- Face unlock: only start after swiping up on the lock screen -->
     <string name="security_settings_face_require_swipe_title">Swipe up to use Face Unlock</string>
     <string name="security_settings_face_require_swipe_summary">Only look for your face after you swipe up on the lock screen</string>
+
+    <!-- Export and import of the settings -->
+    <string name="backup_title">Export / Import</string>
+    <string name="backup_intro">Save your crDroid settings to a file, or restore them from one. Some settings are not carried over, see the list below.</string>
+    <string name="backup_export">Export</string>
+    <string name="backup_import">Import</string>
+    <string name="backup_export_done">Settings exported</string>
+    <string name="backup_export_note">Some settings are not carried over and have to be set up again after an import, see the list below.</string>
+    <string name="backup_preview_title">Ready to import</string>
+    <!-- 1: crDroid version, 2: date -->
+    <string name="backup_preview_source">Made on crDroid <xliff:g id="version" example="13.2">%1$s</xliff:g>, <xliff:g id="date" example="Dec 26, 2026">%2$s</xliff:g></string>
+    <string name="backup_preview_note">Nothing has been changed yet. Settings that are not in the file stay as they are, and some settings are never carried over.</string>
+    <string name="backup_import_confirm">Import settings</string>
+    <string name="backup_import_done">Import finished</string>
+    <string name="backup_import_note">Restart SystemUI to make sure that everything takes effect. Settings that are not carried over have to be set up again, see the list below.</string>
+    <string name="backup_restart_systemui">Restart SystemUI</string>
+    <plurals name="backup_count_exported">
+        <item quantity="one">%d setting exported</item>
+        <item quantity="other">%d settings exported</item>
+    </plurals>
+    <plurals name="backup_count_not_set">
+        <item quantity="one">%d setting left out because it was never changed</item>
+        <item quantity="other">%d settings left out because they were never changed</item>
+    </plurals>
+    <plurals name="backup_count_ready">
+        <item quantity="one">%d setting will be imported</item>
+        <item quantity="other">%d settings will be imported</item>
+    </plurals>
+    <plurals name="backup_count_imported">
+        <item quantity="one">%d setting imported</item>
+        <item quantity="other">%d settings imported</item>
+    </plurals>
+    <plurals name="backup_count_same">
+        <item quantity="one">%d setting is already the same</item>
+        <item quantity="other">%d settings are already the same</item>
+    </plurals>
+    <plurals name="backup_count_skipped">
+        <item quantity="one">%d setting can\'t be imported</item>
+        <item quantity="other">%d settings can\'t be imported</item>
+    </plurals>
+    <string name="backup_group_not_imported">Can\'t be imported</string>
+    <string name="backup_group_not_exported">Not exported</string>
+    <string name="backup_group_excluded">Not carried over</string>
+    <!-- 1: page the setting is on, 2: what happened to it -->
+    <string name="backup_item_summary"><xliff:g id="page" example="Status bar">%1$s</xliff:g> \u2022 <xliff:g id="status" example="Imported">%2$s</xliff:g></string>
+    <string name="backup_status_ready">Will be imported</string>
+    <string name="backup_status_same">Already the same</string>
+    <string name="backup_status_imported">Imported</string>
+    <string name="backup_status_exported">Exported</string>
+    <string name="backup_status_not_in_file">Not in the file</string>
+    <string name="backup_status_not_set">Never changed</string>
+    <string name="backup_status_unsupported">Not supported on this device</string>
+    <string name="backup_status_invalid">Value not supported</string>
+    <string name="backup_status_failed">Couldn\'t be saved</string>
+    <string name="backup_status_unknown">Not available in this version</string>
+    <string name="backup_dynamic_bar_events">Events</string>
+    <string name="backup_excluded_downloads">Icon styles, fonts and animations</string>
+    <string name="backup_excluded_downloads_reason">Signal, Wi-Fi, battery, fingerprint and other styles have to be downloaded and applied again</string>
+    <string name="backup_excluded_spoofing">Integrity and spoofing</string>
+    <string name="backup_excluded_spoofing_reason">Keybox, Play Integrity and game spoofing data is private or tied to this device</string>
+    <string name="backup_excluded_apps">App choices</string>
+    <string name="backup_excluded_apps_reason">Per-app settings and actions that open an app need the same apps installed</string>
+    <string name="backup_excluded_setup">Theme colors, navigation bar style, power menu items and ambient display</string>
+    <string name="backup_excluded_setup_reason">These need more than a saved value to take effect</string>
+    <string name="backup_excluded_device">Backlight, notification light colors and volume button swap</string>
+    <string name="backup_excluded_device_reason">These depend on the device</string>
+    <string name="backup_excluded_personal">Quick Settings header image, carrier label and lyrics sources</string>
+    <string name="backup_excluded_personal_reason">Personal content is not saved to the file</string>
+    <string name="backup_error_title">Something went wrong</string>
+    <string name="backup_error_damaged">This is not a crDroid settings file, or it is damaged. Nothing was changed.</string>
+    <string name="backup_error_too_new">This file was made by a newer version of crDroid. Update first, then try again. Nothing was changed.</string>
+    <string name="backup_error_read">The file couldn\'t be read. Nothing was changed.</string>
+    <string name="backup_error_write">The file couldn\'t be saved</string>
+    <string name="backup_error_import">The import didn\'t finish. Some settings may have changed.</string>
+    <string name="backup_error_no_picker">No app to pick files with</string>
 </resources>
