@@ -16,14 +16,21 @@
 package com.crdroid.settings.fragments.about;
 
 import android.os.Bundle;
+import com.android.settings.R;
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+import com.crdroid.settings.utils.CompactToolbar;
 
 public class ChangelogActivity extends CollapsingToolbarBaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getSupportFragmentManager().beginTransaction()
-                .replace(com.android.settingslib.collapsingtoolbar.R.id.content_frame,
-                new ChangelogFragment()).commit();
+        setTitle(R.string.home_dock_whats_new);
+        CompactToolbar.apply(this);
+        if (savedInstanceState == null) {
+            getSupportFragmentManager().beginTransaction()
+                    .replace(com.android.settingslib.collapsingtoolbar.R.id.content_frame,
+                            new ChangelogFragment())
+                    .commit();
+        }
     }
 }

@@ -14,10 +14,10 @@ import androidx.preference.Preference
 import androidx.preference.Preference.OnPreferenceChangeListener
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 import com.crdroid.settings.preferences.SystemSettingListPreference
 
-class GradientSettings : SettingsPreferenceFragment() {
+class GradientSettings : CrDroidPreferenceFragment() {
 
     private lateinit var colorModePref: SystemSettingListPreference
     private lateinit var startColorPref: Preference

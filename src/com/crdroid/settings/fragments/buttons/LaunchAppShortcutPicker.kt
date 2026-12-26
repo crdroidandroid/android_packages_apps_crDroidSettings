@@ -16,6 +16,7 @@ import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.widget.RadioButtonPickerFragment
 import com.android.settingslib.widget.CandidateInfo
+import com.crdroid.settings.utils.CompactToolbar
 
 class LaunchAppShortcutPicker : RadioButtonPickerFragment() {
 
@@ -27,6 +28,11 @@ class LaunchAppShortcutPicker : RadioButtonPickerFragment() {
         val args = arguments
         actionSetting = args?.getString(LaunchAppAction.EXTRA_ACTION_SETTING) ?: ""
         app = args?.getParcelable(LaunchAppAction.EXTRA_COMPONENT, ComponentName::class.java)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        CompactToolbar.apply(requireActivity())
     }
 
     override fun getPreferenceScreenResId() = R.xml.placeholder_preference_screen

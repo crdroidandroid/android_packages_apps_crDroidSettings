@@ -33,7 +33,6 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -47,7 +46,7 @@ import lineageos.providers.LineageSettings;
 import static org.lineageos.internal.util.DeviceKeysConstants.*;
 
 @SearchIndexable
-public class Miscellaneous extends SettingsPreferenceFragment implements
+public class Miscellaneous extends CrDroidPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
     public static final String TAG = "Miscellaneous";

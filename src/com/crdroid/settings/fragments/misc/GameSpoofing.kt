@@ -68,8 +68,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settingslib.spa.framework.theme.SettingsTheme
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -89,7 +89,7 @@ import java.util.Locale
  * touches. Keys are picked from [GameSpoofing.SPOOFABLE_FIELDS] rather than typed, so a
  * misspelt field name can no longer be saved.
  */
-class GameSpoofing : SettingsPreferenceFragment() {
+class GameSpoofing : CrDroidPreferenceFragment() {
 
     internal data class GameEntry(
         val packageName: String,

@@ -28,7 +28,6 @@ import androidx.preference.SwitchPreferenceCompat;
 import com.android.internal.logging.nano.MetricsProto;
 
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -44,7 +43,7 @@ import lineageos.providers.LineageSettings;
 
 /** Lists the hardware buttons of the device, and the options shared by all of them. */
 @SearchIndexable
-public class Buttons extends SettingsPreferenceFragment implements
+public class Buttons extends CrDroidPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
     private static final String TAG = "Buttons";
 

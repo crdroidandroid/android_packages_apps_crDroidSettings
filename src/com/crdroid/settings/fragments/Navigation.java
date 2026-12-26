@@ -30,7 +30,6 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.internal.util.crdroid.Utils;
@@ -38,7 +37,7 @@ import com.android.internal.util.crdroid.Utils;
 import lineageos.providers.LineageSettings;
 
 
-public class Navigation extends SettingsPreferenceFragment {
+public class Navigation extends CrDroidPreferenceFragment {
 
     public static final String TAG = "Navigation";
 

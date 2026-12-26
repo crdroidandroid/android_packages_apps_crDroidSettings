@@ -34,7 +34,6 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -47,7 +46,7 @@ import java.util.ArrayList;
 import lineageos.providers.LineageSettings;
 
 @SearchIndexable
-public class Sound extends SettingsPreferenceFragment {
+public class Sound extends CrDroidPreferenceFragment {
 
     public static final String TAG = "Sound";
 

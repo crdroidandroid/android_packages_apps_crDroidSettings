@@ -34,6 +34,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.android.settings.R
+import com.crdroid.settings.utils.CompactToolbar
 import com.google.android.material.appbar.AppBarLayout
 
 abstract class BaseAppListSettingsFragment : Fragment(R.layout.app_list_layout) {
@@ -87,6 +88,11 @@ abstract class BaseAppListSettingsFragment : Fragment(R.layout.app_list_layout) 
             }
         loadingView = view.findViewById(R.id.apps_loading)!!
         bgHandler.post { refreshList() }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        CompactToolbar.apply(requireActivity())
     }
 
     override fun onDestroy() {

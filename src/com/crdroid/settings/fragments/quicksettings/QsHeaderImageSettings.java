@@ -41,8 +41,9 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.search.SearchIndexable;
+
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
 
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -55,7 +56,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 @SearchIndexable
-public class QsHeaderImageSettings extends SettingsPreferenceFragment implements
+public class QsHeaderImageSettings extends CrDroidPreferenceFragment implements
         OnPreferenceChangeListener {
 
     private static final String TAG = "QsHeaderImageSettings";

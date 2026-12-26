@@ -45,8 +45,8 @@ import androidx.preference.PreferenceScreen;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
 import com.crdroid.settings.preferences.PackageListAdapter;
 import com.crdroid.settings.preferences.PackageListAdapter.PackageItem;
 
@@ -55,7 +55,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class SensorBlock extends SettingsPreferenceFragment
+public class SensorBlock extends CrDroidPreferenceFragment
         implements Preference.OnPreferenceClickListener {
 
     private static final int DIALOG_BLOCKED_APPS = 1;

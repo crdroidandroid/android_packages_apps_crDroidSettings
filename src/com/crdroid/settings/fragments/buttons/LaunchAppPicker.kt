@@ -19,6 +19,7 @@ import com.android.settings.core.SubSettingLauncher
 import com.android.settings.widget.RadioButtonPickerFragment
 import com.android.settingslib.widget.CandidateInfo
 import com.android.settingslib.widget.SelectorWithWidgetPreference
+import com.crdroid.settings.utils.CompactToolbar
 
 class LaunchAppPicker : RadioButtonPickerFragment() {
 
@@ -28,6 +29,11 @@ class LaunchAppPicker : RadioButtonPickerFragment() {
     override fun onAttach(context: Context) {
         super.onAttach(context)
         actionSetting = arguments?.getString(LaunchAppAction.EXTRA_ACTION_SETTING) ?: ""
+    }
+
+    override fun onStart() {
+        super.onStart()
+        CompactToolbar.apply(requireActivity())
     }
 
     override fun onResume() {

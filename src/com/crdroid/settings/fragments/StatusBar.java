@@ -40,7 +40,6 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.crdroid.settings.preferences.SystemSettingListPreference;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
@@ -60,7 +59,7 @@ import lineageos.providers.LineageSettings;
 import java.util.List;
 
 @SearchIndexable
-public class StatusBar extends SettingsPreferenceFragment implements
+public class StatusBar extends CrDroidPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
     public static final String TAG = "StatusBar";

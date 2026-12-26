@@ -20,9 +20,9 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 
-class DynamicBarLyrics : SettingsPreferenceFragment() {
+class DynamicBarLyrics : CrDroidPreferenceFragment() {
 
     private var language = LANGUAGE_ORIGINAL
     private var languagesIntent: PendingIntent? = null

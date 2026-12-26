@@ -97,6 +97,11 @@ import java.util.Locale
 /** Room left around the device body, wide enough to make the thin side keys easy to tap. */
 private val KEY_MARGIN = 36.dp
 private val KEY_WIDTH = 7.dp
+/** On tablets the keys sit next to each other, at the start of the top edge. */
+private val TABLET_POWER_X = 36.dp
+private val TABLET_POWER_LENGTH = 80.dp
+private val TABLET_VOLUME_X = 116.dp
+private val TABLET_VOLUME_LENGTH = 124.dp
 private const val HAND_STEP_MILLIS = 1500
 private const val HAND_FADE_MILLIS = 300
 private const val PULSE_MILLIS = 3000
@@ -123,9 +128,10 @@ fun DevicePreview(
     modifier: Modifier = Modifier,
 ) {
     val baseWidth = (if (isTablet) TabletSize.width else PhoneSize.width) + KEY_MARGIN * 2
+    val baseHeight = if (isTablet) TabletSize.height + KEY_MARGIN else PhoneSize.height
     BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         val density = LocalDensity.current
-        val scale = (maxWidth / baseWidth).coerceAtMost(if (isTablet) 1.25f else 1f)
+        val scale = minOf(maxWidth / baseWidth, maxHeight / baseHeight, 1.25f)
         CompositionLocalProvider(
             LocalDensity provides Density(density.density * scale, fontScale = 1f),
             LocalLayoutDirection provides LayoutDirection.Ltr,
@@ -239,8 +245,8 @@ private fun TabletPreview(keys: DeviceKeys, hintTime: State<Float>?, onOpen: (Ho
         add(DpOffset(420.dp, 108.dp))
         add(DpOffset(157.dp, 260.dp))
         add(DpOffset(420.dp, 280.dp))
-        if (keys.volume) add(DpOffset(563.dp, 116.dp))
-        if (keys.power) add(DpOffset(462.dp, 0.dp))
+        if (keys.power) add(DpOffset(TABLET_POWER_X + TABLET_POWER_LENGTH / 2, 0.dp))
+        if (keys.volume) add(DpOffset(TABLET_VOLUME_X + TABLET_VOLUME_LENGTH / 2, 0.dp))
     }.map { it + DpOffset(KEY_MARGIN, KEY_MARGIN) }
 
     Box(
@@ -249,14 +255,15 @@ private fun TabletPreview(keys: DeviceKeys, hintTime: State<Float>?, onOpen: (Ho
             .tappingHand(hintTime, stops)
     ) {
         if (keys.power) {
-            SideKey(R.string.home_preview_power, scheme, hintTime, vertical = false, length = 84.dp,
-                modifier = Modifier.offset(KEY_MARGIN + 420.dp, 0.dp),
+            SideKey(R.string.home_preview_power, scheme, hintTime, vertical = false,
+                length = TABLET_POWER_LENGTH,
+                modifier = Modifier.offset(KEY_MARGIN + TABLET_POWER_X, 0.dp),
                 onClick = { onOpen(HomeTarget.BUTTONS) })
         }
         if (keys.volume) {
-            SideKey(R.string.home_preview_volume, scheme, hintTime, vertical = true, length = 100.dp,
-                modifier = Modifier.offset(
-                    KEY_MARGIN + TabletSize.width - 8.dp, KEY_MARGIN + 66.dp),
+            SideKey(R.string.home_preview_volume, scheme, hintTime, vertical = false,
+                length = TABLET_VOLUME_LENGTH,
+                modifier = Modifier.offset(KEY_MARGIN + TABLET_VOLUME_X, 0.dp),
                 onClick = { onOpen(HomeTarget.BUTTONS) })
         }
         DeviceBody(

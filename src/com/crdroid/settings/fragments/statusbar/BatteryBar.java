@@ -23,9 +23,10 @@ import android.provider.Settings;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 
-public class BatteryBar extends SettingsPreferenceFragment {
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
+
+public class BatteryBar extends CrDroidPreferenceFragment {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {

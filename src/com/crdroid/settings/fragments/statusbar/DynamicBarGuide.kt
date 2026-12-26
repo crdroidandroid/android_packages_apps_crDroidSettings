@@ -10,10 +10,10 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settingslib.widget.LayoutPreference
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 
-class DynamicBarGuide : SettingsPreferenceFragment() {
+class DynamicBarGuide : CrDroidPreferenceFragment() {
 
     private data class GuideStep(val titleRes: Int, val bodyRes: Int, val iconRes: Int)
 

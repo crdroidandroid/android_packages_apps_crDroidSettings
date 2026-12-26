@@ -22,9 +22,9 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.core.SubSettingLauncher
 import com.android.settingslib.spa.framework.theme.SettingsTheme
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -39,7 +39,7 @@ import java.text.DateFormat
 import java.util.Date
 import java.util.concurrent.TimeUnit
 
-class TrickyStore : SettingsPreferenceFragment() {
+class TrickyStore : CrDroidPreferenceFragment() {
 
     private val ui = TsUiState()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)

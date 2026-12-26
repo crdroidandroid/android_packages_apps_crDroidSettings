@@ -37,6 +37,7 @@ import com.android.settingslib.search.SearchIndexable;
 
 import com.crdroid.settings.preferences.colorpicker.ColorPickerPreference;
 import com.crdroid.settings.preferences.CustomSeekBarPreference;
+import com.crdroid.settings.utils.CompactToolbar;
 
 import java.lang.CharSequence;
 
@@ -131,6 +132,12 @@ public class MonetSettings extends DashboardFragment implements
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.monet_engine;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        CompactToolbar.apply(requireActivity());
     }
 
     @Override

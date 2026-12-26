@@ -11,9 +11,9 @@ import android.provider.Settings
 import androidx.preference.Preference
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 
-class ClockChipSettings : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
+class ClockChipSettings : CrDroidPreferenceFragment(), Preference.OnPreferenceChangeListener {
 
     private val gradientPrefs = mutableListOf<Preference>()
     private val customColorPrefs = mutableListOf<Preference>()

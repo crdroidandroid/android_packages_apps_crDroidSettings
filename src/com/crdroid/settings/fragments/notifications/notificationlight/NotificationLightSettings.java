@@ -30,8 +30,8 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.internal.logging.nano.MetricsProto;
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
 import com.crdroid.settings.preferences.PackageListAdapter;
 import com.crdroid.settings.preferences.PackageListAdapter.PackageItem;
 
@@ -49,7 +49,7 @@ import lineageos.providers.LineageSettings;
 import lineageos.util.ColorUtils;
 
 @SearchIndexable
-public class NotificationLightSettings extends SettingsPreferenceFragment implements
+public class NotificationLightSettings extends CrDroidPreferenceFragment implements
         ApplicationLightPreference.ItemLongClickListener, Preference.OnPreferenceChangeListener {
     private static final String TAG = "NotificationLightSettings";
 

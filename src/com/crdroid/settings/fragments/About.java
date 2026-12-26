@@ -26,7 +26,6 @@ import androidx.preference.Preference;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
@@ -35,7 +34,7 @@ import java.util.Map;
 
 /** The "Get involved" page. */
 @SearchIndexable
-public class About extends SettingsPreferenceFragment {
+public class About extends CrDroidPreferenceFragment {
 
     public static final String TAG = "About";
 

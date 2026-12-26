@@ -29,9 +29,10 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 
-public class MediaArtSettings extends SettingsPreferenceFragment {
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
+
+public class MediaArtSettings extends CrDroidPreferenceFragment {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {

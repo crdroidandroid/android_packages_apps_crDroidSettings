@@ -37,11 +37,11 @@ import java.util.List;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.internal.widget.LockPatternUtils;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.applications.ServiceListing;
 
 import com.android.settings.R;
 
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
 import com.crdroid.settings.utils.TelephonyUtils;
 
 import lineageos.app.LineageGlobalActions;
@@ -49,7 +49,7 @@ import lineageos.providers.LineageSettings;
 
 import static org.lineageos.internal.util.PowerMenuConstants.*;
 
-public class PowerMenuActions extends SettingsPreferenceFragment {
+public class PowerMenuActions extends CrDroidPreferenceFragment {
     final static String TAG = "PowerMenuActions";
 
     private static final String CATEGORY_POWER_MENU_ITEMS = "power_menu_items";

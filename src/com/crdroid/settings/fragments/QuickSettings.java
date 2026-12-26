@@ -30,7 +30,6 @@ import androidx.preference.SwitchPreferenceCompat;
 import com.android.internal.logging.nano.MetricsProto;
 
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -46,7 +45,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 @SearchIndexable
-public class QuickSettings extends SettingsPreferenceFragment implements
+public class QuickSettings extends CrDroidPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
     public static final String TAG = "QuickSettings";

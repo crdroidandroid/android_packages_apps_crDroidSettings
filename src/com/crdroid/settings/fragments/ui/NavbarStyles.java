@@ -35,13 +35,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.internal.util.crdroid.ThemeUtils;
+
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
 
-public class NavbarStyles extends SettingsPreferenceFragment {
+public class NavbarStyles extends CrDroidPreferenceFragment {
 
     private static final String TAG = "NavbarStyles";
 

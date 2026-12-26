@@ -12,12 +12,13 @@ import android.provider.Settings;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
+
 @SearchIndexable
-public class ShadeLayoutSettings extends SettingsPreferenceFragment {
+public class ShadeLayoutSettings extends CrDroidPreferenceFragment {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {

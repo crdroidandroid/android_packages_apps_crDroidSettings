@@ -32,7 +32,6 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -46,7 +45,7 @@ import com.crdroid.settings.fragments.ui.SmartPixels;
 import java.util.List;
 
 @SearchIndexable
-public class UserInterface extends SettingsPreferenceFragment implements
+public class UserInterface extends CrDroidPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
     public static final String TAG = "UserInterface";

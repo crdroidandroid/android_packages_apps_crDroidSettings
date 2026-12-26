@@ -13,9 +13,9 @@ import android.provider.Settings
 
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 
-class SettingsIcon : SettingsPreferenceFragment() {
+class SettingsIcon : CrDroidPreferenceFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

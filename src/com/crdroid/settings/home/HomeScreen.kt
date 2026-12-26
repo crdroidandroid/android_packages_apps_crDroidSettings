@@ -9,6 +9,7 @@ import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -25,7 +26,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -40,18 +41,20 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -65,7 +68,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -74,7 +76,6 @@ import androidx.core.graphics.drawable.toBitmap
 import com.android.settings.R
 import com.crdroid.settings.fragments.misc.AppPickerSearchField
 import com.crdroid.settings.fragments.misc.spoofBottomInset
-import com.crdroid.settings.fragments.misc.toolbarNestedScroll
 
 /** The pages that can be opened from the home screen. */
 enum class HomeTarget {
@@ -111,7 +112,7 @@ class HomeState(
 ) {
     /** The message about the new design, on the first visit. */
     var showWelcome by mutableStateOf(showWelcome)
-    /** The tapping hand and the pulse, until the first tap on the preview. */
+    /** The tapping hand and the pulse, until the first tap on a setting. */
     var showHints by mutableStateOf(showHints)
 
     /** The page that is open in the second pane, if there is one. */
@@ -119,14 +120,13 @@ class HomeState(
     var entries by mutableStateOf(emptyList<SearchEntry>())
     var counts by mutableStateOf(emptyMap<HomeTarget, Int>())
 
-    /** How much of the content the expanded toolbar pushes below the edge of the screen. */
-    var hiddenHeight by mutableIntStateOf(0)
+    /** What to search for, or null while search is closed. */
+    var query by mutableStateOf<String?>(null)
 }
 
 interface HomeActions {
     fun onWelcomeDismissed()
     fun onOpen(target: HomeTarget)
-    fun onPreviewTap(target: HomeTarget)
     fun onOpenResult(entry: SearchEntry)
     fun onDock(item: DockItem)
 }
@@ -134,27 +134,29 @@ interface HomeActions {
 private const val MAX_RESULTS = 25
 private val DOCK_LABEL_PADDING = 2.dp
 
-/** Phone home screen: scrolling content with a floating bottom bar. */
+/** Phone home screen: the content with a floating bottom bar. */
 @Composable
 fun PhoneHome(state: HomeState, actions: HomeActions) {
     val bottomInset = spoofBottomInset()
     Box(Modifier.fillMaxSize()) {
-        HomeContent(state, actions, bottomPadding = 100.dp + bottomInset)
-        Surface(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .offset { IntOffset(0, -state.hiddenHeight) }
-                .padding(start = 10.dp, end = 10.dp, bottom = 10.dp + bottomInset)
-                .widthIn(max = 560.dp),
-            shape = RoundedCornerShape(34.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHighest,
-            shadowElevation = 6.dp,
-        ) {
-            BoxWithConstraints(Modifier.fillMaxWidth().padding(6.dp)) {
-                val labelSize = dockLabelSize(state.dock, maxWidth / state.dock.size)
-                Row {
-                    state.dock.forEach {
-                        DockButton(it, 56.dp, labelSize, actions, Modifier.weight(1f))
+        HomeContent(state, actions, bottomPadding = 96.dp + bottomInset)
+        // Makes way for the results and the keyboard
+        if (state.query == null) {
+            Surface(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(start = 10.dp, end = 10.dp, bottom = 10.dp + bottomInset)
+                    .widthIn(max = 560.dp),
+                shape = RoundedCornerShape(34.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                shadowElevation = 6.dp,
+            ) {
+                BoxWithConstraints(Modifier.fillMaxWidth().padding(6.dp)) {
+                    val labelSize = dockLabelSize(state.dock, maxWidth / state.dock.size)
+                    Row {
+                        state.dock.forEach {
+                            DockButton(it, 56.dp, labelSize, actions, Modifier.weight(1f))
+                        }
                     }
                 }
             }
@@ -188,37 +190,88 @@ fun HomeRail(state: HomeState, actions: HomeActions) {
 
 @Composable
 fun HomeContent(state: HomeState, actions: HomeActions, bottomPadding: Dp) {
-    var query by rememberSaveable { mutableStateOf("") }
-    BackHandler(enabled = query.isNotEmpty()) { query = "" }
     if (state.showWelcome) WelcomeDialog(actions::onWelcomeDismissed)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .toolbarNestedScroll()
-            .verticalScroll(rememberScrollState())
-            .padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = bottomPadding),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Banner(state.isTablet)
-        AppPickerSearchField(
-            query = query,
-            onQueryChange = { query = it },
-            placeholder = stringResource(R.string.home_search_hint),
-        )
-        if (query.isBlank()) {
-            DevicePreview(
-                isTablet = state.isTablet,
-                keys = state.keys,
-                // The hand waits until the message no longer covers the preview
-                showHints = state.showHints && !state.showWelcome,
-                selected = state.selected,
-                onOpen = actions::onPreviewTap,
-                modifier = Modifier.padding(vertical = 4.dp),
+    val query = state.query
+    BackHandler(enabled = query != null) { state.query = null }
+
+    Column(Modifier.fillMaxSize().padding(horizontal = 14.dp)) {
+        AnimatedVisibility(visible = query != null) {
+            val focusRequester = remember { FocusRequester() }
+            LaunchedEffect(focusRequester) { focusRequester.requestFocus() }
+            AppPickerSearchField(
+                query = query.orEmpty(),
+                onQueryChange = { state.query = it },
+                modifier = Modifier.padding(bottom = 8.dp).focusRequester(focusRequester),
+                placeholder = stringResource(R.string.home_search_hint),
             )
-            MoreSettings(state.counts, state.selected, actions)
+        }
+        if (query.isNullOrBlank()) {
+            HomeOverview(state, actions, bottomPadding)
         } else {
-            SearchResults(state.entries, query, actions)
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .imePadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = 24.dp + spoofBottomInset()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                SearchResults(state.entries, query, actions)
+            }
+        }
+    }
+}
+
+/** The preview takes the height the rest leaves, so that all of it is visible at once. */
+@Composable
+private fun HomeOverview(state: HomeState, actions: HomeActions, bottomPadding: Dp) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val viewportHeight = maxHeight - bottomPadding
+        Layout(
+            contents = listOf(
+                { Banner(state.isTablet) },
+                {
+                    DevicePreview(
+                        isTablet = state.isTablet,
+                        keys = state.keys,
+                        // The hand waits until the message no longer covers the preview
+                        showHints = state.showHints && !state.showWelcome,
+                        selected = state.selected,
+                        onOpen = actions::onOpen,
+                        modifier = Modifier.padding(vertical = 12.dp),
+                    )
+                },
+                {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        MoreSettings(state.counts, state.selected, actions)
+                    }
+                },
+            ),
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = bottomPadding),
+        ) { (banner, preview, more), constraints ->
+            val loose = constraints.copy(minHeight = 0)
+            val bannerPlaceable = banner.single().measure(loose)
+            val morePlaceable = more.single().measure(loose)
+            val room = viewportHeight.roundToPx() - bannerPlaceable.height - morePlaceable.height
+            // On small screens, scrolling is better than parts too small to tap
+            val smallest = (if (state.isTablet) 240.dp else 400.dp).roundToPx()
+            val previewPlaceable =
+                preview.single().measure(loose.copy(maxHeight = maxOf(room, smallest)))
+            val previewSpace = maxOf(room, previewPlaceable.height)
+            layout(
+                constraints.maxWidth,
+                bannerPlaceable.height + previewSpace + morePlaceable.height,
+            ) {
+                bannerPlaceable.place(0, 0)
+                previewPlaceable.place(
+                    (constraints.maxWidth - previewPlaceable.width) / 2,
+                    bannerPlaceable.height + (previewSpace - previewPlaceable.height) / 2,
+                )
+                morePlaceable.place(0, bannerPlaceable.height + previewSpace)
+            }
         }
     }
 }

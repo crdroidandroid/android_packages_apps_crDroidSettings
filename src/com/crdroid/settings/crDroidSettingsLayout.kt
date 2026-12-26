@@ -19,7 +19,6 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.view.ViewTreeObserver
 import android.widget.TextView
 
 import androidx.activity.OnBackPressedCallback
@@ -27,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.unit.dp
-import androidx.core.view.ViewCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.lifecycleScope
@@ -37,11 +35,11 @@ import androidx.preference.PreferenceFragmentCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsActivity
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.core.SubSettingLauncher
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 
 import com.crdroid.settings.fragments.*
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 import com.crdroid.settings.fragments.about.ChangelogActivity
 import com.crdroid.settings.fragments.about.DonateActivity
 import com.crdroid.settings.home.DeviceKeys
@@ -56,7 +54,6 @@ import com.crdroid.settings.home.SearchEntry
 import com.crdroid.settings.home.SettingsPages
 import com.crdroid.settings.utils.DeviceUtils
 
-import com.google.android.material.appbar.AppBarLayout
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -68,7 +65,7 @@ import kotlinx.coroutines.withContext
  * On phones every page opens on its own. On tablets the layout has a second pane, and pages open
  * next to the preview.
  */
-class crDroidSettingsLayout : SettingsPreferenceFragment(), HomeActions,
+class crDroidSettingsLayout : CrDroidPreferenceFragment(), HomeActions,
     PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
 
     private lateinit var state: HomeState
@@ -80,6 +77,9 @@ class crDroidSettingsLayout : SettingsPreferenceFragment(), HomeActions,
     private var detailTarget: HomeTarget? = null
     private var hasDetailPane = false
 
+    /** Whether a setting was opened since this screen was entered. The next visit starts anew. */
+    private var hintsDone = false
+
     private val detailBackCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
             if (!childFragmentManager.isStateSaved) childFragmentManager.popBackStack()
@@ -90,6 +90,7 @@ class crDroidSettingsLayout : SettingsPreferenceFragment(), HomeActions,
         super.onCreate(savedInstanceState)
         setHasOptionsMenu(true)
         requireActivity().setTitle(R.string.crdroid_settings_title)
+        hintsDone = savedInstanceState?.getBoolean(STATE_HINTS_DONE) ?: false
         detailTitle = savedInstanceState?.getCharSequence(STATE_DETAIL_TITLE)
         detailTarget = savedInstanceState?.getString(STATE_DETAIL_TARGET)
             ?.let { name -> HomeTarget.entries.find { it.name == name } }
@@ -103,6 +104,7 @@ class crDroidSettingsLayout : SettingsPreferenceFragment(), HomeActions,
         val root = inflater.inflate(R.layout.crdroid_settings, container, false)
         hasDetailPane = root.findViewById<View>(R.id.home_detail) != null
         state = createState(requireContext())
+        state.query = savedInstanceState?.getString(STATE_QUERY)
 
         val content = root.findViewById<ComposeView>(R.id.home_content)
         if (hasDetailPane) {
@@ -117,13 +119,15 @@ class crDroidSettingsLayout : SettingsPreferenceFragment(), HomeActions,
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if (hasDetailPane) setUpDetailPane(view) else trackHiddenHeight(view)
+        if (hasDetailPane) setUpDetailPane(view)
         loadEntries()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_HINTS_DONE, hintsDone)
         outState.putCharSequence(STATE_DETAIL_TITLE, detailTitle)
+        if (::state.isInitialized) outState.putString(STATE_QUERY, state.query)
         outState.putString(STATE_DETAIL_TARGET, detailTarget?.name)
     }
 
@@ -139,16 +143,13 @@ class crDroidSettingsLayout : SettingsPreferenceFragment(), HomeActions,
             ),
             dock = DockItem.entries.filter { it != DockItem.UPDATES || canUpdate },
             // Animators are off when the user asked for reduced motion
-            showHints = ValueAnimator.areAnimatorsEnabled()
-                && !homePreferences(context).getBoolean(PREF_HINTS_SEEN, false),
+            showHints = ValueAnimator.areAnimatorsEnabled() && !hintsDone,
             showWelcome = !homePreferences(context).getBoolean(PREF_WELCOME_SEEN, false),
         )
     }
 
     private fun ComposeView.show(content: @Composable () -> Unit) {
         setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-        // Lets the content collapse the toolbar
-        ViewCompat.setNestedScrollingEnabled(this, true)
         setContent { SettingsTheme { content() } }
     }
 
@@ -162,37 +163,9 @@ class crDroidSettingsLayout : SettingsPreferenceFragment(), HomeActions,
         }
     }
 
-    /**
-     * The activity sizes its content for the collapsed toolbar, so while the toolbar is expanded
-     * the end of this view, where the bottom bar goes, is below the edge of the screen.
-     */
-    private fun trackHiddenHeight(view: View) {
-        val window = requireActivity().findViewById<View>(android.R.id.content)
-        val location = IntArray(2)
-        val listener = ViewTreeObserver.OnPreDrawListener {
-            view.getLocationInWindow(location)
-            val bottom = location[1] + view.height
-            window.getLocationInWindow(location)
-            state.hiddenHeight = (bottom - location[1] - window.height).coerceAtLeast(0)
-            true
-        }
-        view.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-            override fun onViewAttachedToWindow(v: View) {
-                v.viewTreeObserver.addOnPreDrawListener(listener)
-            }
-
-            override fun onViewDetachedFromWindow(v: View) {
-                v.viewTreeObserver.removeOnPreDrawListener(listener)
-            }
-        })
-    }
-
     // Detail pane
 
     private fun setUpDetailPane(view: View) {
-        // Both panes need the full height
-        requireActivity().findViewById<AppBarLayout>(R.id.app_bar)?.setExpanded(false, false)
-
         view.findViewById<View>(R.id.home_detail_back).setOnClickListener {
             detailBackCallback.handleOnBackPressed()
         }
@@ -314,17 +287,18 @@ class crDroidSettingsLayout : SettingsPreferenceFragment(), HomeActions,
         homePreferences(requireContext()).edit().putBoolean(PREF_WELCOME_SEEN, true).apply()
     }
 
-    override fun onOpen(target: HomeTarget) = openPage(target)
-
-    override fun onPreviewTap(target: HomeTarget) {
-        if (state.showHints) {
-            state.showHints = false
-            homePreferences(requireContext()).edit().putBoolean(PREF_HINTS_SEEN, true).apply()
-        }
+    override fun onOpen(target: HomeTarget) {
+        endHints()
         openPage(target)
     }
 
+    private fun endHints() {
+        hintsDone = true
+        state.showHints = false
+    }
+
     override fun onOpenResult(entry: SearchEntry) {
+        endHints()
         // Scrolls to the setting and highlights it
         val arguments = Bundle().apply {
             putString(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY, entry.key)
@@ -351,15 +325,22 @@ class crDroidSettingsLayout : SettingsPreferenceFragment(), HomeActions,
         }
     }
 
-    // Reset
+    // Search and reset
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        menu.add(0, R.id.crdroid_menu_search, 0, R.string.home_search_hint)
+            .setIcon(R.drawable.ic_search)
+            .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
         menu.add(0, R.id.crdroid_menu_reset_all, 0, R.string.reset_settings_title)
             .setIcon(R.drawable.ic_reset)
             .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.crdroid_menu_search) {
+            state.query = if (state.query == null) "" else null
+            return true
+        }
         if (item.itemId == R.id.crdroid_menu_reset_all) {
             showResetAllDialog(requireContext())
             return true
@@ -401,10 +382,11 @@ class crDroidSettingsLayout : SettingsPreferenceFragment(), HomeActions,
     companion object {
         private const val TAG = "crDroidSettingsLayout"
 
+        private const val STATE_QUERY = "query"
+        private const val STATE_HINTS_DONE = "hints_done"
         private const val STATE_DETAIL_TITLE = "detail_title"
         private const val STATE_DETAIL_TARGET = "detail_target"
 
-        private const val PREF_HINTS_SEEN = "hints_seen"
         private const val PREF_WELCOME_SEEN = "welcome_seen"
 
         private val UPDATER_INTENT = Intent(Settings.ACTION_SYSTEM_UPDATE_SETTINGS)

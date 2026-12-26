@@ -34,8 +34,8 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
 import com.crdroid.settings.preferences.CustomSeekBarPreference;
 import com.crdroid.settings.preferences.SystemSettingListPreference;
 
@@ -44,7 +44,7 @@ import java.util.Date;
 import lineageos.preference.LineageSystemSettingListPreference;
 import lineageos.providers.LineageSettings;
 
-public class Clock extends SettingsPreferenceFragment
+public class Clock extends CrDroidPreferenceFragment
             implements Preference.OnPreferenceChangeListener  {
 
     private static final String TAG = "Clock";

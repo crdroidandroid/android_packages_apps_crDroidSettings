@@ -14,8 +14,9 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 
 import com.android.internal.logging.nano.MetricsProto;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
+
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
 
 import org.lineageos.internal.util.DeviceKeysConstants.Action;
 
@@ -29,7 +30,7 @@ import lineageos.providers.LineageSettings;
  * are listed once, in {@link PageSearchIndexProvider}, and are both left out of search and
  * removed from the page.
  */
-public abstract class ButtonPageFragment extends SettingsPreferenceFragment implements
+public abstract class ButtonPageFragment extends CrDroidPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
     /** Key action lists of this page and the LineageSettings.System keys they control. */

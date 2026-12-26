@@ -17,11 +17,13 @@ package com.crdroid.settings.fragments.ui;
 
 import android.os.Bundle;
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+import com.crdroid.settings.utils.CompactToolbar;
 
 public class DisplayCutoutForceFullscreenActivity extends CollapsingToolbarBaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        CompactToolbar.apply(this);
         getSupportFragmentManager().beginTransaction()
                 .replace(com.android.settingslib.collapsingtoolbar.R.id.content_frame,
                         new DisplayCutoutForceFullscreenFragment())

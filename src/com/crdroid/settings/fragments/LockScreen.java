@@ -29,7 +29,6 @@ import androidx.preference.SwitchPreferenceCompat;
 import com.android.internal.logging.nano.MetricsProto;
 
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -42,7 +41,7 @@ import org.omnirom.omnijaws.client.OmniJawsClient;
 import java.util.List;
 
 @SearchIndexable
-public class LockScreen extends SettingsPreferenceFragment
+public class LockScreen extends CrDroidPreferenceFragment
             implements Preference.OnPreferenceChangeListener  {
 
     public static final String TAG = "LockScreen";

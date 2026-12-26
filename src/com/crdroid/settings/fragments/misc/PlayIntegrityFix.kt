@@ -18,8 +18,8 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settingslib.spa.framework.theme.SettingsTheme
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 import com.crdroid.settings.fragments.misc.PifFetcher.PifChannel
 import com.crdroid.settings.fragments.misc.PifFetcher.PifDevice
 import com.crdroid.settings.fragments.misc.PifFetcher.PifFetchResult
@@ -40,7 +40,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
-class PlayIntegrityFix : SettingsPreferenceFragment() {
+class PlayIntegrityFix : CrDroidPreferenceFragment() {
 
     private val ui = PifUiState()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)

@@ -30,10 +30,10 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
 import com.crdroid.settings.utils.DeviceUtils;
 
-public class PulseSettings extends SettingsPreferenceFragment
+public class PulseSettings extends CrDroidPreferenceFragment
         implements OnPreferenceChangeListener {
 
     private static final String KEY_LOCKSCREEN_PULSE = "lockscreen_pulse_enabled";

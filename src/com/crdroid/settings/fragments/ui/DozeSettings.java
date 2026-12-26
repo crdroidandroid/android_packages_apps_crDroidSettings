@@ -39,10 +39,10 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
 import com.crdroid.settings.fragments.ui.doze.Utils;
 import com.crdroid.settings.preferences.SecureSettingSeekBarPreference;
 
@@ -50,7 +50,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 @SearchIndexable
-public class DozeSettings extends SettingsPreferenceFragment implements
+public class DozeSettings extends CrDroidPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
     public static final String TAG = "DozeSettings";

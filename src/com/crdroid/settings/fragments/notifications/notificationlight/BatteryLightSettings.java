@@ -21,10 +21,10 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.internal.logging.nano.MetricsProto;
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment;
 import com.crdroid.settings.fragments.notifications.notificationlight.LightSettingsDialog.OnOffType;
 
 import org.lineageos.internal.notification.LightsCapabilities;
@@ -36,7 +36,7 @@ import lineageos.providers.LineageSettings;
 import java.util.List;
 
 @SearchIndexable
-public class BatteryLightSettings extends SettingsPreferenceFragment implements
+public class BatteryLightSettings extends CrDroidPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
     private static final String TAG = "BatteryLightSettings";
 

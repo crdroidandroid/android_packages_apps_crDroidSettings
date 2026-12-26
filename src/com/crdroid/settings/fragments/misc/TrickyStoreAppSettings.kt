@@ -57,8 +57,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settingslib.spa.framework.theme.SettingsTheme
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -87,7 +87,7 @@ private val EXCLUDED_SUFFIXES = listOf(
     ".systemui.plugin", ".theme", ".iconpack",
 )
 
-class TrickyStoreAppSettings : SettingsPreferenceFragment() {
+class TrickyStoreAppSettings : CrDroidPreferenceFragment() {
 
     companion object {
         const val TARGET_KEY = "spoof_trickystore_target"

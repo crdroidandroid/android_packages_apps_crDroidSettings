@@ -20,11 +20,11 @@ import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
+import com.crdroid.settings.fragments.CrDroidPreferenceFragment
 import com.crdroid.settings.utils.DeviceUtils
 import org.json.JSONArray
 
-class DynamicBar : SettingsPreferenceFragment() {
+class DynamicBar : CrDroidPreferenceFragment() {
 
     private val resolver: ContentResolver
         get() = requireContext().contentResolver
