@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -212,7 +211,6 @@ fun HomeContent(state: HomeState, actions: HomeActions, bottomPadding: Dp) {
             Column(
                 Modifier
                     .fillMaxSize()
-                    .imePadding()
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = 24.dp + spoofBottomInset()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
