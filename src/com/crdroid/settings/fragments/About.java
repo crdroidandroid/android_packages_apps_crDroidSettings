@@ -15,95 +15,74 @@
  */
 package com.crdroid.settings.fragments;
 
-import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
+
 import androidx.preference.Preference;
-import androidx.preference.PreferenceScreen;
 
 import com.android.internal.logging.nano.MetricsProto;
+import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
+import com.android.settingslib.widget.LayoutPreference;
 
-import com.android.settings.R;
+import java.util.Map;
 
-import java.util.List;
-import java.util.ArrayList;
-
+/** The "Get involved" page. */
 @SearchIndexable
 public class About extends SettingsPreferenceFragment {
 
     public static final String TAG = "About";
 
-    private String KEY_CRDROID_SOURCE = "crdroid_source";
-    private String KEY_CRDROID_TELEGRAM = "crdroid_telegram";
-    private String KEY_CRDROID_SHARE = "crdroid_share";
-    private String KEY_CRDROID_TRANSLATE = "crdroid_translate";
-    private String KEY_CRDROID_WEBSITE = "crdroid_website";
-    private String KEY_CRDROID_TELEGRAM_CHANNEL = "crdroid_telegram_channel";
-    private String KEY_CRDROID_SPONSOR = "crdroid_sponsor";
-    private String KEY_CRDROID_BUILDSERVERSPONSOR = "crdroid_buildserversponsor";
+    public static final String URL_COMMUNITY = "https://t.me/crDroidAndroid";
 
-    private Preference mSourceUrl;
-    private Preference mTelegramUrl;
-    private Preference mShare;
-    private Preference mTranslate;
-    private Preference mWebsite;
-    private Preference mTelegramChannelUrl;
-    private Preference mSponsor;
-    private Preference mBuildServerSponsor;
+    private static final String KEY_CRDROID_SHARE = "crdroid_share";
+
+    private static final Map<String, String> LINKS = Map.of(
+            "crdroid_telegram_channel", "https://t.me/crDroidUpdates",
+            "crdroid_website", "https://crdroid.net",
+            "crdroid_translate", "https://crdroid.net/translations.php",
+            "crdroid_source", "https://github.com/crdroidandroid",
+            "crdroid_buildserversponsor", "https://www.interserver.net/r/836686",
+            "crdroid_sponsor", "https://www.scopehosts.com");
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.crdroid_settings_about);
 
-        mSourceUrl = findPreference(KEY_CRDROID_SOURCE);
-        mTelegramUrl = findPreference(KEY_CRDROID_TELEGRAM);
-        mShare = findPreference(KEY_CRDROID_SHARE);
-        mTranslate = findPreference(KEY_CRDROID_TRANSLATE);
-        mWebsite = findPreference(KEY_CRDROID_WEBSITE);
-        mTelegramChannelUrl = findPreference(KEY_CRDROID_TELEGRAM_CHANNEL);
-        mSponsor = findPreference(KEY_CRDROID_SPONSOR);
-        mBuildServerSponsor = findPreference(KEY_CRDROID_BUILDSERVERSPONSOR);
+        final LayoutPreference share = findPreference(KEY_CRDROID_SHARE);
+        share.findViewById(R.id.share_button).setOnClickListener(v -> share());
     }
 
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
-        if (preference == mSourceUrl) {
-            launchUrl("https://github.com/crdroidandroid");
-        } else if (preference == mTelegramUrl) {
-            launchUrl("https://t.me/crDroidAndroid");
-        } else if (preference == mShare) {
-            Intent intent = new Intent();
-            intent.setAction(Intent.ACTION_SEND);
-            intent.setType("text/plain");
-            intent.putExtra(Intent.EXTRA_TEXT, String.format(
-                    getActivity().getString(R.string.share_message), Build.MODEL));
-            startActivity(Intent.createChooser(intent, getActivity().getString(R.string.share_chooser_title)));
-        } else if (preference == mTranslate) {
-            launchUrl("https://crdroid.net/translations.php");
-        } else if (preference == mWebsite) {
-            launchUrl("https://crdroid.net");
-        } else if (preference == mTelegramChannelUrl) {
-            launchUrl("https://t.me/crDroidUpdates");
-        } else if (preference == mSponsor) {
-            launchUrl("https://www.scopehosts.com");
-        } else if (preference == mBuildServerSponsor){
-            launchUrl("https://www.interserver.net/r/836686");
+        final String url = LINKS.get(String.valueOf(preference.getKey()));
+        if (url != null) {
+            launchUrl(getActivity(), url);
+            return true;
         }
-
         return super.onPreferenceTreeClick(preference);
     }
 
-    private void launchUrl(String url) {
-        Uri uriUrl = Uri.parse(url);
-        Intent intent = new Intent(Intent.ACTION_VIEW, uriUrl);
-        getActivity().startActivity(intent);
+    private void share() {
+        final Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.share_message));
+        startActivity(Intent.createChooser(intent, getString(R.string.share_chooser_title)));
+    }
+
+    public static void launchUrl(Context context, String url) {
+        try {
+            context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException e) {
+            Log.w(TAG, "No app can open " + url);
+        }
     }
 
     @Override

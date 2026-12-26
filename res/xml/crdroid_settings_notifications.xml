@@ -17,54 +17,12 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:lineage="http://schemas.android.com/apk/res-auto"
-    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
-
-    <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-        android:key="notification_sound_vib_screen_on"
-        android:icon="@drawable/ic_bell_ring"
-        android:title="@string/notification_sound_vib_screen_on_title"
-        android:summary="@string/notification_sound_vib_screen_on_summary"
-        android:defaultValue="true" />
-
-    <com.crdroid.settings.preferences.SecureSettingSwitchPreference
-        android:key="notification_row_transparency"
-        android:icon="@drawable/ic_chat_dashed"
-        android:title="@string/notification_row_transparency_title"
-        android:summary="@string/notification_row_transparency_summary"
-        android:defaultValue="true" />
-
-    <com.crdroid.settings.preferences.SecureSettingSwitchPreference
-        android:key="notification_row_transparency_lockscreen"
-        android:icon="@drawable/ic_chat_dashed"
-        android:title="@string/notification_row_transparency_lockscreen_title"
-        android:summary="@string/notification_row_transparency_lockscreen_summary"
-        android:defaultValue="true" />
-
-    <com.crdroid.settings.preferences.SecureSettingSwitchPreference
-        android:key="media_squiggle_animation"
-        android:icon="@drawable/ic_waves"
-        android:title="@string/media_squiggle_animation_title"
-        android:summary="@string/media_squiggle_animation_summary"
-        android:defaultValue="true" />
-
-    <!-- Notification guts kill app button -->
-    <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-        android:key="notification_guts_kill_app_button"
-        android:icon="@drawable/ic_kill"
-        android:title="@string/notification_guts_kill_app_button_title"
-        android:summary="@string/notification_guts_kill_app_button_summary" />
-
-    <!-- Show clipboard overlay -->
-    <com.crdroid.settings.preferences.SecureSettingSwitchPreference
-        android:key="show_clipboard_overlay"
-        android:icon="@drawable/ic_clipboard_alert"
-        android:title="@string/show_clipboard_overlay_title"
-        android:summary="@string/show_clipboard_overlay_summary"
-        android:defaultValue="true"/>
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/notifications_title">
 
     <PreferenceCategory
         android:key="heads_up"
-        android:title="@string/notification_heads_up_title">
+        android:title="@string/notifications_category_popups">
 
         <com.crdroid.settings.preferences.GlobalSettingSwitchPreference
             android:key="heads_up_notifications_enabled"
@@ -99,11 +57,45 @@
             settings:min="1"
             android:max="10"
             android:dependency="heads_up_notifications_enabled" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/notifications_category_behavior">
+
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="notification_sound_vib_screen_on"
+            android:icon="@drawable/ic_bell_ring"
+            android:title="@string/notification_sound_vib_screen_on_title"
+            android:summary="@string/notification_sound_vib_screen_on_summary"
+            android:defaultValue="true" />
+
+        <!-- Notification guts kill app button -->
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="notification_guts_kill_app_button"
+            android:icon="@drawable/ic_kill"
+            android:title="@string/notification_guts_kill_app_button_title"
+            android:summary="@string/notification_guts_kill_app_button_summary" />
+
+        <com.crdroid.settings.preferences.SecureSettingSwitchPreference
+            android:key="notification_row_transparency"
+            android:icon="@drawable/ic_chat_dashed"
+            android:title="@string/notification_row_transparency_title"
+            android:summary="@string/notification_row_transparency_summary"
+            android:defaultValue="true" />
+
+        <com.crdroid.settings.preferences.SecureSettingSwitchPreference
+            android:key="notification_row_transparency_lockscreen"
+            android:icon="@drawable/ic_chat_dashed"
+            android:title="@string/notification_row_transparency_lockscreen_title"
+            android:summary="@string/notification_row_transparency_lockscreen_summary"
+            android:defaultValue="true" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
         android:key="flashlight_category"
-        android:title="@string/power_menu_torch_title">
+        android:title="@string/notifications_category_flashlight">
 
         <com.crdroid.settings.preferences.SystemSettingListPreference
             android:key="flashlight_on_call"
@@ -112,13 +104,6 @@
             android:entries="@array/flashlight_on_call_entries"
             android:entryValues="@array/flashlight_on_call_values"
             android:defaultValue="0" />
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="flashlight_on_call_ignore_dnd"
-            android:icon="@drawable/ic_flashlight"
-            android:title="@string/flashlight_on_call_ignore_dnd_title"
-            android:summary="@string/flashlight_on_call_ignore_dnd_summary"
-            android:defaultValue="false" /> 
 
         <com.crdroid.settings.preferences.SystemSettingSeekBarPreference
             android:key="flashlight_on_call_rate"
@@ -129,11 +114,26 @@
             settings:min="1"
             settings:units="@string/unit_hz" />
 
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="flashlight_on_call_ignore_dnd"
+            android:icon="@drawable/ic_flashlight"
+            android:title="@string/flashlight_on_call_ignore_dnd_title"
+            android:summary="@string/flashlight_on_call_ignore_dnd_summary"
+            android:defaultValue="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
         android:key="light_brightness"
-        android:title="@string/light_brightness_category">
+        android:title="@string/notifications_category_led">
+
+        <!-- Notification lights -->
+        <Preference
+            android:key="notification_lights"
+            android:icon="@drawable/ic_led_on"
+            android:title="@string/notification_light_title"
+            android:summary="@string/notification_light_summary"
+            android:fragment="com.crdroid.settings.fragments.notifications.notificationlight.NotificationLightSettings" />
 
         <!-- Battery light -->
         <Preference
@@ -143,13 +143,6 @@
             android:summary="@string/battery_light_summary"
             android:fragment="com.crdroid.settings.fragments.notifications.notificationlight.BatteryLightSettings" />
 
-        <!-- Notification lights -->
-        <Preference
-            android:key="notification_lights"
-            android:icon="@drawable/ic_led_on"
-            android:title="@string/notification_light_title"
-            android:summary="@string/notification_light_summary"
-            android:fragment="com.crdroid.settings.fragments.notifications.notificationlight.NotificationLightSettings" />
     </PreferenceCategory>
 
 </PreferenceScreen>

@@ -23,7 +23,6 @@ import android.provider.SearchIndexableResource;
 import android.provider.Settings;
 
 import androidx.preference.Preference;
-import androidx.preference.PreferenceCategory;
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.SwitchPreferenceCompat;
 
@@ -48,8 +47,8 @@ public class LockScreen extends SettingsPreferenceFragment
 
     public static final String TAG = "LockScreen";
 
-    private static final String LOCKSCREEN_GESTURES_CATEGORY = "lockscreen_gestures_category";
-    private static final String LOCKSCREEN_INTERFACE_CATEGORY = "lockscreen_interface_category";
+    private static final String LOCKSCREEN_FINGERPRINT_CATEGORY =
+            "lockscreen_fingerprint_category";
     private static final String KEY_RIPPLE_EFFECT = "enable_ripple_effect";
     private static final String KEY_SMARTSPACE = "lockscreen_smartspace_enabled";
     private static final String KEY_WEATHER = "lockscreen_weather_enabled";
@@ -59,14 +58,8 @@ public class LockScreen extends SettingsPreferenceFragment
     private static final String KEY_FP_SUCCESS = "fp_success_vibrate";
     private static final String KEY_FP_ERROR = "fp_error_vibrate";
 
-    private Preference mUdfpsAnimations;
-    private Preference mUdfpsIcons;
-    private Preference mRippleEffect;
-
     private SwitchPreferenceCompat mSmartspace;
     private SwitchPreferenceCompat mWeather;
-    private SwitchPreferenceCompat mFpSuccessVib;
-    private SwitchPreferenceCompat mFpErrorVib;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -75,27 +68,18 @@ public class LockScreen extends SettingsPreferenceFragment
         addPreferencesFromResource(R.xml.crdroid_settings_lockscreen);
         final Context context = getContext();
 
-        PreferenceCategory gestCategory = (PreferenceCategory) findPreference(LOCKSCREEN_GESTURES_CATEGORY);
-
-        mUdfpsAnimations = (Preference) findPreference(KEY_UDFPS_ANIMATIONS);
-        mUdfpsIcons = (Preference) findPreference(KEY_UDFPS_ICONS);
-        mFpSuccessVib = findPreference(KEY_FP_SUCCESS);
-        mFpErrorVib = findPreference(KEY_FP_ERROR);
-        mRippleEffect = (Preference) findPreference(KEY_RIPPLE_EFFECT);
-
-        boolean hasFingerprint = DeviceUtils.hasFingerprint(context);
+        final boolean hasFingerprint = DeviceUtils.hasFingerprint(context);
         if (!hasFingerprint) {
-            gestCategory.removePreference(mRippleEffect);
-        }
-        if (!DeviceUtils.hasUdfps(context)) {
-            gestCategory.removePreference(mUdfpsAnimations);
-            gestCategory.removePreference(mUdfpsIcons);
-        }
-
-        boolean hapticAvailable = DeviceUtils.hasVibrator(context);
-        if (!hasFingerprint || !hapticAvailable) {
-            gestCategory.removePreference(mFpSuccessVib);
-            gestCategory.removePreference(mFpErrorVib);
+            removePreference(LOCKSCREEN_FINGERPRINT_CATEGORY);
+        } else {
+            if (!DeviceUtils.hasUdfps(context)) {
+                removePreference(KEY_UDFPS_ANIMATIONS);
+                removePreference(KEY_UDFPS_ICONS);
+            }
+            if (!DeviceUtils.hasVibrator(context)) {
+                removePreference(KEY_FP_SUCCESS);
+                removePreference(KEY_FP_ERROR);
+            }
         }
 
         mSmartspace = (SwitchPreferenceCompat) findPreference(KEY_SMARTSPACE);

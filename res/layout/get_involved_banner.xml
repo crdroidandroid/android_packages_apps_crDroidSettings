@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    android:background="@drawable/get_involved_banner_bg"
+    android:orientation="vertical"
+    android:padding="22dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/share_banner_title"
+        android:textColor="@color/settingslib_materialColorOnPrimary"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/share_banner_summary"
+        android:textColor="@color/settingslib_materialColorOnPrimary"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/share_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/get_involved_button_bg"
+        android:minHeight="48dp"
+        android:paddingHorizontal="24dp"
+        android:text="@string/share_banner_button"
+        android:textAllCaps="false"
+        android:textColor="@color/settingslib_materialColorPrimary"
+        android:textStyle="bold" />
+</LinearLayout>

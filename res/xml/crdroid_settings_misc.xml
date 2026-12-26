@@ -16,98 +16,119 @@
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/misc_title">
 
-    <!-- Play Integrity Fix -->
-    <Preference
-        android:key="play_integrity_fix"
-        android:icon="@drawable/ic_fingerprint"
-        android:title="@string/play_integrity_fix_title"
-        android:summary="@string/play_integrity_fix_summary"
-        android:fragment="com.crdroid.settings.fragments.misc.PlayIntegrityFix" />
+    <PreferenceCategory
+        android:title="@string/misc_category_apps">
 
-    <!-- TrickyStore -->
-    <Preference
-        android:key="tricky_store"
-        android:icon="@drawable/ic_vpn_key"
-        android:title="@string/tricky_store_title"
-        android:summary="@string/tricky_store_summary"
-        android:fragment="com.crdroid.settings.fragments.misc.TrickyStore" />
+        <!-- Sidebar -->
+        <Preference
+            android:key="sidebar"
+            android:icon="@drawable/ic_floating"
+            android:title="@string/sidebar_title"
+            android:summary="@string/sidebar_summary">
 
-    <!-- Game Spoofing -->
-    <Preference
-        android:key="game_spoofing"
-        android:icon="@drawable/ic_swap_horiz"
-        android:title="@string/game_spoofing_title"
-        android:summary="@string/game_spoofing_summary"
-        android:fragment="com.crdroid.settings.fragments.misc.GameSpoofing" />
+            <intent
+                android:action="android.intent.action.IA_SETTINGS"
+                android:targetPackage="com.libremobileos.sidebar"
+                android:targetClass="com.libremobileos.sidebar.ui.sidebar.SidebarSettingsActivity" />
+        </Preference>
 
-    <!-- Gaming mode -->
-    <Preference
-        android:key="gaming_mode"
-        android:icon="@drawable/ic_gaming"
-        android:title="@string/gaming_mode_title"
-        android:summary="@string/gaming_mode_summary">
+        <!-- Three fingers swipe action -->
+        <ListPreference
+            android:key="three_fingers_swipe"
+            android:icon="@drawable/ic_three_finger_gesture"
+            android:dialogTitle="@string/three_fingers_swipe_title"
+            android:title="@string/three_fingers_swipe_title"
+            android:entries="@array/hardware_keys_action_entries"
+            android:entryValues="@array/hardware_keys_action_values"
+            android:persistent="false" />
 
-        <intent
-            android:action="android.intent.action.MAIN"
-            android:targetPackage="com.crdroid.gamespace"
-            android:targetClass="com.crdroid.gamespace.settings.SettingsActivity" />
-    </Preference>
+        <!-- Rotation button -->
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="enable_rotation_button"
+            android:icon="@drawable/ic_rotation"
+            android:title="@string/floating_rotation_button_title"
+            android:summary="@string/floating_rotation_button_summary"
+            android:defaultValue="true" />
 
-    <!-- Application downgrade -->
-    <com.crdroid.settings.preferences.GlobalSettingSwitchPreference
-        android:key="pm_downgrade_allowed"
-        android:icon="@drawable/ic_arrow_down_box"
-        android:title="@string/app_downgrade_title"
-        android:summary="@string/app_downgrade_summary"
-        android:defaultValue="false"/>
+        <!-- Application downgrade -->
+        <com.crdroid.settings.preferences.GlobalSettingSwitchPreference
+            android:key="pm_downgrade_allowed"
+            android:icon="@drawable/ic_arrow_down_box"
+            android:title="@string/app_downgrade_title"
+            android:summary="@string/app_downgrade_summary"
+            android:defaultValue="false"/>
 
-    <!-- Sidebar -->
-    <Preference
-        android:key="sidebar"
-        android:icon="@drawable/ic_floating"
-        android:title="@string/sidebar_title"
-        android:summary="@string/sidebar_summary">
+    </PreferenceCategory>
 
-        <intent
-            android:action="android.intent.action.IA_SETTINGS"
-            android:targetPackage="com.libremobileos.sidebar"
-            android:targetClass="com.libremobileos.sidebar.ui.sidebar.SidebarSettingsActivity" />
-    </Preference>
+    <PreferenceCategory
+        android:title="@string/misc_category_gaming">
 
-    <!-- Three fingers swipe action -->
-    <ListPreference
-        android:key="three_fingers_swipe"
-        android:icon="@drawable/ic_three_finger_gesture"
-        android:dialogTitle="@string/three_fingers_swipe_title"
-        android:title="@string/three_fingers_swipe_title"
-        android:entries="@array/hardware_keys_action_entries"
-        android:entryValues="@array/hardware_keys_action_values"
-        android:persistent="false" />
+        <!-- Gaming mode -->
+        <Preference
+            android:key="gaming_mode"
+            android:icon="@drawable/ic_gaming"
+            android:title="@string/gaming_mode_title"
+            android:summary="@string/gaming_mode_summary">
 
-    <!-- Sensor block per package -->
-    <Preference
-        android:key="sensor_block_settings"
-        android:icon="@drawable/ic_remote"
-        android:title="@string/sensor_block_title"
-        android:summary="@string/sensor_block_summary"
-        android:fragment="com.crdroid.settings.fragments.misc.SensorBlock"/>
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="com.crdroid.gamespace"
+                android:targetClass="com.crdroid.gamespace.settings.SettingsActivity" />
+        </Preference>
 
-    <!-- Pocket Judge -->
-    <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-        android:key="pocket_judge"
-        android:icon="@drawable/ic_pocket"
-        android:title="@string/pocket_judge_title"
-        android:summary="@string/pocket_judge_summary"
-        android:defaultValue="false" />
+        <!-- Game Spoofing -->
+        <Preference
+            android:key="game_spoofing"
+            android:icon="@drawable/ic_swap_horiz"
+            android:title="@string/game_spoofing_title"
+            android:summary="@string/game_spoofing_summary"
+            android:fragment="com.crdroid.settings.fragments.misc.GameSpoofing" />
 
-    <!-- Rotation button -->
-    <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-        android:key="enable_rotation_button"
-        android:icon="@drawable/ic_rotation"
-        android:title="@string/floating_rotation_button_title"
-        android:summary="@string/floating_rotation_button_summary"
-        android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/misc_category_battery_pocket">
+
+        <!-- Sensor block per package -->
+        <Preference
+            android:key="sensor_block_settings"
+            android:icon="@drawable/ic_remote"
+            android:title="@string/sensor_block_title"
+            android:summary="@string/sensor_block_summary"
+            android:fragment="com.crdroid.settings.fragments.misc.SensorBlock"/>
+
+        <!-- Pocket Judge -->
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="pocket_judge"
+            android:icon="@drawable/ic_pocket"
+            android:title="@string/pocket_judge_title"
+            android:summary="@string/pocket_judge_summary"
+            android:defaultValue="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/misc_category_integrity">
+
+        <!-- Play Integrity Fix -->
+        <Preference
+            android:key="play_integrity_fix"
+            android:icon="@drawable/ic_fingerprint"
+            android:title="@string/play_integrity_fix_title"
+            android:summary="@string/play_integrity_fix_summary"
+            android:fragment="com.crdroid.settings.fragments.misc.PlayIntegrityFix" />
+
+        <!-- TrickyStore -->
+        <Preference
+            android:key="tricky_store"
+            android:icon="@drawable/ic_vpn_key"
+            android:title="@string/tricky_store_title"
+            android:summary="@string/tricky_store_summary"
+            android:fragment="com.crdroid.settings.fragments.misc.TrickyStore" />
+
+    </PreferenceCategory>
 
 </PreferenceScreen>

@@ -16,93 +16,62 @@
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+    android:title="@string/home_dock_get_involved">
 
-    <!-- crDroid Changelog -->
-    <Preference
-        android:key="crdroid_changelog"
-        android:icon="@drawable/ic_changelog"
-        android:title="@string/changelog_crdroid_title"
-        android:summary="@string/changelog_crdroid_summary">
-        <intent android:action="android.intent.action.MAIN"
-             android:targetPackage="com.android.settings"
-             android:targetClass="com.crdroid.settings.fragments.about.ChangelogActivity"/>
-    </Preference>
-
-    <!-- crDroid Website -->
-    <Preference
-        android:key="crdroid_website"
-        android:icon="@drawable/ic_web"
-        android:title="@string/crdroid_website_title"
-        android:summary="@string/crdroid_website_summary" />
-
-    <!-- crDroid Translate -->
-    <Preference
-        android:key="crdroid_translate"
-        android:icon="@drawable/ic_translate"
-        android:title="@string/crdroid_translate_title"
-        android:summary="@string/crdroid_translate_summary" />
-
-    <!-- crDroid Share -->
-    <Preference
+    <com.android.settingslib.widget.LayoutPreference
         android:key="crdroid_share"
-        android:icon="@drawable/ic_share"
-        android:title="@string/share_crdroid_title"
-        android:summary="@string/share_crdroid_summary" />
+        android:layout="@layout/get_involved_banner"
+        android:selectable="false" />
 
-    <!-- crDroid Donate -->
-    <Preference
-        android:key="crdroid_donate"
-        android:icon="@drawable/ic_donate"
-        android:title="@string/crdroid_donate_preference_title"
-        android:summary="@string/crdroid_donate_preference_summary">
-        <intent android:action="android.intent.action.MAIN"
-             android:targetPackage="com.android.settings"
-             android:targetClass="com.crdroid.settings.fragments.about.DonateActivity"/>
-    </Preference>
+    <PreferenceCategory
+        android:title="@string/about_category_stay_in_touch">
 
-    <!-- crDroid Source -->
-    <Preference
-        android:key="crdroid_source"
-        android:icon="@drawable/ic_source"
-        android:title="@string/crdroid_source_title"
-        android:summary="@string/crdroid_source_summary" />
+        <Preference
+            android:key="crdroid_telegram_channel"
+            android:icon="@drawable/ic_telegram_channel"
+            android:title="@string/crdroid_telegram_channel_title"
+            android:summary="@string/crdroid_telegram_channel_summary" />
 
-    <!-- crDroid Telegram -->
-    <Preference
-        android:key="crdroid_telegram"
-        android:icon="@drawable/ic_telegram"
-        android:title="@string/crdroid_telegram_title"
-        android:summary="@string/crdroid_telegram_summary" />
+        <Preference
+            android:key="crdroid_website"
+            android:icon="@drawable/ic_web"
+            android:title="@string/crdroid_website_title"
+            android:summary="@string/crdroid_website_summary" />
 
-    <!-- crDroid Telegram Updates Channel -->
-    <Preference
-        android:key="crdroid_telegram_channel"
-        android:icon="@drawable/ic_telegram_channel"
-        android:title="@string/crdroid_telegram_channel_title"
-        android:summary="@string/crdroid_telegram_channel_summary" />
+    </PreferenceCategory>
 
-    <!-- crDroid buildserver sponsor -->
-    <Preference
-        android:key="crdroid_buildserversponsor"
-        android:icon="@drawable/ic_sponsor"
-        android:title="@string/crdroid_buildserversponsor_title"
-        android:summary="@string/crdroid_buildserversponsor_summary" />
+    <PreferenceCategory
+        android:title="@string/about_category_contribute">
 
-    <!-- crDroid sponsor -->
-    <Preference
-        android:key="crdroid_sponsor"
-        android:icon="@drawable/ic_sponsor"
-        android:title="@string/crdroid_sponsor_title"
-        android:summary="@string/crdroid_sponsor_summary" />
+        <Preference
+            android:key="crdroid_translate"
+            android:icon="@drawable/ic_translate"
+            android:title="@string/crdroid_translate_title"
+            android:summary="@string/crdroid_translate_summary" />
 
-    <!-- crDroid OTA update -->
-    <Preference
-        android:key="system_update_settings"
-        android:title="@string/crdroid_update_title"
-        android:summary="@string/crdroid_update_summary"
-        android:icon="@drawable/ic_update"
-        settings:controller="com.android.settings.system.SystemUpdatePreferenceController">
-        <intent android:action="android.settings.SYSTEM_UPDATE_SETTINGS" />
-    </Preference>
+        <Preference
+            android:key="crdroid_source"
+            android:icon="@drawable/ic_source"
+            android:title="@string/crdroid_source_title"
+            android:summary="@string/crdroid_source_summary" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/about_category_partners">
+
+        <Preference
+            android:key="crdroid_buildserversponsor"
+            android:icon="@drawable/ic_sponsor"
+            android:title="@string/crdroid_buildserversponsor_title"
+            android:summary="@string/crdroid_buildserversponsor_summary" />
+
+        <Preference
+            android:key="crdroid_sponsor"
+            android:icon="@drawable/ic_sponsor"
+            android:title="@string/crdroid_sponsor_title"
+            android:summary="@string/crdroid_sponsor_summary" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

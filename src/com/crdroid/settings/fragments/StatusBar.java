@@ -67,7 +67,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
     private static final String STATUS_BAR_CLOCK_STYLE = "status_bar_clock";
     private static final String QUICK_PULLDOWN = "qs_quick_pulldown";
-    private static final String STATUS_BAR_CARRIER_KEY = "status_bar_carrier_key";
     private static final String CARRIER_NAME = "lockscreen_show_carrier";
     private static final String CUSTOM_CARRIER_LABEL = "lockscreen_show_custom_carrier_text";
 
@@ -90,8 +89,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
         ContentResolver resolver = getActivity().getContentResolver();
         Context mContext = getActivity().getApplicationContext();
-
-        final PreferenceScreen prefScreen = getPreferenceScreen();
 
         mStatusBarClock =
                 (LineageSystemSettingListPreference) findPreference(STATUS_BAR_CLOCK_STYLE);
@@ -127,10 +124,8 @@ public class StatusBar extends SettingsPreferenceFragment implements
         }
 
         if (!TelephonyUtils.isVoiceCapable(mContext)) {
-            Preference carrierCategory = findPreference(STATUS_BAR_CARRIER_KEY);
-            if (carrierCategory != null) {
-                prefScreen.removePreference(carrierCategory);
-            }
+            removePreference(CARRIER_NAME);
+            removePreference(CUSTOM_CARRIER_LABEL);
         } else {
             mCustomCarrierTextPref = findPreference(CUSTOM_CARRIER_LABEL);
             updateCustomCarrierTextSummary();

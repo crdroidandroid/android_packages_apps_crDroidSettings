@@ -17,204 +17,246 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:lineage="http://schemas.android.com/apk/res-auto"
-    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/ui_title">
 
-    <!-- Ambient Display -->
-    <Preference
-        android:key="doze_fragment"
-        android:icon="@drawable/ic_ambient"
-        android:title="@string/doze_display_title"
-        android:summary="@string/doze_display_summary"
-        android:fragment="com.crdroid.settings.fragments.ui.DozeSettings" />
+    <PreferenceCategory
+        android:title="@string/ui_category_colors_style">
 
-    <!-- Ambient Wallpaper -->
-    <com.crdroid.settings.preferences.SecureSettingSwitchPreference
-        android:key="doze_always_on_wallpaper_enabled"
-        android:icon="@drawable/ic_screensaver"
-        android:title="@string/doze_always_on_wallpaper_title"
-        android:summary="@string/doze_always_on_wallpaper_summary"
-        android:defaultValue="@*android:bool/config_dozeSupportsAodWallpaper" />
+        <!-- Monet Theme Engine -->
+        <Preference
+            android:key="monet_engine"
+            android:icon="@drawable/ic_themes"
+            android:title="@string/monet_title"
+            android:summary="@string/monet_summary"
+            android:fragment="com.crdroid.settings.fragments.ui.MonetSettings" />
 
-    <!-- Ambient Music Ticker -->
-    <com.crdroid.settings.preferences.SecureSettingSwitchPreference
-        android:key="pulse_on_new_tracks"
-        android:icon="@drawable/ic_music_note"
-        android:title="@string/pulse_on_new_tracks_title"
-        android:summary="@string/pulse_on_new_tracks_summary" />
+        <!-- Shade style -->
+        <com.crdroid.settings.preferences.SecureSettingListPreference
+            android:key="shade_color_style"
+            android:icon="@drawable/ic_blur"
+            android:title="@string/shade_color_style_title"
+            android:summary="@string/shade_color_style_summary"
+            android:dialogTitle="@string/shade_color_style_title"
+            android:entries="@array/shade_color_style_entries"
+            android:entryValues="@array/shade_color_style_values"
+            android:defaultValue="0" />
 
-    <!-- Edge Light -->
-    <Preference
-        android:key="edge_light_settings"
-        android:icon="@drawable/ic_edge_light"
-        android:title="@string/edge_light_title"
-        android:summary="@string/edge_light_summary"
-        android:fragment="com.crdroid.settings.fragments.ui.EdgeLightSettings" />
+        <!-- Gradient Customization -->
+        <Preference
+            android:key="gradient_settings"
+            android:icon="@drawable/ic_gradient"
+            android:title="@string/gradient_settings_title"
+            android:summary="@string/gradient_settings_summary"
+            android:fragment="com.crdroid.settings.fragments.ui.GradientSettings" />
 
-    <!-- Shade style -->
-    <com.crdroid.settings.preferences.SecureSettingListPreference
-        android:key="shade_color_style"
-        android:icon="@drawable/ic_blur"
-        android:title="@string/shade_color_style_title"
-        android:summary="@string/shade_color_style_summary"
-        android:dialogTitle="@string/shade_color_style_title"
-        android:entries="@array/shade_color_style_entries"
-        android:entryValues="@array/shade_color_style_values"
-        android:defaultValue="0" />
+        <!-- Settings icon -->
+        <Preference
+            android:key="settings_icon"
+            android:icon="@drawable/ic_format_paint"
+            android:title="@string/settings_icon_title"
+            android:summary="@string/settings_icon_summary"
+            android:fragment="com.crdroid.settings.fragments.ui.SettingsIcon" />
 
-    <!-- Gradient Customization -->
-    <Preference
-        android:key="gradient_settings"
-        android:icon="@drawable/ic_gradient"
-        android:title="@string/gradient_settings_title"
-        android:summary="@string/gradient_settings_summary"
-        android:fragment="com.crdroid.settings.fragments.ui.GradientSettings" />
+        <!-- Charging animation
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="charging_animation"
+            android:icon="@drawable/ic_battery_charging"
+            android:title="@string/charging_animation_title"
+            android:summary="@string/charging_animation_summary"
+            android:defaultValue="true" /> -->
 
-    <!-- Font style -->
-    <Preference
-        android:key="android.theme.customization.fonts"
-        android:icon="@drawable/ic_font"
-        android:title="@string/theme_customization_font_title"
-        android:summary="@string/theme_customization_font_summary">
-        <intent
-            android:targetPackage="com.crdroid.themestore"
-            android:targetClass="com.crdroid.themestore.fonts.FontPickerActivity" />
-    </Preference>
+    </PreferenceCategory>
 
-    <!-- System emoji -->
-    <Preference
-        android:key="system_emoji"
-        android:icon="@drawable/ic_emoji"
-        android:title="@string/emoji_picker_title"
-        android:summary="@string/emoji_picker_summary">
-        <intent
-            android:targetPackage="com.crdroid.themestore"
-            android:targetClass="com.crdroid.themestore.fonts.EmojiPickerActivity" />
-    </Preference>
+    <PreferenceCategory
+        android:title="@string/ui_category_fonts_icons">
 
-    <!-- System icon pack -->
-    <Preference
-        android:key="icon_pack"
-        android:icon="@drawable/ic_drawing"
-        android:title="@string/theme_customization_icon_pack_title"
-        android:summary="@string/theme_customization_icon_pack_summary">
-        <intent
-            android:targetPackage="com.crdroid.themestore"
-            android:targetClass="com.crdroid.themestore.iconpacks.IconPacksActivity" />
-    </Preference>
+        <!-- Font style -->
+        <Preference
+            android:key="android.theme.customization.fonts"
+            android:icon="@drawable/ic_font"
+            android:title="@string/theme_customization_font_title"
+            android:summary="@string/theme_customization_font_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.fonts.FontPickerActivity" />
+        </Preference>
 
-    <!-- Monet Theme Engine -->
-    <Preference
-        android:key="monet_engine"
-        android:icon="@drawable/ic_themes"
-        android:title="@string/monet_title"
-        android:summary="@string/monet_summary"
-        android:fragment="com.crdroid.settings.fragments.ui.MonetSettings" />
+        <!-- System emoji -->
+        <Preference
+            android:key="system_emoji"
+            android:icon="@drawable/ic_emoji"
+            android:title="@string/emoji_picker_title"
+            android:summary="@string/emoji_picker_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.fonts.EmojiPickerActivity" />
+        </Preference>
 
-    <!-- Settings icon -->
-    <Preference
-        android:key="settings_icon"
-        android:icon="@drawable/ic_format_paint"
-        android:title="@string/settings_icon_title"
-        android:summary="@string/settings_icon_summary"
-        android:fragment="com.crdroid.settings.fragments.ui.SettingsIcon" />
+        <!-- System icon pack -->
+        <Preference
+            android:key="icon_pack"
+            android:icon="@drawable/ic_drawing"
+            android:title="@string/theme_customization_icon_pack_title"
+            android:summary="@string/theme_customization_icon_pack_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.iconpacks.IconPacksActivity" />
+        </Preference>
 
-    <!-- Charging animation
-    <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-        android:key="charging_animation"
-        android:icon="@drawable/ic_battery_charging"
-        android:title="@string/charging_animation_title"
-        android:summary="@string/charging_animation_summary"
-        android:defaultValue="true" /> -->
+    </PreferenceCategory>
 
-    <!-- Charging animation style -->
-    <Preference
-        android:key="charging_animation_style"
-        android:icon="@drawable/ic_battery_charging"
-        android:title="@string/charging_animation_title"
-        android:summary="@string/charging_animation_style_summary">
-        <intent
-            android:targetPackage="com.crdroid.themestore"
-            android:targetClass="com.crdroid.themestore.charging.ChargingAnimationsActivity" />
-    </Preference>
+    <PreferenceCategory
+        android:title="@string/doze_display_title">
 
-    <!-- Display Cutout -->
-    <Preference
-        android:key="display_cutout_force_fullscreen_settings"
-        android:icon="@drawable/ic_fullscreen"
-        android:title="@string/display_cutout_force_fullscreen_title"
-        android:summary="@string/display_cutout_force_fullscreen_summary">
-        <intent android:action="android.intent.action.MAIN"
-             android:targetPackage="com.android.settings"
-             android:targetClass="com.crdroid.settings.fragments.ui.DisplayCutoutForceFullscreenActivity"/>
-    </Preference>
+        <!-- Ambient Display -->
+        <Preference
+            android:key="doze_fragment"
+            android:icon="@drawable/ic_ambient"
+            android:title="@string/doze_display_title"
+            android:summary="@string/doze_display_summary"
+            android:fragment="com.crdroid.settings.fragments.ui.DozeSettings" />
 
-    <!-- Screen Off animation -->
-    <com.crdroid.settings.preferences.SystemSettingListPreference
-        android:key="screen_off_animation"
-        android:icon="@drawable/ic_television_classic"
-        android:title="@string/screen_off_animation_title"
-        android:dialogTitle="@string/screen_off_animation_title"
-        android:entries="@array/screen_off_animation_entries"
-        android:entryValues="@array/screen_off_animation_values"
-        android:defaultValue="0" />
+        <!-- Ambient Wallpaper -->
+        <com.crdroid.settings.preferences.SecureSettingSwitchPreference
+            android:key="doze_always_on_wallpaper_enabled"
+            android:icon="@drawable/ic_screensaver"
+            android:title="@string/doze_always_on_wallpaper_title"
+            android:summary="@string/doze_always_on_wallpaper_summary"
+            android:defaultValue="@*android:bool/config_dozeSupportsAodWallpaper" />
 
-    <!-- Smart Pixels -->
-    <Preference
-        android:key="smart_pixels"
-        android:icon="@drawable/ic_smart_pixels"
-        android:title="@string/smart_pixels_title" 
-        android:summary="@string/smart_pixels_summary" 
-        android:fragment="com.crdroid.settings.fragments.ui.SmartPixels" />
+        <!-- Ambient Music Ticker -->
+        <com.crdroid.settings.preferences.SecureSettingSwitchPreference
+            android:key="pulse_on_new_tracks"
+            android:icon="@drawable/ic_music_note"
+            android:title="@string/pulse_on_new_tracks_title"
+            android:summary="@string/pulse_on_new_tracks_summary" />
 
-    <!-- Navbar Style
-    <Preference
-        android:key="android.theme.customization.navbar"
-        android:icon="@drawable/ic_navbar"
-        android:title="@string/theme_customization_navbar_title"
-        android:summary="@string/theme_customization_navbar_summary"
-        android:fragment="com.crdroid.settings.fragments.ui.NavbarStyles"/> -->
+        <!-- Edge Light -->
+        <Preference
+            android:key="edge_light_settings"
+            android:icon="@drawable/ic_edge_light"
+            android:title="@string/edge_light_title"
+            android:summary="@string/edge_light_summary"
+            android:fragment="com.crdroid.settings.fragments.ui.EdgeLightSettings" />
 
-    <!-- Notification Style
-    <com.crdroid.settings.preferences.SystemSettingListPreference
-        android:key="notification_style"
-        android:icon="@drawable/ic_message_text_outline"
-        android:title="@string/notification_style_title"
-        android:entries="@array/custom_style_entries"
-        android:entryValues="@array/custom_style_values"
-        android:summary="%s"
-        android:defaultValue="0" /> -->
+    </PreferenceCategory>
 
-    <!-- Powermenu Style
-    <com.crdroid.settings.preferences.SystemSettingListPreference
-        android:key="powermenu_style"
-        android:icon="@drawable/ic_settings_powermenu"
-        android:title="@string/powermenu_style_title"
-        android:entries="@array/custom_style_entries"
-        android:entryValues="@array/custom_style_values"
-        android:summary="%s"
-        android:defaultValue="0" /> -->
+    <PreferenceCategory
+        android:title="@string/ui_category_animations">
 
-    <!-- Icon pack
-    <Preference
-        android:key="android.theme.customization.icon_pack"
-        android:icon="@drawable/ic_drawing"
-        android:title="@string/theme_customization_icon_pack_title"
-        android:summary="@string/theme_customization_icon_pack_summary"
-        android:fragment="com.crdroid.settings.fragments.ui.StatusbarIcons"/> -->
+        <!-- Charging animation style -->
+        <Preference
+            android:key="charging_animation_style"
+            android:icon="@drawable/ic_battery_charging"
+            android:title="@string/charging_animation_title"
+            android:summary="@string/charging_animation_style_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.charging.ChargingAnimationsActivity" />
+        </Preference>
 
-    <!-- Signal icon style
-    <Preference
-        android:key="android.theme.customization.signal_icon"
-        android:icon="@drawable/ic_signal"
-        android:title="@string/theme_customization_signal_icon_title"
-        android:summary="@string/theme_customization_signal_icon_summary"
-        android:fragment="com.crdroid.settings.fragments.ui.SignalIcons"/> -->
+        <!-- Screen Off animation -->
+        <com.crdroid.settings.preferences.SystemSettingListPreference
+            android:key="screen_off_animation"
+            android:icon="@drawable/ic_television_classic"
+            android:title="@string/screen_off_animation_title"
+            android:dialogTitle="@string/screen_off_animation_title"
+            android:entries="@array/screen_off_animation_entries"
+            android:entryValues="@array/screen_off_animation_values"
+            android:defaultValue="0" />
 
-    <!-- Wifi icon style
-    <Preference
-        android:key="android.theme.customization.wifi_icon"
-        android:icon="@drawable/ic_wifi"
-        android:title="@string/theme_customization_wifi_icon_title"
-        android:summary="@string/theme_customization_wifi_icon_summary"
-        android:fragment="com.crdroid.settings.fragments.ui.WifiIcons"/> -->
+        <com.crdroid.settings.preferences.SecureSettingSwitchPreference
+            android:key="media_squiggle_animation"
+            android:icon="@drawable/ic_waves"
+            android:title="@string/media_squiggle_animation_title"
+            android:summary="@string/media_squiggle_animation_summary"
+            android:defaultValue="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/ui_category_screen_clipboard">
+
+        <!-- Display Cutout -->
+        <Preference
+            android:key="display_cutout_force_fullscreen_settings"
+            android:icon="@drawable/ic_fullscreen"
+            android:title="@string/display_cutout_force_fullscreen_title"
+            android:summary="@string/display_cutout_force_fullscreen_summary">
+            <intent android:action="android.intent.action.MAIN"
+                 android:targetPackage="com.android.settings"
+                 android:targetClass="com.crdroid.settings.fragments.ui.DisplayCutoutForceFullscreenActivity"/>
+        </Preference>
+
+        <!-- Smart Pixels -->
+        <Preference
+            android:key="smart_pixels"
+            android:icon="@drawable/ic_smart_pixels"
+            android:title="@string/smart_pixels_title"
+            android:summary="@string/smart_pixels_summary"
+            android:fragment="com.crdroid.settings.fragments.ui.SmartPixels" />
+
+        <!-- Navbar Style
+        <Preference
+            android:key="android.theme.customization.navbar"
+            android:icon="@drawable/ic_navbar"
+            android:title="@string/theme_customization_navbar_title"
+            android:summary="@string/theme_customization_navbar_summary"
+            android:fragment="com.crdroid.settings.fragments.ui.NavbarStyles"/> -->
+
+        <!-- Notification Style
+        <com.crdroid.settings.preferences.SystemSettingListPreference
+            android:key="notification_style"
+            android:icon="@drawable/ic_message_text_outline"
+            android:title="@string/notification_style_title"
+            android:entries="@array/custom_style_entries"
+            android:entryValues="@array/custom_style_values"
+            android:summary="%s"
+            android:defaultValue="0" /> -->
+
+        <!-- Powermenu Style
+        <com.crdroid.settings.preferences.SystemSettingListPreference
+            android:key="powermenu_style"
+            android:icon="@drawable/ic_settings_powermenu"
+            android:title="@string/powermenu_style_title"
+            android:entries="@array/custom_style_entries"
+            android:entryValues="@array/custom_style_values"
+            android:summary="%s"
+            android:defaultValue="0" /> -->
+
+        <!-- Icon pack
+        <Preference
+            android:key="android.theme.customization.icon_pack"
+            android:icon="@drawable/ic_drawing"
+            android:title="@string/theme_customization_icon_pack_title"
+            android:summary="@string/theme_customization_icon_pack_summary"
+            android:fragment="com.crdroid.settings.fragments.ui.StatusbarIcons"/> -->
+
+        <!-- Signal icon style
+        <Preference
+            android:key="android.theme.customization.signal_icon"
+            android:icon="@drawable/ic_signal"
+            android:title="@string/theme_customization_signal_icon_title"
+            android:summary="@string/theme_customization_signal_icon_summary"
+            android:fragment="com.crdroid.settings.fragments.ui.SignalIcons"/> -->
+
+        <!-- Wifi icon style
+        <Preference
+            android:key="android.theme.customization.wifi_icon"
+            android:icon="@drawable/ic_wifi"
+            android:title="@string/theme_customization_wifi_icon_title"
+            android:summary="@string/theme_customization_wifi_icon_summary"
+            android:fragment="com.crdroid.settings.fragments.ui.WifiIcons"/> -->
+
+        <!-- Show clipboard overlay -->
+        <com.crdroid.settings.preferences.SecureSettingSwitchPreference
+            android:key="show_clipboard_overlay"
+            android:icon="@drawable/ic_clipboard_alert"
+            android:title="@string/show_clipboard_overlay_title"
+            android:summary="@string/show_clipboard_overlay_summary"
+            android:defaultValue="true"/>
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

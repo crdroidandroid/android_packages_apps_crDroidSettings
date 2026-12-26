@@ -53,8 +53,6 @@ public class UserInterface extends SettingsPreferenceFragment implements
 
     private static final String KEY_FORCE_FULL_SCREEN = "display_cutout_force_fullscreen_settings";
 
-    private Preference mShowCutoutForce;
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -62,14 +60,12 @@ public class UserInterface extends SettingsPreferenceFragment implements
         addPreferencesFromResource(R.xml.crdroid_settings_ui);
 
         Context mContext = getActivity().getApplicationContext();
-        final PreferenceScreen prefScreen = getPreferenceScreen();
 
 	    final String displayCutout =
             mContext.getResources().getString(com.android.internal.R.string.config_mainBuiltInDisplayCutout);
 
         if (TextUtils.isEmpty(displayCutout)) {
-            mShowCutoutForce = (Preference) findPreference(KEY_FORCE_FULL_SCREEN);
-            prefScreen.removePreference(mShowCutoutForce);
+            removePreference(KEY_FORCE_FULL_SCREEN);
         }
     }
 
@@ -80,6 +76,8 @@ public class UserInterface extends SettingsPreferenceFragment implements
 
     public static void reset(Context mContext) {
         ContentResolver resolver = mContext.getContentResolver();
+        Settings.Secure.putIntForUser(resolver,
+                Settings.Secure.MEDIA_SQUIGGLE_ANIMATION, 1, UserHandle.USER_CURRENT);
         Settings.Secure.putIntForUser(resolver,
                 Settings.Secure.PULSE_ON_NEW_TRACKS, 0, UserHandle.USER_CURRENT);
         Settings.Secure.putIntForUser(resolver,

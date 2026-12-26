@@ -58,9 +58,6 @@ public class Notifications extends SettingsPreferenceFragment implements
     private static final String FLASHLIGHT_RATE_PREF = "flashlight_on_call_rate";
     private static final String HEADS_UP_TIMEOUT_PREF = "heads_up_timeout";
 
-    private Preference mBatLights;
-    private Preference mNotLights;
-
     private ListPreference mFlashOnCall;
     private SwitchPreferenceCompat mFlashOnCallIgnoreDND;
     private CustomSeekBarPreference mFlashOnCallRate;
@@ -81,17 +78,15 @@ public class Notifications extends SettingsPreferenceFragment implements
                             prefScreen.findPreference(HEADS_UP_TIMEOUT_PREF);
         mHeadsUpTimeOut.setDefaultValue(getDefaultDecay(mContext));
 
-        mBatLights = (Preference) prefScreen.findPreference(BATTERY_LIGHTS_PREF);
         boolean mBatLightsSupported = res.getInteger(
                 org.lineageos.platform.internal.R.integer.config_deviceLightCapabilities) >= 64;
         if (!mBatLightsSupported)
-            prefScreen.removePreference(mBatLights);
+            removePreference(BATTERY_LIGHTS_PREF);
 
-        mNotLights = (Preference) prefScreen.findPreference(NOTIFICATION_LIGHTS_PREF);
         boolean mNotLightsSupported = res.getBoolean(
                 com.android.internal.R.bool.config_intrusiveNotificationLed);
         if (!mNotLightsSupported)
-            prefScreen.removePreference(mNotLights);
+            removePreference(NOTIFICATION_LIGHTS_PREF);
 
         if (!mBatLightsSupported && !mNotLightsSupported) {
             final PreferenceCategory lightsCategory =
@@ -152,8 +147,6 @@ public class Notifications extends SettingsPreferenceFragment implements
                 Settings.Secure.NOTIFICATION_ROW_TRANSPARENCY, 1, UserHandle.USER_CURRENT);
         Settings.Secure.putIntForUser(resolver,
                 Settings.Secure.NOTIFICATION_ROW_TRANSPARENCY_LOCKSCREEN, 1, UserHandle.USER_CURRENT);
-        Settings.Secure.putIntForUser(resolver,
-                Settings.Secure.MEDIA_SQUIGGLE_ANIMATION, 1, UserHandle.USER_CURRENT);
         Settings.System.putIntForUser(resolver,
                 Settings.System.LESS_BORING_HEADS_UP, 0, UserHandle.USER_CURRENT);
         Settings.System.putIntForUser(resolver,

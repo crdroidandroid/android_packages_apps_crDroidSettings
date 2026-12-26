@@ -17,10 +17,134 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
-    xmlns:lineage="http://schemas.android.com/apk/res-auto">
+    xmlns:lineage="http://schemas.android.com/apk/res-auto"
+    android:title="@string/quicksettings_title">
 
     <PreferenceCategory
-         android:title="@string/qs_misc_category">
+        android:title="@string/qs_category_tiles">
+
+        <Preference
+            android:key="qs_layout_columns_rows"
+            android:icon="@drawable/ic_qs_tile"
+            android:title="@string/qs_layout_columns_rows_title"
+            android:summary="@string/qs_layout_columns_rows_summary"
+            android:fragment="com.crdroid.settings.fragments.quicksettings.LayoutSettings" />
+
+        <com.crdroid.settings.preferences.SystemSettingListPreference
+            android:key="qs_panel_style"
+            android:icon="@drawable/ic_tile_medium"
+            android:title="@string/qs_panel_style_title"
+            android:entries="@array/qs_panel_style_entries"
+            android:entryValues="@array/qs_panel_style_values"
+            android:defaultValue="0" />
+
+        <com.crdroid.settings.preferences.SystemSettingListPreference
+            android:key="qs_tile_shape"
+            android:icon="@drawable/ic_shapes"
+            android:title="@string/qs_tile_shape_title"
+            android:entries="@array/qs_tile_shape_entries"
+            android:entryValues="@array/qs_tile_shape_values"
+            android:defaultValue="0" />
+
+        <com.crdroid.settings.preferences.QSTileIconShapePreference
+            android:key="qs_tile_icon_shape"
+            android:icon="@drawable/ic_shapes"
+            android:title="@string/qs_tile_icon_shape_title" />
+
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_tile_label_hide"
+            android:icon="@drawable/ic_text"
+            android:title="@string/qs_tile_label_hide_title"
+            android:summary="@string/qs_tile_label_hide_summary"
+            android:defaultValue="false" />
+
+        <com.crdroid.settings.preferences.SystemSettingListPreference
+            android:key="qs_tile_animation_style"
+            android:icon="@drawable/ic_qs_tile_animation_style"
+            android:title="@string/qs_tile_animation_style_title"
+            android:entries="@array/qs_tile_animation_style_entries"
+            android:entryValues="@array/qs_tile_animation_style_values"
+            android:defaultValue="0" />
+
+        <!--<com.crdroid.settings.preferences.SystemSettingSeekBarPreference
+            android:key="qs_tile_label_size"
+            android:icon="@drawable/ic_text"
+            android:title="@string/qs_tile_label_size_title"
+            android:max="15"
+            settings:min="10"
+            settings:interval="1"
+            settings:units="sp"
+            android:defaultValue="14" />-->
+
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_tile_haptic"
+            android:icon="@drawable/ic_brightness"
+            android:title="@string/qs_tile_haptic_title"
+            android:summary="@string/qs_tile_haptic_summary"
+            android:defaultValue="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/qs_brightness_slider_category">
+
+        <lineageos.preference.LineageSecureSettingListPreference
+            android:key="qs_show_brightness_slider"
+            android:icon="@drawable/ic_brightness"
+            android:title="@string/qs_show_brightness_slider_title"
+            android:entries="@array/qs_show_brightness_slider_entries"
+            android:entryValues="@array/qs_show_brightness_slider_values"
+            android:defaultValue="1" />
+
+        <lineageos.preference.LineageSecureSettingListPreference
+            android:key="qs_brightness_slider_position"
+            android:icon="@drawable/ic_brightness"
+            android:title="@string/qs_brightness_slider_position_title"
+            android:entries="@array/qs_brightness_slider_position_entries"
+            android:entryValues="@array/qs_brightness_slider_position_values"
+            android:defaultValue="0" />
+
+        <com.crdroid.settings.preferences.SystemSettingListPreference
+            android:key="qs_show_volume_slider"
+            android:icon="@drawable/ic_sliders"
+            android:title="@string/qs_show_volume_slider_title"
+            android:entries="@array/qs_show_volume_slider_entries"
+            android:entryValues="@array/qs_show_volume_slider_values"
+            android:defaultValue="1" />
+
+        <com.crdroid.settings.preferences.SystemSettingListPreference
+            android:key="qs_brightness_slider_shape"
+            android:icon="@drawable/ic_shapes"
+            android:title="@string/qs_brightness_slider_shape_title"
+            android:entries="@array/qs_brightness_slider_shape_entries"
+            android:entryValues="@array/qs_brightness_slider_shape_values"
+            android:defaultValue="0" />
+
+        <lineageos.preference.LineageSecureSettingSwitchPreference
+            android:key="qs_show_auto_brightness"
+            android:icon="@drawable/ic_brightness_auto"
+            android:title="@string/qs_show_auto_brightness_title"
+            android:summary="@string/qs_show_auto_brightness_summary"
+            android:defaultValue="true" />
+
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_show_ringer_mode"
+            android:icon="@drawable/ic_speaker_on"
+            android:title="@string/qs_show_ringer_mode_title"
+            android:summary="@string/qs_show_ringer_mode_summary"
+            android:defaultValue="true" />
+
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_brightness_slider_haptic"
+            android:icon="@drawable/ic_brightness"
+            android:title="@string/qs_slider_haptic_title"
+            android:summary="@string/qs_brightness_slider_haptic_summary"
+            android:defaultValue="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/qs_category_panel">
 
         <!-- Shade layout -->
         <Preference
@@ -89,6 +213,26 @@
             android:title="@string/battery_estimate_title"
             android:summary="@string/battery_estimate_summary" />-->
 
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_show_data_usage"
+            android:icon="@drawable/ic_swap_vertical"
+            android:title="@string/qs_footer_datausage_title"
+            android:summary="@string/qs_footer_datausage_summary" />
+
+        <!--<com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_footer_warnings"
+            android:icon="@drawable/ic_key"
+            android:title="@string/qs_footer_warnings_title"
+            android:summary="@string/qs_footer_warnings_summary"
+            android:defaultValue="true"/>
+
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_footer_show_user"
+            android:icon="@drawable/ic_account"
+            android:title="@string/qs_footer_users_icon_title"
+            android:summary="@string/qs_footer_users_icon_summary"
+            android:defaultValue="true" />-->
+
         <com.crdroid.settings.preferences.SecureSettingSwitchPreference
             android:key="enable_lockscreen_quick_settings"
             android:icon="@drawable/ic_lock_alert"
@@ -110,169 +254,13 @@
     </PreferenceCategory>
 
     <PreferenceCategory
-         android:key="qs_brightness_slider_category"
-         android:title="@string/qs_brightness_slider_category">
-
-        <lineageos.preference.LineageSecureSettingListPreference
-            android:key="qs_show_brightness_slider"
-            android:icon="@drawable/ic_brightness"
-            android:title="@string/qs_show_brightness_slider_title"
-            android:entries="@array/qs_show_brightness_slider_entries"
-            android:entryValues="@array/qs_show_brightness_slider_values"
-            android:defaultValue="1" />
-
-        <com.crdroid.settings.preferences.SystemSettingListPreference
-            android:key="qs_show_volume_slider"
-            android:icon="@drawable/ic_sliders"
-            android:title="@string/qs_show_volume_slider_title"
-            android:entries="@array/qs_show_volume_slider_entries"
-            android:entryValues="@array/qs_show_volume_slider_values"
-            android:defaultValue="1" />
-
-        <com.crdroid.settings.preferences.SystemSettingListPreference
-            android:key="qs_brightness_slider_shape"
-            android:icon="@drawable/ic_shapes"
-            android:title="@string/qs_brightness_slider_shape_title"
-            android:entries="@array/qs_brightness_slider_shape_entries"
-            android:entryValues="@array/qs_brightness_slider_shape_values"
-            android:defaultValue="0" />
-
-        <lineageos.preference.LineageSecureSettingListPreference
-            android:key="qs_brightness_slider_position"
-            android:icon="@drawable/ic_brightness"
-            android:title="@string/qs_brightness_slider_position_title"
-            android:entries="@array/qs_brightness_slider_position_entries"
-            android:entryValues="@array/qs_brightness_slider_position_values"
-            android:defaultValue="0" />
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="qs_brightness_slider_haptic"
-            android:icon="@drawable/ic_brightness"
-            android:title="@string/qs_brightness_slider_haptic_title"
-            android:summary="@string/qs_brightness_slider_haptic_summary"
-            android:defaultValue="true" />
-
-        <lineageos.preference.LineageSecureSettingSwitchPreference
-            android:key="qs_show_auto_brightness"
-            android:icon="@drawable/ic_brightness_auto"
-            android:title="@string/qs_show_auto_brightness_title"
-            android:summary="@string/qs_show_auto_brightness_summary"
-            android:defaultValue="true" />
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="qs_show_ringer_mode"
-            android:icon="@drawable/ic_speaker_on"
-            android:title="@string/qs_show_ringer_mode_title"
-            android:summary="@string/qs_show_ringer_mode_summary"
-            android:defaultValue="true" />
-
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="qs_layout_category"
-        android:title="@string/qs_layout_category_title">
-
-        <com.crdroid.settings.preferences.SystemSettingListPreference
-            android:key="qs_panel_style"
-            android:icon="@drawable/ic_tile_medium"
-            android:title="@string/qs_panel_style_title"
-            android:entries="@array/qs_panel_style_entries"
-            android:entryValues="@array/qs_panel_style_values"
-            android:defaultValue="0" />
-
-        <com.crdroid.settings.preferences.SystemSettingListPreference
-            android:key="qs_tile_shape"
-            android:icon="@drawable/ic_shapes"
-            android:title="@string/qs_tile_shape_title"
-            android:entries="@array/qs_tile_shape_entries"
-            android:entryValues="@array/qs_tile_shape_values"
-            android:defaultValue="0" />
-
-        <com.crdroid.settings.preferences.QSTileIconShapePreference
-            android:key="qs_tile_icon_shape"
-            android:icon="@drawable/ic_shapes"
-            android:title="@string/qs_tile_shape_title" />
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="qs_tile_label_hide"
-            android:icon="@drawable/ic_text"
-            android:title="@string/qs_tile_label_hide_title"
-            android:summary="@string/qs_tile_label_hide_summary"
-            android:defaultValue="false" />
-
-        <com.crdroid.settings.preferences.SystemSettingListPreference
-            android:key="qs_tile_animation_style"
-            android:icon="@drawable/ic_qs_tile_animation_style"
-            android:title="@string/qs_tile_animation_style_title"
-            android:entries="@array/qs_tile_animation_style_entries"
-            android:entryValues="@array/qs_tile_animation_style_values"
-            android:defaultValue="0" />
-
-        <!--<com.crdroid.settings.preferences.SystemSettingSeekBarPreference
-            android:key="qs_tile_label_size"
-            android:icon="@drawable/ic_text"
-            android:title="@string/qs_tile_label_size_title"
-            android:max="15"
-            settings:min="10"
-            settings:interval="1"
-            settings:units="sp"
-            android:defaultValue="14" />-->
-
-        <Preference
-            android:key="qs_layout_columns_rows"
-            android:icon="@drawable/ic_qs_tile"
-            android:title="@string/qs_layout_columns_rows_title"
-            android:summary="@string/qs_layout_columns_rows_summary"
-            android:fragment="com.crdroid.settings.fragments.quicksettings.LayoutSettings" />
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="qs_tile_haptic"
-            android:icon="@drawable/ic_brightness"
-            android:title="@string/qs_brightness_slider_haptic_title"
-            android:summary="@string/qs_tile_haptic_summary"
-            android:defaultValue="true" />
-
-    </PreferenceCategory>
-
-    <PreferenceCategory 
-         android:title="@string/qs_footer_category">
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="qs_show_data_usage"
-            android:icon="@drawable/ic_swap_vertical"
-            android:title="@string/qs_footer_datausage_title"
-            android:summary="@string/qs_footer_datausage_summary" />
-
-        <!--<com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="qs_footer_warnings"
-            android:icon="@drawable/ic_key"
-            android:title="@string/qs_footer_warnings_title"
-            android:summary="@string/qs_footer_warnings_summary"
-            android:defaultValue="true"/>
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="qs_footer_show_user"
-            android:icon="@drawable/ic_account"
-            android:title="@string/qs_footer_users_icon_title"
-            android:summary="@string/qs_footer_users_icon_summary"
-            android:defaultValue="true" />-->
+        android:title="@string/qs_category_footer_shortcuts">
 
         <com.crdroid.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_footer_show_edit"
             android:icon="@drawable/ic_pencil"
             android:title="@string/qs_footer_edit_icon_title"
             android:defaultValue="true" />
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="qs_footer_show_power_menu"
-            android:icon="@drawable/ic_power"
-            android:title="@string/qs_footer_show_power_menu_title"
-            android:defaultValue="true" />
-
-        <!--<com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="qs_footer_show_services"
-            android:icon="@drawable/ic_services"
-            android:title="@string/qs_footer_services_icon_title" />-->
 
         <com.crdroid.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_footer_show_settings"
@@ -286,5 +274,17 @@
             android:title="@string/notification_material_dismiss_title"
             android:summary="@string/notification_material_dismiss_summary" />-->
 
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_footer_show_power_menu"
+            android:icon="@drawable/ic_power"
+            android:title="@string/qs_footer_show_power_menu_title"
+            android:defaultValue="true" />
+
+        <!--<com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_footer_show_services"
+            android:icon="@drawable/ic_services"
+            android:title="@string/qs_footer_services_icon_title" />-->
+
     </PreferenceCategory>
+
 </PreferenceScreen>

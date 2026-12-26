@@ -17,11 +17,11 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
-    xmlns:lineage="http://schemas.android.com/apk/res-auto">
+    xmlns:lineage="http://schemas.android.com/apk/res-auto"
+    android:title="@string/lockscreen_title">
 
     <PreferenceCategory
-        android:key="lockscreen_clock_category"
-        android:title="@string/qs_clock_title">
+        android:title="@string/lockscreen_category_clock_info">
 
         <!-- Custom clock style -->
         <Preference
@@ -33,34 +33,6 @@
                 android:targetPackage="com.crdroid.themestore"
                 android:targetClass="com.crdroid.themestore.clock.ClockStyleActivity" />
         </Preference>
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="lockscreen_interface_category"
-        android:title="@string/lockscreen_interface_category">
-
-        <!-- Pulse music visualizer -->
-        <Preference
-            android:key="pulse_settings"
-            android:icon="@drawable/ic_pulse"
-            android:title="@string/pulse_settings_title"
-            android:summary="@string/pulse_settings_summary"
-            android:fragment="com.crdroid.settings.fragments.lockscreen.PulseSettings" />
-
-        <!-- Lockscreen Media Art -->
-        <Preference
-            android:key="media_art_settings"
-            android:icon="@drawable/ic_movie"
-            android:title="@string/ls_media_art_title"
-            android:summary="@string/ls_media_art_summary"
-            android:fragment="com.crdroid.settings.fragments.lockscreen.MediaArtSettings" />
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="lockscreen_battery_info"
-            android:icon="@drawable/ic_battery_charging"
-            android:title="@string/lockscreen_battery_info_title"
-            android:summary="@string/lockscreen_battery_info_summary"
-            android:defaultValue="true" />
 
         <com.crdroid.settings.preferences.SecureSettingSwitchPreference
             android:key="lockscreen_smartspace_enabled"
@@ -69,13 +41,73 @@
             android:summary="@string/lockscreen_smartspace_summary"
             android:defaultValue="true" />
 
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="lockscreen_battery_info"
+            android:icon="@drawable/ic_battery_charging"
+            android:title="@string/lockscreen_battery_info_title"
+            android:summary="@string/lockscreen_battery_info_summary"
+            android:defaultValue="true" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
-        android:key="lockscreen_weather_category"
-        android:title="@string/lockscreen_weather_category">
+        android:key="lockscreen_fingerprint_category"
+        android:title="@string/lockscreen_category_fingerprint">
 
         <Preference
+            android:key="udfps_icon_picker"
+            android:icon="@drawable/ic_fp_selector"
+            android:title="@string/udfps_icon_picker_title"
+            android:summary="@string/udfps_icon_picker_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.udfps.UdfpsIconsActivity" />
+        </Preference>
+
+        <Preference
+            android:key="udfps_recognizing_animation_preview"
+            android:icon="@drawable/ic_fp_selector"
+            android:title="@string/udfps_recog_animation_effect_title"
+            android:summary="@string/udfps_recog_animation_effect_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.udfps.UdfpsAnimationsActivity" />
+        </Preference>
+
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="enable_ripple_effect"
+            android:icon="@drawable/ic_unlock_outline"
+            android:title="@string/enable_fingerprint_ripple_effect_title"
+            android:summary="@string/enable_fingerprint_ripple_effect_summary"
+            android:defaultValue="true" />
+
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="fp_success_vibrate"
+            android:icon="@drawable/ic_fp"
+            android:title="@string/fp_success_vibrate_title"
+            android:summary="@string/fp_success_vibrate_summary"
+            android:defaultValue="true" />
+
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="fp_error_vibrate"
+            android:icon="@drawable/ic_fp"
+            android:title="@string/fp_error_vibrate_title"
+            android:summary="@string/fp_error_vibrate_summary"
+            android:defaultValue="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/lockscreen_weather_category">
+
+        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+            android:key="lockscreen_weather_enabled"
+            android:icon="@drawable/ic_weather"
+            android:title="@string/lockscreen_weather_title"
+            android:summary="@string/lockscreen_weather_summary" />
+
+        <Preference
+            android:key="lockscreen_weather_settings"
             android:icon="@drawable/ic_weather_settings"
             android:title="@string/weather_settings_title"
             android:summary="@string/weather_settings_summary">
@@ -84,12 +116,6 @@
                 android:targetPackage="org.omnirom.omnijaws"
                 android:targetClass="org.omnirom.omnijaws.SettingsActivity" />
         </Preference>
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="lockscreen_weather_enabled"
-            android:icon="@drawable/ic_weather"
-            android:title="@string/lockscreen_weather_title"
-            android:summary="@string/lockscreen_weather_summary" />
 
         <com.crdroid.settings.preferences.SystemSettingSwitchPreference
             android:key="lockscreen_weather_location"
@@ -125,8 +151,28 @@
     </PreferenceCategory>
 
     <PreferenceCategory
-        android:key="lockscreen_gestures_category"
-        android:title="@string/gestures_title">
+        android:title="@string/lockscreen_category_music">
+
+        <!-- Lockscreen Media Art -->
+        <Preference
+            android:key="media_art_settings"
+            android:icon="@drawable/ic_movie"
+            android:title="@string/ls_media_art_title"
+            android:summary="@string/ls_media_art_summary"
+            android:fragment="com.crdroid.settings.fragments.lockscreen.MediaArtSettings" />
+
+        <!-- Pulse music visualizer -->
+        <Preference
+            android:key="pulse_settings"
+            android:icon="@drawable/ic_pulse"
+            android:title="@string/pulse_settings_title"
+            android:summary="@string/pulse_settings_summary"
+            android:fragment="com.crdroid.settings.fragments.lockscreen.PulseSettings" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/lockscreen_category_gestures_security">
 
         <com.crdroid.settings.preferences.SystemSettingSwitchPreference
             android:key="double_tap_sleep_lockscreen"
@@ -134,53 +180,6 @@
             android:title="@string/lockscreen_doubletap_sleep_title"
             android:summary="@string/lockscreen_doubletap_sleep_summary"
             android:defaultValue="true" />
-
-        <Preference
-            android:key="udfps_icon_picker"
-            android:icon="@drawable/ic_fp_selector"
-            android:title="@string/udfps_icon_picker_title"
-            android:summary="@string/udfps_icon_picker_summary">
-            <intent
-                android:targetPackage="com.crdroid.themestore"
-                android:targetClass="com.crdroid.themestore.udfps.UdfpsIconsActivity" />
-        </Preference>
-
-        <Preference
-            android:key="udfps_recognizing_animation_preview"
-            android:icon="@drawable/ic_fp_selector"
-            android:title="@string/udfps_recog_animation_effect_title"
-            android:summary="@string/udfps_recog_animation_effect_summary">
-            <intent
-                android:targetPackage="com.crdroid.themestore"
-                android:targetClass="com.crdroid.themestore.udfps.UdfpsAnimationsActivity" />
-        </Preference>
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="fp_success_vibrate"
-            android:icon="@drawable/ic_fp"
-            android:title="@string/fp_success_vibrate_title"
-            android:summary="@string/fp_success_vibrate_summary"
-            android:defaultValue="true" />
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="fp_error_vibrate"
-            android:icon="@drawable/ic_fp"
-            android:title="@string/fp_error_vibrate_title"
-            android:summary="@string/fp_error_vibrate_summary"
-            android:defaultValue="true" />
-
-        <com.crdroid.settings.preferences.SystemSettingSwitchPreference
-            android:key="enable_ripple_effect"
-            android:icon="@drawable/ic_unlock_outline"
-            android:title="@string/enable_fingerprint_ripple_effect_title"
-            android:summary="@string/enable_fingerprint_ripple_effect_summary"
-            android:defaultValue="true" />
-
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="lockscreen_misc_category"
-        android:title="@string/misc_title">
 
         <com.crdroid.settings.preferences.SystemSettingSwitchPreference
                android:key="lockscreen_enable_power_menu"
