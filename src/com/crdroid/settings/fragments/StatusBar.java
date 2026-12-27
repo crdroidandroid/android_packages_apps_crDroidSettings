@@ -70,6 +70,7 @@ public class StatusBar extends SettingsPreferenceFragment implements
     private static final String STATUS_BAR_CARRIER_KEY = "status_bar_carrier_key";
     private static final String CARRIER_NAME = "lockscreen_show_carrier";
     private static final String CUSTOM_CARRIER_LABEL = "lockscreen_show_custom_carrier_text";
+    private static final String SIGNAL_ICONS = "signal_icons";
 
     private static final int PULLDOWN_DIR_NONE = 0;
     private static final int PULLDOWN_DIR_RIGHT = 1;
@@ -131,6 +132,7 @@ public class StatusBar extends SettingsPreferenceFragment implements
             if (carrierCategory != null) {
                 prefScreen.removePreference(carrierCategory);
             }
+            prefScreen.removePreferenceRecursively(SIGNAL_ICONS);
         } else {
             mCustomCarrierTextPref = findPreference(CUSTOM_CARRIER_LABEL);
             updateCustomCarrierTextSummary();
@@ -298,6 +300,7 @@ public class StatusBar extends SettingsPreferenceFragment implements
                     if (!TelephonyUtils.isVoiceCapable(context)) {
                         keys.add(CARRIER_NAME);
                         keys.add(CUSTOM_CARRIER_LABEL);
+                        keys.add(SIGNAL_ICONS);
                     }
                     return keys;
                 }
