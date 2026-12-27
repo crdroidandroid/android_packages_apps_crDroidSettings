@@ -165,6 +165,7 @@ public class DonateReceiver extends BroadcastReceiver {
                 NotificationManager.IMPORTANCE_HIGH
         );
         ch.setDescription(ctx.getString(R.string.crdroid_channel_desc));
+        ch.setBlockable(true);
         nm.createNotificationChannel(ch);
     }
 
