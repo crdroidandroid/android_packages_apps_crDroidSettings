@@ -216,9 +216,10 @@ class EdgeLightPreviewView @JvmOverloads constructor(
         startRainbowAnimation()
     }
 
-    private fun resolvePaintColor(mode: String, customColor: Int): Int = when (mode) {
+    /** Returns null for the rainbow gradient. */
+    private fun resolvePaintColor(mode: String, customColor: Int): Int? = when (mode) {
         "wallpaper" -> getWallpaperPrimaryColorOrElse(Utils.getColorAccentDefaultColor(context))
-        "rainbow" -> -1
+        "rainbow" -> null
         "notification" -> Utils.getColorAccentDefaultColor(context)
         "custom" -> customColor
         "accent" -> Utils.getColorAccentDefaultColor(context)
@@ -233,8 +234,8 @@ class EdgeLightPreviewView @JvmOverloads constructor(
         default
     }
 
-    private fun setPaintColor(color: Int) {
-        if (color != -1) {
+    private fun setPaintColor(color: Int?) {
+        if (color != null) {
             useRainbowGradient = false
             edgePaint.shader = null
             edgePaint.color = color
