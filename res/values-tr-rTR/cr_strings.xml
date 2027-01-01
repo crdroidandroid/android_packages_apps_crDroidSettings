@@ -1360,7 +1360,7 @@ Küçük bir bağış, bu projenin hayatta kalmasına ve gelişmesine yardımcı
     <string name="dynamic_bar_lyrics_device_languages">Telefonundaki diller</string>
     <string name="dynamic_bar_lyrics_device_languages_summary">Şarkı sözlerini hiçbir yere göndermeden çevirmek için şarkılarınızın dillerini indirin</string>
     <string name="dynamic_bar_lyrics_online_translation">Çevrimiçi çevir</string>
-    <string name="dynamic_bar_lyrics_online_translation_summary">Cihaz içi çevirmen yüklü değilse şarkı sözlerini Google Çeviri\'ye gönder</string>
+    <string name="dynamic_bar_lyrics_online_translation_summary">Cihaz içi çevirmen yüklü değilse şarkı sözlerini Google Çeviri hizmetine gönder</string>
     <string name="dynamic_bar_lyrics_keep_screen_on">Ekranı açık tut</string>
     <string name="dynamic_bar_lyrics_keep_screen_on_summary">Genişletilmiş kart çalan şarkının sözlerini gösterirken</string>
     <string name="dynamic_bar_lyrics_sources">Özel şarkı sözü sunucuları</string>
@@ -1420,7 +1420,7 @@ Küçük bir bağış, bu projenin hayatta kalmasına ve gelişmesine yardımcı
     <string name="game_spoofing_summary">Yapılandırılmış oyunlar için cihaz özelliklerini yanılt</string>
     <!-- Spoofing: shared -->
     <string name="spoof_wipe_playstore_title">Play Store verileri temizlensin mi?</string>
-    <string name="spoof_wipe_playstore_message">Bütünlük (Integrity) kararları Play Store tarafından önbelleğe alınır. Verilerini temizlemek yeni yapılandırmanın hemen etkili olmasını sağlar, ancak Play Store oturumunu kapatır ve indirme kuyruğunu temizler.</string>
+    <string name="spoof_wipe_playstore_message">Bütünlük kararları Play Store tarafından önbelleğe alınır. Verilerini temizlemek yeni yapılandırmanın hemen etkili olmasını sağlar, ancak Play Store oturumunu kapatır ve indirme kuyruğunu temizler.</string>
     <string name="spoof_wipe_confirm">Verileri temizle</string>
     <string name="spoof_choice_select">Seç</string>
     <string name="spoof_check_interval_title">Kontrol sıklığı</string>
@@ -1489,20 +1489,20 @@ Küçük bir bağış, bu projenin hayatta kalmasına ve gelişmesine yardımcı
     <string name="pif_footer_body">1. \"Pixel parmak izi getir\" seçeneğine dokunun, bir kanal ve bir cihaz seçin.\n2. Hiç cihaz bulunamazsa, güvenilir bir kaynaktan çalışan bir PIF yapılandırması içe aktarın. Yapılandırma dosyaları sağlanmaz; kendiniz bulmanız gerekir.\n3. Play Integrity durumunuzu yeniden kontrol edin.\n\nYapılandırma değiştiğinde DroidGuard ve Play Store otomatik olarak yeniden başlatılır. Süresi dolmuş bir PIF yapılandırması yüklemek, geçerli bir keybox olsa bile TrickyStore üzerinden strong integrity doğrulamasının başarısız olmasına neden olur.\n\nKeybox doğrulamasını atladığı için bir keybox kullanırken \"Keystore sağlayıcısını taklit et\" seçeneğini kapalı bırakın.</string>
     <string name="pif_flags_title">Taklit seçenekleri</string>
     <string name="pif_flag_spoof_build_title">Build alanlarını taklit et</string>
-    <string name="pif_flag_spoof_build_summary">Yapılandırmanın Build alanlarını DroidGuard\'a uygula</string>
+    <string name="pif_flag_spoof_build_summary">Yapılandırmanın Build alanlarını DroidGuard için uygula</string>
     <string name="pif_flag_spoof_props_title">Sistem özelliklerini taklit et</string>
     <string name="pif_flag_spoof_props_summary">DroidGuard için parmak izi, güvenlik yaması ve diğer ro.* özelliklerini geçersiz kıl</string>
     <string name="pif_flag_spoof_provider_title">Keystore sağlayıcısını taklit et</string>
-    <string name="pif_flag_spoof_provider_summary">DroidGuard\'ın anahtar doğrulama sertifikalarını okumasını engelle. Geçerli bir keybox yüklüyken genellikle kapalı bırakılır</string>
+    <string name="pif_flag_spoof_provider_summary">DroidGuard tarafından anahtar doğrulama sertifikalarının okunmasını engelle. Geçerli bir keybox yüklüyken genellikle kapalı bırakılır</string>
     <string name="pif_flag_spoof_signature_title">ROM imzasını taklit et</string>
     <string name="pif_flag_spoof_signature_summary">Android paketi için stok platform imzası bildir</string>
     <string name="pif_flag_spoof_vending_build_title">Play Store derlemesini taklit et</string>
-    <string name="pif_flag_spoof_vending_build_summary">Yapılandırmanın Build alanlarını Play Store\'a uygula</string>
+    <string name="pif_flag_spoof_vending_build_summary">Yapılandırmanın Build alanlarını Play Store için uygula</string>
     <string name="pif_flag_spoof_vending_sdk_title">Play Store SDK düzeyini taklit et</string>
-    <string name="pif_flag_spoof_vending_sdk_summary">Play Store\'a SDK 32 bildir. Yalnızca Play Store derleme taklidi kapalıyken kullanılır</string>
+    <string name="pif_flag_spoof_vending_sdk_summary">Play Store için SDK 32 bildir. Yalnızca Play Store derleme taklidi kapalıyken kullanılır</string>
     <string name="pif_logging_title">Günlük kaydı</string>
     <string name="pif_flag_debug_title">Hata ayıklama günlüğü</string>
-    <string name="pif_flag_debug_summary">Taklit edilen her alanı logcat\'e kaydet</string>
+    <string name="pif_flag_debug_summary">Taklit edilen her alanı logcat günlüğüne kaydet</string>
     <string name="pif_flag_verbose_logs_title">Ayrıntılı günlükler</string>
     <string name="pif_verbose_logs_off">Kapalı</string>
     <string name="pif_verbose_logs_basic">Temel</string>
@@ -1510,7 +1510,7 @@ Küçük bir bağış, bu projenin hayatta kalmasına ve gelişmesine yardımcı
     <string name="pif_verbose_logs_full">Tam</string>
     <!-- TrickyStore -->
     <string name="ts_import_keybox">Keybox İçe Aktar</string>
-    <string name="ts_replace_keybox">Keybox\'ı değiştir</string>
+    <string name="ts_replace_keybox">Keybox dosyasını değiştir</string>
     <string name="ts_check_status">Durumu kontrol et</string>
     <string name="ts_find_keybox">Keybox nereden bulunur?</string>
     <string name="ts_no_browser">Bağlantıyı açacak tarayıcı bulunamadı</string>
@@ -1537,7 +1537,7 @@ Küçük bir bağış, bu projenin hayatta kalmasına ve gelişmesine yardımcı
     <string name="ts_kb_source_subject">Sertifika konusundan</string>
     <string name="ts_kb_source_subject_org">Sertifika konusundan (O=%1$s)</string>
     <string name="ts_kb_source_org_only">Sertifikalar %1$s kuruluşunu belirtiyor</string>
-    <string name="ts_kb_source_none">Google tarafından verilen keybox\'lar genellikle cihaz üreticisini belirtmez</string>
+    <string name="ts_kb_source_none">Google tarafından verilen keybox dosyaları genellikle cihaz üreticisini belirtmez</string>
     <string name="ts_kb_tee_vendor">TEE sağlayıcısı</string>
     <string name="ts_kb_security_level">Güvenlik düzeyi</string>
     <string name="ts_kb_level_strongbox">StrongBox</string>
@@ -1560,16 +1560,16 @@ Küçük bir bağış, bu projenin hayatta kalmasına ve gelişmesine yardımcı
     <string name="ts_alerts_summary_off">Kapalı. Keybox iptal edilirse veya süresi dolmak üzereyse bildirim almazsınız</string>
     <string name="ts_alerts_summary_on">Her %1$s sürede bir Google ile kontrol eder. Keybox iptal edilirse bildirim alırsınız</string>
     <string name="ts_alerts_summary_scheduled">İptal durumu için her %1$s sürede bir Google ile kontrol eder. Sonraki süre dolumu hatırlatıcısı: %2$s</string>
-    <string name="ts_alerts_summary_due">Keybox\'ın süresi yakında doluyor, yeni bir tane yükleyin</string>
+    <string name="ts_alerts_summary_due">Keybox süresi yakında doluyor, yeni bir tane yükleyin</string>
     <string name="ts_alerts_lead_title">Süre dolmadan önce uyar</string>
     <plurals name="ts_alerts_lead_days">
         <item quantity="one">%d gün</item>
         <item quantity="other">%d gün</item>
     </plurals>
-    <string name="ts_alerts_summary_expired">Keybox\'ın süresi doldu. Tekrar uyarı almak için yeni bir keybox yükleyin</string>
+    <string name="ts_alerts_summary_expired">Keybox süresi doldu. Tekrar uyarı almak için yeni bir keybox yükleyin</string>
     <string name="ts_alerts_summary_blocked">Ayarlar için bildirimler kapalı olduğundan uyarılar gösterilemiyor</string>
     <string name="ts_alerts_channel_name">Anahtar kutusu uyarıları</string>
-    <string name="ts_alerts_channel_description">TrickyStore keybox\'ı Google tarafından iptal edildiğinde veya süresi dolmak üzere olduğunda sizi bilgilendirir</string>
+    <string name="ts_alerts_channel_description">TrickyStore keybox dosyası Google tarafından iptal edildiğinde veya süresi dolmak üzere olduğunda sizi bilgilendirir</string>
     <plurals name="ts_alert_expiry_title">
         <item quantity="one">Keybox süresi %d gün içinde doluyor</item>
         <item quantity="other">Keybox süresi %d gün içinde doluyor</item>
@@ -1634,7 +1634,7 @@ Küçük bir bağış, bu projenin hayatta kalmasına ve gelişmesine yardımcı
     <string name="ts_failed">Başarısız oldu: %s</string>
     <string name="ts_file_too_large">Dosya çok büyük</string>
     <string name="ts_write_failed">Ayarlara kaydedilemedi</string>
-    <string name="ts_footer_body">1. Güvenilir bir kaynaktan geçerli bir keybox XML dosyası edinin. Keybox\'lar sağlanmaz; kendiniz bulmanız gerekir.\n2. \"Keybox içe aktar\" seçeneğine dokunup dosyayı yükleyin. İptal durumu Google ile hemen kontrol edilir ve bu ekranı ziyaret ettiğinizde her 24 saatte bir yeniden kontrol edilir.\n3. Google Play Hizmetleri, Play Store ve diğer yaygın hedefler otomatik olarak eklenir. Değiştirmek için \"Hedef uygulamaları yönet\" bölümünü açın.\n4. Cihazınızda çalışan bir TEE varsa hedef modunu \"Leaf\" olarak ayarlayın, aksi halde Otomatik olarak bırakın.\n5. Play Integrity durumunuzu yeniden kontrol edin.\n\nGoogle bir keybox\'ı iptal etse bile strong integrity başarısız olsa da device integrity düzeyine kadar geçmeye izin verebilir.</string>
+    <string name="ts_footer_body">1. Güvenilir bir kaynaktan geçerli bir keybox XML dosyası edinin. Keybox dosyaları sağlanmaz; kendiniz bulmanız gerekir.\n2. \"Keybox içe aktar\" seçeneğine dokunup dosyayı yükleyin. İptal durumu Google ile hemen kontrol edilir ve bu ekranı ziyaret ettiğinizde her 24 saatte bir yeniden kontrol edilir.\n3. Google Play Hizmetleri, Play Store ve diğer yaygın hedefler otomatik olarak eklenir. Değiştirmek için \"Hedef uygulamaları yönet\" bölümünü açın.\n4. Cihazınızda çalışan bir TEE varsa hedef modunu \"Leaf\" olarak ayarlayın, aksi halde Otomatik olarak bırakın.\n5. Play Integrity durumunuzu yeniden kontrol edin.\n\nGoogle bir keybox dosyasını iptal etse bile strong integrity başarısız olsa da device integrity düzeyine kadar geçmeye izin verebilir.</string>
     <string name="ts_verification_mode">Doğrulama modu</string>
     <string name="ts_verification_auto_count">%1$d otomatik</string>
     <string name="ts_verification_cert_count">%1$d sertifika</string>
@@ -1734,7 +1734,7 @@ Küçük bir bağış, bu projenin hayatta kalmasına ve gelişmesine yardımcı
     <string name="battery_saver_dark_theme_title">Pil Tasarrufu ile aç</string>
     <string name="battery_saver_dark_theme_summary">Pil Tasarrufu açıkken koyu tema açılır ve açık kalır. OLED ekranlarda en fazla pil tasarrufu sağlar.</string>
     <!-- Not shown in the UI; describes the preference for the settings API -->
-    <string name="battery_saver_dark_theme_purpose">Pil Tasarrufu\'nun koyu temayı açıp açmayacağını denetler ve Pil Tasarrufu kapanana kadar değiştirilmesini engeller.</string>
+    <string name="battery_saver_dark_theme_purpose">Pil Tasarrufu açıkken koyu temanın açılıp açılmayacağını denetler ve Pil Tasarrufu kapanana kadar değiştirilmesini engeller.</string>
     <!-- Face unlock: only start after swiping up on the lock screen -->
     <string name="security_settings_face_require_swipe_title">Yüzle Kilit Açma için yukarı kaydır</string>
     <string name="security_settings_face_require_swipe_summary">Yüzünüzü yalnızca kilit ekranında yukarı kaydırdıktan sonra ara</string>
