@@ -441,8 +441,8 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="status_bar_battery_style_filled_circle">Ispunjeni krug</string>
     <string name="status_bar_battery_style_text">Tekst</string>
     <string name="status_bar_battery_style_hidden">Skriveno</string>
-    <string name="status_bar_battery_theme_title">Battery icon theme</string>
-    <string name="status_bar_battery_theme_summary">Replace the battery icon with a themed design</string>
+    <string name="status_bar_battery_theme_title">Tema ikone baterije</string>
+    <string name="status_bar_battery_theme_summary">Zamijenite ikonu baterije tematskim dizajnom</string>
     <string name="status_bar_battery_percent_title">Postotak baterije</string>
     <string name="status_bar_battery_percent_hidden">Skriveno</string>
     <string name="status_bar_battery_percent_text_inside">Unutar ikone</string>
@@ -716,7 +716,7 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <!-- Charging animation -->
     <string name="charging_animation_title">Animacija punjenja</string>
     <string name="charging_animation_summary">Prikaz animacije kada je uređaj priključen</string>
-    <string name="charging_animation_style_summary">Choose the animation shown when the device is plugged in</string>
+    <string name="charging_animation_style_summary">Odaberite animaciju koja se prikazuje kada je uređaj priključen</string>
     <!-- One shot automatic brightness -->
     <string name="auto_brightness_one_shot_title">Jednokratna automatska svjetlina</string>
     <string name="auto_brightness_one_shot_summary">Podešavanje svjetline dogodit će se samo u trenutku kada se zaslon uključi</string>
@@ -840,7 +840,7 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="notification_guts_kill_app_button_title">Gumb za prisilno zatvaranje</string>
     <string name="notification_guts_kill_app_button_summary">Prikaži gumb za zatvaranje aplikacije u izborniku pri dugom pritisku obavijesti</string>
     <!-- Smart Pixels -->
-    <string name="smart_pixels_warning_text">Smart pixels is a power saving feature. Depending on how many pixels you decide to turn off, you could see improvement in battery life.</string>
+    <string name="smart_pixels_warning_text">Pametni pikseli značajka je za uštedu energije koja može pomoći produžiti trajanje baterije isključivanjem odabranih piksela na vašem zaslonu. Međutim, ovisno o broju onemogućenih piksela, može uzrokovati neželjene nuspojave, kao što su područja dodirnog zaslona koja ne reagiraju, vizualni artefakti (npr. točkice koje se pojavljuju na snimkama zaslona) ili drugi neočekivani problemi povezani sa zaslonom. Koristite ovu značajku s oprezom.</string>
     <string name="smart_pixels_title">Pametni pikseli</string>
     <string name="smart_pixels_summary">Ušteda baterije isključivanjem dodatnih piksela</string>
     <string name="smart_pixels_percent">Postotak piksela za isključenje</string>
@@ -853,8 +853,8 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <!-- Back gesture animation -->
     <string name="back_gesture_arrow_title">Animacija geste za natrag</string>
     <string name="back_gesture_arrow_summary">Prikaži animiranu strelicu za pokret unatrag</string>
-    <string name="back_gesture_arrow_style_title">Back gesture arrow style</string>
-    <string name="back_gesture_arrow_style_summary">Choose how the back gesture arrow looks</string>
+    <string name="back_gesture_arrow_style_title">Stil strelice pokreta za povratak</string>
+    <string name="back_gesture_arrow_style_summary">Odaberite kako izgleda strelica pokreta za povratak</string>
     <!-- Back gesture haptic -->
     <string name="back_gesture_haptic_title">Haptička inf. geste natrag</string>
     <string name="back_gesture_haptic_summary">Vibriraj prilikom izvođenja geste unatrag</string>
@@ -1346,7 +1346,9 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="dynamic_bar_event_call">Ongoing call</string>
     <string name="dynamic_bar_event_call_summary">Incoming and active calls</string>
     <string name="dynamic_bar_event_media">Media playback</string>
-    <string name="dynamic_bar_event_media_summary">Now playing music and audio controls</string>
+    <string name="dynamic_bar_event_media_summary">Glazbene i audio kontrole</string>
+    <string name="dynamic_bar_event_now_playing">Reproducira se</string>
+    <string name="dynamic_bar_event_now_playing_summary">Pjesme prepoznate da sviraju u blizini</string>
     <string name="dynamic_bar_event_lyrics">Lyrics</string>
     <string name="dynamic_bar_event_lyrics_summary">Synced lyrics in the expanded media card</string>
     <string name="dynamic_bar_lyrics_title">Lyrics</string>
@@ -1739,4 +1741,7 @@ A small donation helps keep this project alive and improving. You can dismiss th
     <string name="battery_saver_dark_theme_summary">Dark theme turns on and stays on while Battery Saver is on. Saves the most battery on OLED screens.</string>
     <!-- Not shown in the UI; describes the preference for the settings API -->
     <string name="battery_saver_dark_theme_purpose">Controls whether Battery Saver turns on dark theme and prevents changing it until Battery Saver turns off.</string>
+    <!-- Face unlock: only start after swiping up on the lock screen -->
+    <string name="security_settings_face_require_swipe_title">Prijeđite prstom prema gore za korištenje otključavanja licem</string>
+    <string name="security_settings_face_require_swipe_summary">Potražite svoje lice tek nakon što prijeđete prstom prema gore na zaključanom zaslonu</string>
 </resources>
